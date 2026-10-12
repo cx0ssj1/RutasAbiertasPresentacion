@@ -71,20 +71,31 @@
     // ==========================================
     function configurarFiltrosRecursos() {
         const botones = document.querySelectorAll('.filter-btn');
+        const vacio = document.getElementById('recursos-vacio');
         botones.forEach(boton => {
             boton.addEventListener('click', (e) => {
                 const filtro = e.currentTarget.dataset.filter;
 
-                // Actualizar botón activo
-                botones.forEach(b => b.classList.remove('active'));
+                // Actualizar botón activo (aria-pressed: el lector de pantalla
+                // también tiene que saber cuál está elegido)
+                botones.forEach(b => {
+                    b.classList.remove('active');
+                    b.setAttribute('aria-pressed', 'false');
+                });
                 e.currentTarget.classList.add('active');
+                e.currentTarget.setAttribute('aria-pressed', 'true');
 
                 // Aplicar filtro a los elementos
+                let visibles = 0;
                 document.querySelectorAll('.resource-item').forEach(item => {
                     const categorias = item.dataset.category || '';
                     const debeMostrar = filtro === 'all' || categorias.includes(filtro);
                     item.classList.toggle('resource-hidden', !debeMostrar);
+                    if (debeMostrar) visibles++;
                 });
+
+                // Un filtro sin resultados lo dice, en vez de dejar el hueco
+                if (vacio) vacio.hidden = visibles > 0;
             });
         });
     }

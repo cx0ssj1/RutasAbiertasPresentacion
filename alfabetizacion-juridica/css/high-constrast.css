@@ -81,3 +81,64 @@ body.high-contrast .navbar-brand img {
    border-radius: 4px;
    padding: 2px;
 }
+
+/* === Piezas del rediseño ===
+   Los títulos traen su propio color (oscuro) y no heredaban el blanco del
+   cuerpo: sobre el fondo negro quedaban invisibles. */
+body.high-contrast h1,
+body.high-contrast h2,
+body.high-contrast h3,
+body.high-contrast h4,
+body.high-contrast h5,
+body.high-contrast h6 {
+    color: #FFFFFF !important;
+}
+
+body.high-contrast dt,
+body.high-contrast dd {
+    color: #FFFF00 !important;
+}
+
+body.high-contrast .af-nav,
+body.high-contrast .af-subnav,
+body.high-contrast .af-pie {
+    background: #000000 !important;
+    border-color: #FFFFFF !important;
+}
+
+body.high-contrast .af-letrero,
+body.high-contrast .af-puerta,
+body.high-contrast .af-buscador {
+    border: 1px solid #FFFFFF !important;
+}
+
+body.high-contrast .filter-btn,
+body.high-contrast .btn-light,
+body.high-contrast .btn-outline-light,
+body.high-contrast .btn-outline-secondary {
+    background: #000000 !important;
+    color: #FFFF00 !important;
+    border: 2px solid #FFFF00 !important;
+}
+
+body.high-contrast .filter-btn.active {
+    background: #FFFF00 !important;
+    color: #000000 !important;
+}
+
+body.high-contrast input[type="search"] {
+    background-color: #292828 !important;
+    color: #FFFF00 !important;
+}
+
+body.high-contrast .card-ucsc > .fs-1,
+body.high-contrast .af-puerta-ic {
+    background: #000000 !important;
+    border: 1px solid #FFFFFF;
+}
+
+body.high-contrast .theme-toggle,
+body.high-contrast .navbar-toggler {
+    color: #FFFF00;
+    border-color: #FFFFFF;
+}

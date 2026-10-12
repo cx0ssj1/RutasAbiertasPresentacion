@@ -1,23 +1,175 @@
-.animated-counter {
-    font-size: 2.5rem;
-    font-weight: bold;
-    margin-bottom: 0;
+/* =================================================================
+   Alfabetización Jurídica — portada
+   ================================================================= */
+
+/* === En cifras: una fila de datos con divisiones, no cuatro tarjetas === */
+.af-cifras {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin: 0;
+    border-top: 1px solid var(--border-strong);
+}
+
+.af-cifras > div {
+    padding: 1.25rem 1.5rem 0.25rem 0;
+}
+
+.af-cifras > div + div {
+    padding-left: 1.5rem;
+    border-left: 1px solid var(--border-color);
+}
+
+.af-cifras dt {
+    font-size: clamp(2.25rem, 1.8rem + 1.6vw, 3rem);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.02em;
     color: var(--primary-color);
 }
 
-.testimonial-carousel .carousel-item {
-    padding: 20px 40px;
+.af-cifras dd {
+    margin: 0.5rem 0 0;
+    color: var(--text-muted);
+    font-size: 1rem;
+    line-height: 1.4;
 }
 
-.counter-box {
-    padding: 30px 20px;
-    border-radius: 10px;
-    background-color: var(--white);
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
-    margin-bottom: 20px;
-    transition: transform 0.3s ease;
+/* === Las dos puertas: trámites y leyes === */
+.af-puerta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: clamp(1.75rem, 1rem + 2.5vw, 3rem);
+    border-radius: var(--radius-xl);
+    background: var(--white);
+    border: 1px solid var(--border-color);
 }
 
-.counter-box:hover {
-    transform: translateY(-5px);
+.af-puerta h2 {
+    margin: 1.25rem 0 0.75rem;
+    font-size: clamp(1.6rem, 1.3rem + 1vw, 2.1rem);
+    letter-spacing: -0.02em;
+}
+
+.af-puerta p {
+    color: var(--text-muted);
+    font-size: 1.125rem;
+    max-width: 32rem;
+}
+
+.af-puerta .btn {
+    margin-top: auto;
+}
+
+.af-puerta-ic {
+    width: 3.25rem;
+    height: 3.25rem;
+    display: grid;
+    place-items: center;
+    border-radius: 14px;
+    background: var(--surface-2);
+    color: var(--primary-color);
+    font-size: 1.35rem;
+}
+
+.af-puerta--campo {
+    background: var(--field);
+    border-color: var(--field);
+}
+
+.af-puerta--campo h2 {
+    color: #FFFFFF;
+}
+
+.af-puerta--campo p {
+    color: rgba(255, 255, 255, 0.88);
+}
+
+.af-puerta--campo .af-puerta-ic {
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--highlight);
+}
+
+.af-puerta-lista {
+    list-style: none;
+    padding: 0;
+    margin: 0.5rem 0 2rem;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.6rem 1.5rem;
+    color: #FFFFFF;
+    font-weight: 700;
+}
+
+.af-puerta-lista i {
+    width: 1.4rem;
+    color: var(--highlight);
+}
+
+.af-puerta--campo :focus-visible {
+    outline-color: var(--highlight);
+}
+
+/* === A quién va dirigido: tres frases, a la vista === */
+.af-publico {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    border-top: 1px solid var(--border-strong);
+}
+
+.af-publico li {
+    padding: 1.25rem 0;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.af-publico h3 {
+    font-size: 1.25rem;
+    margin-bottom: 0.4rem;
+}
+
+.af-publico p {
+    margin: 0;
+    color: var(--text-muted);
+}
+
+/* === Recursos === */
+.af-filtros {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 1.5rem 0 1rem;
+}
+
+.af-vacio {
+    display: flex;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+    padding: 1.25rem 1.4rem;
+    border: 1px dashed var(--border-strong);
+    border-radius: var(--radius-md);
+    color: var(--text-muted);
+}
+
+.af-vacio i {
+    margin-top: 0.25em;
+    color: var(--primary-color);
+}
+
+@media (max-width: 767.98px) {
+    .af-cifras {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        border-top: 0;
+    }
+
+    .af-cifras > div,
+    .af-cifras > div + div {
+        padding: 1rem 0.75rem 1rem 0;
+        border-left: 0;
+        border-top: 1px solid var(--border-strong);
+    }
+
+    .af-puerta-lista {
+        grid-template-columns: minmax(0, 1fr);
+    }
 }

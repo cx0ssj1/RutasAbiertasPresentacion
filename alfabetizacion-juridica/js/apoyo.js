@@ -73,7 +73,10 @@
 
         // Al buscar, quitar el filtro activo visualmente
         if (termino !== '') {
-            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.filter-btn').forEach(b => {
+                b.classList.remove('active');
+                b.setAttribute('aria-pressed', 'false');
+            });
         }
     }
 
@@ -86,8 +89,12 @@
             boton.addEventListener('click', function () {
                 if (this.classList.contains('active')) return;
 
-                botones.forEach(b => b.classList.remove('active'));
+                botones.forEach(b => {
+                    b.classList.remove('active');
+                    b.setAttribute('aria-pressed', 'false');
+                });
                 this.classList.add('active');
+                this.setAttribute('aria-pressed', 'true');
 
                 aplicarFiltro(this.dataset.filter);
 

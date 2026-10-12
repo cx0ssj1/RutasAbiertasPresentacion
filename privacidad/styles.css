@@ -1,139 +1,156 @@
 /* ============================================================
    Página legal — política de privacidad
    ------------------------------------------------------------
-   Hereda los tokens de /style.css. Acá solo va la tipografía de
-   lectura larga, que la landing no necesita.
+   Hereda los tokens, la barra y el pie de /style.css. Acá va la
+   tipografía de lectura larga y el índice, que la portada no
+   necesita.
    ============================================================ */
 
-/* El atributo `hidden` pierde por especificidad contra cualquier regla de
-   clase que declare `display`. Una sola línea evita esa clase de bug. */
-[hidden] {
-    display: none !important;
-}
-
-.visually-hidden {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    margin: -1px;
-    overflow: hidden;
-    clip: rect(0 0 0 0);
-    white-space: nowrap;
-    border: 0;
-}
-
-/* ---------------------------------------------- CABECERA */
-.legal-top {
-    background: var(--surface);
-    border-bottom: 1px solid var(--border);
-    position: sticky;
-    top: 0;
-    z-index: 20;
-}
-
-.legal-top-inner {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    padding-top: 14px;
-    padding-bottom: 14px;
-}
-
-.legal-marca {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    font-family: 'Poppins', sans-serif;
-    font-weight: 700;
-    color: var(--primary);
-    text-decoration: none;
-}
-
-.legal-marca img {
-    height: 34px;
-    width: auto;
-}
-
-.legal-volver {
-    color: var(--text-muted);
-    text-decoration: none;
-    font-size: .92rem;
-    font-weight: 600;
-}
-
-.legal-volver:hover {
-    color: var(--primary);
-    text-decoration: underline;
-}
-
-/* ---------------------------------------------- CUERPO */
+/* ---------------------------------------------- ESTRUCTURA */
 .legal {
     background: var(--bg);
-    padding: 3rem 0 4.5rem;
+    padding: calc(var(--nav-h) + clamp(2.5rem, 5vw, 4rem)) 0 clamp(4rem, 8vw, 6rem);
 }
 
-/* Medida de lectura: más ancho que esto y el ojo pierde el renglón al
+/* Índice a la izquierda y texto a la derecha. La columna del texto tiene
+   medida de lectura: más ancho que esto y el ojo pierde el renglón al
    volver. Es un texto largo que la gente lee de verdad, no un adorno. */
-.legal-container {
-    max-width: 46rem;
+.legal-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 15rem) minmax(0, 46rem);
+    grid-template-areas:
+        ". cabecera"
+        "indice cuerpo";
+    column-gap: clamp(2.5rem, 6vw, 6rem);
+    justify-content: center;
 }
 
-.legal h1 {
-    font-family: 'Poppins', sans-serif;
-    font-size: clamp(1.9rem, 5vw, 2.6rem);
+.legal-cabecera {
+    grid-area: cabecera;
+    padding-bottom: 2.5rem;
+    margin-bottom: 2.5rem;
+    border-bottom: 1px solid var(--border-strong);
+}
+
+.legal-indice {
+    grid-area: indice;
+    position: sticky;
+    top: calc(var(--nav-h) + 2rem);
+    align-self: start;
+}
+
+.legal-cuerpo {
+    grid-area: cuerpo;
+    min-width: 0;
+}
+
+/* ---------------------------------------------- ÍNDICE */
+.legal-indice h2 {
+    font-size: var(--fs-ui);
+    font-weight: 700;
+    letter-spacing: 0;
+    color: var(--text-muted);
+    margin-bottom: 0.9rem;
+}
+
+.legal-indice ol {
+    list-style: none;
+    counter-reset: indice;
+    display: grid;
+    gap: 0.15rem;
+    border-left: 2px solid var(--border);
+}
+
+.legal-indice li {
+    counter-increment: indice;
+}
+
+/* `.legal` delante para ganarle a `.legal a`, que pinta los enlaces del
+   texto: el índice es navegación, no un enlace dentro de una frase. */
+.legal .legal-indice a {
+    display: flex;
+    gap: 0.6rem;
+    padding: 0.4rem 0 0.4rem 1rem;
+    margin-left: -2px;
+    border-left: 2px solid transparent;
     color: var(--text-main);
-    margin: 0 0 .5rem;
-    line-height: 1.15;
+    font-size: var(--fs-ui);
+    font-weight: 600;
+    line-height: 1.35;
+    text-decoration: none;
+}
+
+/* El número del índice es el mismo de cada título del documento. */
+.legal-indice a::before {
+    content: counter(indice) '.';
+    min-width: 1.1rem;
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .legal .legal-indice a:hover {
+        color: var(--primary);
+        border-left-color: var(--primary);
+    }
+}
+
+/* ---------------------------------------------- TEXTO */
+.legal h1 {
+    font-size: clamp(2.3rem, 1.6rem + 3vw, 3.5rem);
+    line-height: 1.05;
+    letter-spacing: -0.025em;
+    color: var(--text-main);
 }
 
 .legal-fecha {
+    margin-top: 1rem;
     color: var(--text-muted);
-    font-size: .95rem;
-    margin: 0 0 2.5rem;
+    font-size: 1.05rem;
 }
 
-.legal h2 {
-    font-family: 'Poppins', sans-serif;
-    font-size: 1.45rem;
+.legal-cuerpo h2 {
+    font-size: clamp(1.5rem, 1.3rem + 0.8vw, 1.9rem);
     color: var(--text-main);
-    margin: 3rem 0 1rem;
-    padding-top: 1.5rem;
-    border-top: 1px solid var(--border);
-    line-height: 1.25;
+    margin: 3.5rem 0 1.1rem;
+    line-height: 1.2;
 }
 
-.legal h3 {
-    font-family: 'Poppins', sans-serif;
-    font-size: 1.1rem;
+.legal-cuerpo h3 {
+    font-size: 1.25rem;
+    letter-spacing: -0.01em;
     color: var(--text-main);
-    margin: 2rem 0 .75rem;
+    margin: 2.25rem 0 0.75rem;
+    line-height: 1.3;
 }
 
-.legal p,
-.legal li {
+.legal-cuerpo p,
+.legal-cuerpo li {
     color: var(--text-main);
-    font-size: 1.02rem;
+    font-size: 1.125rem;
     line-height: 1.75;
 }
 
-.legal p {
-    margin: 0 0 1.1rem;
+.legal-cuerpo p {
+    margin: 0 0 1.15rem;
 }
 
-.legal ul {
+.legal-cuerpo ul {
     margin: 0 0 1.3rem;
     padding-left: 1.35rem;
 }
 
-.legal li {
-    margin-bottom: .6rem;
+.legal-cuerpo li {
+    margin-bottom: 0.6rem;
+}
+
+.legal-cuerpo li::marker {
+    color: var(--primary);
 }
 
 .legal a {
     color: var(--primary);
-    font-weight: 600;
+    font-weight: 700;
 }
 
 .legal strong {
@@ -143,23 +160,30 @@
 
 /* ---------------------------------------------- RESUMEN */
 .legal-resumen {
-    background: var(--surface-2);
-    border: 1px solid var(--border);
-    border-left: 4px solid var(--primary);
-    border-radius: var(--radius);
-    padding: 1.5rem 1.75rem;
+    background: var(--field);
+    color: var(--on-field);
+    border-radius: var(--radius-lg);
+    padding: clamp(1.5rem, 3vw, 2.25rem);
     margin-bottom: 1rem;
 }
 
 .legal-resumen h2 {
-    margin: 0 0 .85rem;
-    padding: 0;
-    border: 0;
-    font-size: 1.15rem;
+    margin: 0 0 1rem;
+    font-size: 1.35rem;
+    color: #FFFFFF;
 }
 
 .legal-resumen ul {
     margin: 0;
+}
+
+.legal-resumen li,
+.legal-resumen strong {
+    color: #FFFFFF;
+}
+
+.legal-resumen li::marker {
+    color: var(--highlight);
 }
 
 .legal-resumen li:last-child {
@@ -187,9 +211,9 @@
     border-left: 4px solid var(--primary);
 }
 
-.legal-nota-sensible h3 i {
+.legal-nota h3 i {
     color: var(--primary);
-    margin-right: .4rem;
+    margin-right: 0.4rem;
 }
 
 /* Borrar la cuenta es irreversible: se marca en rojo porque el resto del
@@ -205,6 +229,7 @@
 
 [data-theme="dark"] .legal-nota-aviso {
     background: #2A1614;
+    border-color: #4A2420;
     border-left-color: #F2857C;
 }
 
@@ -214,8 +239,8 @@
 
 .legal-destacado {
     background: var(--surface-2);
-    border-radius: 10px;
-    padding: 1rem 1.2rem;
+    border-radius: 12px;
+    padding: 1rem 1.25rem;
 }
 
 /* ---------------------------------------------- TABLAS */
@@ -226,7 +251,9 @@
     width: 100%;
     border-collapse: collapse;
     margin: 0 0 1.75rem;
-    font-size: .96rem;
+    font-size: 1rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
 }
 
 .legal-tabla thead {
@@ -236,18 +263,17 @@
 .legal-tabla th,
 .legal-tabla td {
     text-align: left;
-    padding: .8rem 1rem;
+    padding: 0.85rem 1rem;
     border-bottom: 1px solid var(--border);
     color: var(--text-main);
     vertical-align: top;
     min-width: 8rem;
+    line-height: 1.55;
 }
 
 .legal-tabla th {
     font-weight: 700;
-    font-size: .85rem;
-    text-transform: uppercase;
-    letter-spacing: .04em;
+    font-size: 0.95rem;
     color: var(--text-muted);
     white-space: nowrap;
 }
@@ -258,30 +284,59 @@
 
 /* ---------------------------------------------- CONTACTO */
 .legal-contacto {
-    margin-top: 3rem;
+    margin-top: 3.5rem;
     padding: 1.25rem 1.5rem;
     background: var(--surface-2);
     border-radius: var(--radius);
-    text-align: center;
-    font-weight: 600;
+    font-weight: 700;
 }
 
 .legal-contacto i {
     color: var(--primary);
-    margin-right: .4rem;
+    margin-right: 0.4rem;
+}
+
+/* ---------------------------------------------- MÓVIL */
+/* En pantallas angostas el índice va arriba, antes del texto, en una caja
+   propia: sigue sirviendo para saltar a la respuesta que se busca. */
+@media (max-width: 960px) {
+    .legal-grid {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas:
+            "cabecera"
+            "indice"
+            "cuerpo";
+    }
+
+    .legal-indice {
+        position: static;
+        margin-bottom: 1rem;
+        padding: 1.25rem 1.4rem;
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        background: var(--surface);
+    }
+
+    .legal-indice ol {
+        border-left: 0;
+    }
+
+    .legal .legal-indice a {
+        padding-left: 0;
+        border-left: 0;
+        margin-left: 0;
+    }
 }
 
 @media (max-width: 40rem) {
-    .legal {
-        padding: 2rem 0 3rem;
-    }
 
-    .legal-resumen,
-    .legal-nota {
+    .legal-nota,
+    .legal-resumen {
         padding: 1.15rem 1.25rem;
     }
 
-    .legal-volver span {
-        display: none;
+    .legal-cuerpo p,
+    .legal-cuerpo li {
+        font-size: 1.0625rem;
     }
 }

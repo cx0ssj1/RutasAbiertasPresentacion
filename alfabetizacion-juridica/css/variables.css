@@ -1,44 +1,67 @@
+/* =================================================================
+   ALFABETIZACIÓN JURÍDICA — tokens
+   Los mismos valores que /style.css, con los nombres que ya usaban
+   las hojas de esta carpeta. Si cambia un verde allá, cambia acá.
+   ================================================================= */
 :root {
-    /* === Colores de Marca (verde Rutas Abiertas) === */
+    /* === Colores de marca (verde Rutas Abiertas) === */
     --primary-color:    #2E7D58;
-    --primary-dark:     #1e523a;
+    --primary-dark:     #1E523A;
     --primary-light:    #EAF5EE;
     --primary-muted:    rgba(46, 125, 88, 0.10);
     --secondary-color:  #4CA77B;
     --accent-soft:      #8FD3B0;
+    --highlight:        #9FE7BF;
+
+    /* Rellenos y el texto que va encima: en oscuro el botón se aclara
+       y su letra pasa a oscura, para seguir sobre 4.5:1. */
+    --fill:             #2E7D58;
+    --fill-hover:       #1E523A;
+    --on-fill:          #FFFFFF;
+
+    /* Campo de letrero (portadas de cada página, encabezados de modal) */
+    --field:            #1E523A;
 
     /* === Texto === */
     --text-dark:        #14241C;
-    --text-body:        #374151;
+    --text-body:        #24352C;
     --text-muted:       #5C6B63;
 
     /* === Superficies === */
-    --white:            #ffffff;
+    --white:            #FFFFFF;
     --light-bg:         #F4F8F5;
     --surface-2:        #EEF4F0;
 
     /* === Bordes === */
     --border-color:     #E3EBE6;
     --border-light:     #EEF4F0;
+    --border-strong:    #C5D6CC;
 
     /* === Sombras === */
     --shadow-xs:  0 1px 3px rgba(16,51,36,0.06), 0 1px 2px rgba(16,51,36,0.04);
-    --shadow-sm:  0 4px 12px rgba(16,51,36,0.08);
-    --shadow-md:  0 8px 24px rgba(16,51,36,0.10);
-    --shadow-lg:  0 16px 40px rgba(16,51,36,0.12);
-    --shadow-red: 0 6px 20px rgba(46, 125, 88, 0.35);
+    --shadow-sm:  0 1px 2px rgba(16,51,36,0.06), 0 4px 14px rgba(16,51,36,0.06);
+    --shadow-md:  0 14px 40px rgba(16,51,36,0.10);
+    --shadow-lg:  0 24px 60px rgba(16,51,36,0.16);
+    --shadow-red: 0 6px 20px rgba(46, 125, 88, 0.25);
 
     /* === Bordes redondeados === */
-    --radius-sm:   8px;
-    --radius-md:   14px;
-    --radius-lg:   20px;
+    --radius-sm:   10px;
+    --radius-md:   16px;
+    --radius-lg:   22px;
     --radius-xl:   28px;
-    --radius-pill: 50px;
+    --radius-pill: 999px;
+
+    /* === Tipografía === */
+    --font: 'Atkinson Hyperlegible Next', 'Atkinson Hyperlegible', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+    /* === Medidas === */
+    --nav-h: 72px;
 
     /* === Transiciones === */
-    --transition-fast: 0.2s ease;
-    --transition:      0.25s ease;
-    --transition-slow: 0.45s ease;
+    --ease:            cubic-bezier(0.23, 1, 0.32, 1);
+    --transition-fast: 0.15s ease;
+    --transition:      0.2s ease;
+    --transition-slow: 0.35s ease;
 }
 
 /* === Modo oscuro === */
@@ -50,20 +73,27 @@
     --secondary-color:  #2E7D58;
     --accent-soft:      #2E7D58;
 
+    --fill:             #57BE8E;
+    --fill-hover:       #73CBA1;
+    --on-fill:          #0B1A12;
+
+    --field:            #1E523A;
+
     --text-dark:        #EAF3EE;
     --text-body:        #C7D6CD;
     --text-muted:       #9BB0A4;
 
     --white:            #14211A;
-    --light-bg:         #0F1A14;
+    --light-bg:         #0C1310;
     --surface-2:        #1A2C22;
 
     --border-color:     #213328;
     --border-light:     #1A2C22;
+    --border-strong:    #2F4A3B;
 
     --shadow-xs:  0 1px 3px rgba(0,0,0,0.3);
-    --shadow-sm:  0 4px 12px rgba(0,0,0,0.35);
-    --shadow-md:  0 8px 24px rgba(0,0,0,0.45);
-    --shadow-lg:  0 16px 40px rgba(0,0,0,0.55);
-    --shadow-red: 0 6px 20px rgba(87, 190, 142, 0.3);
+    --shadow-sm:  0 1px 2px rgba(0,0,0,0.4), 0 4px 14px rgba(0,0,0,0.3);
+    --shadow-md:  0 14px 40px rgba(0,0,0,0.45);
+    --shadow-lg:  0 24px 60px rgba(0,0,0,0.55);
+    --shadow-red: 0 6px 20px rgba(87, 190, 142, 0.2);
 }

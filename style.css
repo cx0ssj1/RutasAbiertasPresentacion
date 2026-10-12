@@ -1,38 +1,92 @@
 /* ============================================================
-   RUTAS ABIERTAS — PRESENTACIÓN DE LA APP
-   Paleta verde · Light/Dark · Mockups ladeados y animados
+   RUTAS ABIERTAS — sistema visual del sitio
+   ------------------------------------------------------------
+   La referencia es la señalética urbana: letreros que se leen de
+   lejos, texto alineado a la izquierda, una sola familia
+   tipográfica y estructura que dice algo. La línea de ruta con
+   paradas solo aparece donde hay pasos de verdad; el campo verde
+   de letrero, solo donde hay que tomar una decisión.
+
+   Los verdes son los de siempre. Lo que cambió es cómo se usan.
+
+   Esta hoja la comparten la portada, /testers-form/ y
+   /privacidad/. Cada página suma la suya para lo que solo ella usa.
    ============================================================ */
 
 :root {
-    /* --- Light --- */
+    /* --- Verdes de marca --- */
     --primary: #2E7D58;
-    --primary-dark: #1e523a;
+    --primary-dark: #1E523A;
     --secondary: #4CA77B;
     --accent: #4CA77B;
     --accent-soft: #8FD3B0;
+    /* Texto destacado sobre los campos verdes oscuros: 6.3:1 sobre --field */
+    --highlight: #9FE7BF;
+
+    /* Rellenos (botones, paradas activas) y el texto que va encima.
+       Van aparte de --primary porque en modo oscuro el verde de texto
+       se aclara, y un botón claro necesita letra oscura, no blanca. */
+    --fill: #2E7D58;
+    --fill-hover: #1E523A;
+    --on-fill: #FFFFFF;
+
+    /* Campo de letrero: el verde hondo de las señales de orientación */
+    --field: #1E523A;
+    --on-field: #FFFFFF;
+    --on-field-muted: rgba(255, 255, 255, 0.88);
 
     --bg: #FFFFFF;
     --bg-alt: #F4F8F5;
     --surface: #FFFFFF;
     --surface-2: #EEF4F0;
     --border: #E3EBE6;
+    --border-strong: #C5D6CC;
 
     --text-main: #14241C;
     --text-muted: #5C6B63;
 
-    --shadow-sm: 0 4px 14px rgba(16, 51, 36, 0.06);
-    --shadow-md: 0 14px 40px rgba(16, 51, 36, 0.10);
-    --shadow-lg: 0 30px 70px rgba(16, 51, 36, 0.16);
-    --glow: 0 0 80px rgba(76, 167, 123, 0.45);
+    /* Plano de la portada */
+    --plan-block: rgba(46, 125, 88, 0.075);
+    --plan-park: rgba(76, 167, 123, 0.16);
+    --plan-water: rgba(76, 167, 123, 0.10);
+    --pin: #2E7D58;
 
-    --phone-frame: #1c1f22;
-    --bg-footer: #0c1a13;
+    --shadow-sm: 0 1px 2px rgba(16, 51, 36, 0.06), 0 4px 14px rgba(16, 51, 36, 0.06);
+    --shadow-md: 0 14px 40px rgba(16, 51, 36, 0.10);
+    --shadow-phone: 0 50px 80px -30px rgba(16, 51, 36, 0.45), 0 18px 30px -12px rgba(16, 51, 36, 0.25);
+
+    --phone-frame: #1C1F22;
+    --bg-footer: #0C1A13;
     --white: #F9FAFB;
 
-    --radius: 18px;
+    /* Atkinson Hyperlegible la diseñó el Braille Institute para que
+       las letras que se confunden con baja visión (I l 1, b d, O 0)
+       se distingan entre sí. Para un sitio sobre accesibilidad no es
+       un adorno: es la elección que más hace por quien lee. */
+    --font: 'Atkinson Hyperlegible Next', 'Atkinson Hyperlegible', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+    /* Escala tipográfica (16 · 18 · 21 · 24 · 32/48 · 42/76) */
+    --fs-sm: 0.9375rem;
+    --fs-ui: 1rem;
+    --fs-body: 1.125rem;
+    --fs-lead: clamp(1.1875rem, 1.1rem + 0.45vw, 1.3125rem);
+    --fs-h3: 1.5rem;
+    --fs-h2: clamp(2rem, 1.4rem + 2.6vw, 3rem);
+    --fs-h1: clamp(2.65rem, 1.6rem + 4.4vw, 4.75rem);
+    --fs-statement: clamp(1.625rem, 1.2rem + 1.8vw, 2.5rem);
+
+    --radius-sm: 10px;
+    --radius: 16px;
     --radius-lg: 28px;
+    --radius-pill: 999px;
+
+    --container: 75rem;
+    --gutter: clamp(1rem, 4vw, 2.5rem);
+    --section-y: clamp(4.5rem, 3rem + 6vw, 8rem);
     --nav-h: 72px;
-    --ease: cubic-bezier(.22, 1, .36, 1);
+
+    /* Salida fuerte para todo lo que responde a una acción */
+    --ease: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 [data-theme="dark"] {
@@ -42,1360 +96,153 @@
     --accent: #57BE8E;
     --accent-soft: #2E7D58;
 
+    /* El botón claro lleva letra oscura: blanco sobre #57BE8E da 2.3:1
+       y no se lee. Así queda en 8:1. */
+    --fill: #57BE8E;
+    --fill-hover: #73CBA1;
+    --on-fill: #0B1A12;
+
+    --field: #1E523A;
+
     --bg: #0C1310;
     --bg-alt: #0F1A14;
     --surface: #14211A;
     --surface-2: #1A2C22;
     --border: #213328;
+    --border-strong: #2F4A3B;
 
     --text-main: #EAF3EE;
     --text-muted: #9BB0A4;
 
-    --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.35);
+    --plan-block: rgba(87, 190, 142, 0.07);
+    --plan-park: rgba(87, 190, 142, 0.12);
+    --plan-water: rgba(87, 190, 142, 0.07);
+    --pin: #2E7D58;
+
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4), 0 4px 14px rgba(0, 0, 0, 0.3);
     --shadow-md: 0 14px 40px rgba(0, 0, 0, 0.45);
-    --shadow-lg: 0 30px 70px rgba(0, 0, 0, 0.6);
-    --glow: 0 0 90px rgba(87, 190, 142, 0.35);
+    --shadow-phone: 0 50px 80px -30px rgba(0, 0, 0, 0.8), 0 18px 30px -12px rgba(0, 0, 0, 0.6);
 
     --phone-frame: #050806;
-    --bg-footer: #060d09;
+    --bg-footer: #060D09;
+}
+
+/* ------------------------------------------------------------
+   Base
+   ------------------------------------------------------------ */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
 }
 
 * {
     margin: 0;
     padding: 0;
-    box-sizing: border-box;
+}
+
+/* El atributo `hidden` pierde por especificidad contra cualquier regla de
+   clase que declare `display`. Una sola línea evita esa clase de bug. */
+[hidden] {
+    display: none !important;
 }
 
 html {
     scroll-behavior: smooth;
-    scrollbar-color: var(--primary) var(--bg);
-    scroll-padding-top: var(--nav-h);
+    scroll-padding-top: calc(var(--nav-h) + 1rem);
+    scrollbar-color: var(--primary) var(--bg-alt);
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
 }
 
 body {
-    font-family: 'Inter', sans-serif;
+    font-family: var(--font);
+    font-size: var(--fs-body);
+    line-height: 1.6;
     color: var(--text-main);
     background: var(--bg);
-    overflow-x: hidden;
-    line-height: 1.65;
-    transition: background-color .4s ease, color .4s ease;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
 }
 
-img {
-    max-width: 100%;
+img,
+svg {
     display: block;
+    max-width: 100%;
 }
 
-::-webkit-scrollbar {
-    width: 10px;
-    height: 10px;
+h1,
+h2,
+h3,
+h4 {
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
 }
 
-::-webkit-scrollbar-track {
-    background: var(--bg-alt);
+p,
+li,
+dd {
+    text-wrap: pretty;
 }
 
-::-webkit-scrollbar-thumb {
-    background: var(--primary);
-    border-radius: 10px;
-    border: 2px solid var(--bg-alt);
+a {
+    color: var(--primary);
+    text-underline-offset: 0.18em;
+    text-decoration-thickness: 0.08em;
 }
 
-::-webkit-scrollbar-thumb:hover {
-    background: var(--primary-dark);
+strong {
+    font-weight: 700;
 }
 
 ::selection {
-    background: var(--primary);
-    color: #fff;
+    background: var(--highlight);
+    color: #0B2A1C;
 }
 
-/* ---------- NAVBAR ---------- */
-.navbar {
-    position: fixed;
-    top: 0;
-    width: 100%;
-    height: var(--nav-h);
-    background: color-mix(in srgb, var(--bg) 82%, transparent);
-    backdrop-filter: saturate(160%) blur(14px);
-    -webkit-backdrop-filter: saturate(160%) blur(14px);
-    border-bottom: 1px solid transparent;
-    z-index: 1000;
-    transition: border-color .3s ease, background .3s ease, box-shadow .3s ease;
+/* Foco grueso y separado del borde: quien navega con teclado tiene que
+   encontrarlo de un vistazo, no adivinarlo. */
+:focus-visible {
+    outline: 3px solid var(--primary);
+    outline-offset: 3px;
+    border-radius: 6px;
 }
 
-.navbar.scrolled {
-    border-bottom-color: var(--border);
-    box-shadow: var(--shadow-sm);
-}
-
-.nav-content {
-    max-width: 1200px;
-    height: 100%;
-    margin: 0 auto;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 0 2rem;
-}
-
-.logo {
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
-    font-weight: 800;
-    font-size: 1.25rem;
-    color: var(--text-main);
-    font-family: 'Poppins', sans-serif;
-}
-
-.logo img {
-    height: 46px;
-}
-
-.nav-links {
-    display: flex;
-    gap: 2rem;
-    list-style: none;
-    align-items: center;
-}
-
-.nav-links a {
-    color: var(--text-main);
-    text-decoration: none;
-    font-weight: 500;
-    font-size: 0.98rem;
-    position: relative;
-    transition: color .25s;
-}
-
-.nav-links a::after {
-    content: '';
+.visually-hidden {
     position: absolute;
-    left: 0;
-    bottom: -6px;
-    width: 0;
-    height: 2px;
-    border-radius: 2px;
-    background: var(--primary);
-    transition: width .25s var(--ease);
-}
-
-.nav-links a:hover {
-    color: var(--primary);
-}
-
-.nav-links a:hover::after {
-    width: 100%;
-}
-
-.nav-links a.nav-cta {
-    padding: 0.5rem 1.1rem;
-    border-radius: 50px;
-    background: var(--primary);
-    color: #fff;
-    font-weight: 600;
-}
-
-.nav-links a.nav-cta::after {
-    display: none;
-}
-
-.nav-links a.nav-cta:hover {
-    background: var(--primary-dark);
-    transform: translateY(-1px);
-}
-
-.nav-actions {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-}
-
-.theme-toggle {
-    background: var(--surface-2);
-    border: 1px solid var(--border);
-    color: var(--text-main);
-    width: 42px;
-    height: 42px;
-    border-radius: 50%;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.1rem;
-    transition: transform .3s var(--ease), background .3s;
-}
-
-.theme-toggle:hover {
-    transform: rotate(-20deg) scale(1.05);
-    color: var(--primary);
-}
-
-.menu-toggle {
-    display: none;
-    background: none;
-    border: none;
-    font-size: 1.5rem;
-    color: var(--text-main);
-    cursor: pointer;
-}
-
-/* ---------- LAYOUT ---------- */
-section {
-    padding: 6rem 2rem;
-    width: 100%;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
 }
 
 .container {
-    max-width: 1200px;
-    margin: 0 auto;
-}
-
-.eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    font-size: 0.82rem;
-    font-weight: 700;
-    letter-spacing: .12em;
-    text-transform: uppercase;
-    color: var(--primary);
-    margin-bottom: 1rem;
-}
-
-.eyebrow::before {
-    content: '';
-    width: 26px;
-    height: 2px;
-    background: var(--primary);
-}
-
-h2 {
-    font-family: 'Poppins', sans-serif;
-    font-size: clamp(2rem, 4vw, 2.8rem);
-    font-weight: 800;
-    color: var(--text-main);
-    line-height: 1.1;
-    margin-bottom: 1.2rem;
-}
-
-.section-head {
-    text-align: center;
-    max-width: 720px;
-    margin: 0 auto 3.5rem;
-}
-
-.section-subtitle {
-    font-size: 1.2rem;
-    color: var(--text-muted);
-    line-height: 1.6;
-}
-
-/* ---------- BUTTONS ---------- */
-.btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.6rem;
-    padding: 0.9rem 1.8rem;
-    border-radius: 50px;
-    font-weight: 600;
-    font-size: 1rem;
-    text-decoration: none;
-    cursor: pointer;
-    border: 2px solid transparent;
-    transition: transform .25s var(--ease), box-shadow .25s, background .25s, color .25s;
-}
-
-.btn-primary {
-    background: var(--primary);
-    color: #fff;
-    box-shadow: 0 12px 28px rgba(46, 125, 88, 0.35);
-}
-
-.btn-primary:hover {
-    background: var(--primary-dark);
-    transform: translateY(-3px);
-    box-shadow: 0 18px 38px rgba(46, 125, 88, 0.45);
-}
-
-.btn-ghost {
-    background: transparent;
-    color: var(--text-main);
-    border-color: var(--border);
-}
-
-.btn-ghost:hover {
-    border-color: var(--primary);
-    color: var(--primary);
-    transform: translateY(-3px);
-}
-
-/* ---------- HERO ---------- */
-.hero {
-    position: relative;
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    padding-top: calc(var(--nav-h) + 2rem);
-    overflow: hidden;
-}
-
-.hero::before {
-    /* malla de color suave */
-    content: '';
-    position: absolute;
-    inset: 0;
-    background:
-        radial-gradient(60% 60% at 78% 18%, rgba(76, 167, 123, 0.22), transparent 60%),
-        radial-gradient(50% 50% at 12% 85%, rgba(46, 125, 88, 0.18), transparent 60%),
-        var(--bg);
-    z-index: -2;
-}
-
-.hero::after {
-    /* puntos sutiles */
-    content: '';
-    position: absolute;
-    inset: 0;
-    background-image: radial-gradient(currentColor 1px, transparent 1px);
-    background-size: 32px 32px;
-    color: var(--primary);
-    opacity: .05;
-    z-index: -1;
-    mask-image: radial-gradient(70% 70% at 50% 40%, #000, transparent);
-    -webkit-mask-image: radial-gradient(70% 70% at 50% 40%, #000, transparent);
-}
-
-.hero-content {
-    max-width: 1200px;
     width: 100%;
-    margin: 0 auto;
-    display: grid;
-    grid-template-columns: 1.05fr 1fr;
-    gap: 3rem;
-    align-items: center;
-}
-
-.hero-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    color: var(--primary);
-    padding: 0.45rem 1rem;
-    border-radius: 50px;
-    font-size: 0.88rem;
-    font-weight: 600;
-    margin-bottom: 1.5rem;
-    box-shadow: var(--shadow-sm);
-}
-
-.hero-badge .dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--primary);
-    box-shadow: 0 0 0 0 rgba(46, 125, 88, .6);
-    animation: pulse 2s infinite;
-}
-
-@keyframes pulse {
-    0% { box-shadow: 0 0 0 0 rgba(46, 125, 88, .5); }
-    70% { box-shadow: 0 0 0 10px rgba(46, 125, 88, 0); }
-    100% { box-shadow: 0 0 0 0 rgba(46, 125, 88, 0); }
-}
-
-.hero-text h1 {
-    font-family: 'Poppins', sans-serif;
-    font-size: clamp(2.8rem, 6vw, 4.4rem);
-    font-weight: 800;
-    line-height: 1.05;
-    margin-bottom: 1.3rem;
-    letter-spacing: -0.02em;
-}
-
-.hero-text h1 .grad {
-    background: linear-gradient(120deg, var(--primary), var(--accent));
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-}
-
-.hero-text p {
-    font-size: 1.22rem;
-    color: var(--text-muted);
-    max-width: 540px;
-    margin-bottom: 2rem;
-}
-
-.hero-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1rem;
-    margin-bottom: 2.5rem;
-}
-
-.hero-mini-stats {
-    display: flex;
-    gap: 2.5rem;
-    flex-wrap: wrap;
-}
-
-.hero-mini-stats .num {
-    font-family: 'Poppins', sans-serif;
-    font-size: 1.8rem;
-    font-weight: 800;
-    color: var(--primary);
-    line-height: 1;
-}
-
-.hero-mini-stats .lbl {
-    font-size: 0.85rem;
-    color: var(--text-muted);
-    margin-top: 0.25rem;
-}
-
-/* ---------- DEVICE CLUSTER (mockups ladeados) ---------- */
-.device-stage {
-    position: relative;
-    height: 600px;
-    perspective: 1800px;
-    /* sin preserve-3d: evita que los planos rotados se intersecten entre sí */
-    transform-style: flat;
-}
-
-.device-stage .glow {
-    position: absolute;
-    inset: 12% 8%;
-    background: radial-gradient(circle, var(--accent), transparent 70%);
-    filter: blur(56px);
-    opacity: .38;
-    z-index: 0;
-}
-
-.device {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: 270px;
-    transition: transform .6s var(--ease);
-    will-change: transform;
-}
-
-/* teléfono central protagonista */
-.device--main {
-    z-index: 4;
-    transform: translate(-50%, -50%) rotateY(-18deg) rotateX(4deg) rotateZ(-1deg);
-    animation: floatA 7s ease-in-out infinite;
-}
-
-/* teléfono trasero izquierdo */
-.device--left {
-    z-index: 2;
-    transform: translate(-103%, -44%) rotateY(-24deg) rotateX(5deg) rotateZ(-3deg) scale(.8);
-    filter: brightness(.94);
-    animation: floatB 8s ease-in-out infinite;
-}
-
-/* teléfono trasero derecho */
-.device--right {
-    z-index: 3;
-    transform: translate(-2%, -54%) rotateY(-13deg) rotateX(2deg) rotateZ(3deg) scale(.84);
-    filter: brightness(.97);
-    animation: floatC 6.5s ease-in-out infinite;
-}
-
-@keyframes floatA {
-    0%, 100% { translate: 0 0; }
-    50% { translate: 0 -22px; }
-}
-
-@keyframes floatB {
-    0%, 100% { translate: 0 0; }
-    50% { translate: 0 -14px; }
-}
-
-@keyframes floatC {
-    0%, 100% { translate: 0 0; }
-    50% { translate: 0 -30px; }
-}
-
-/* ---------- PHONE FRAME ---------- */
-.phone-frame {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 9 / 19.5;
-    background: var(--phone-frame);
-    border-radius: 34px;
-    padding: 9px;
-    box-shadow: var(--shadow-lg), inset 0 0 0 2px rgba(255, 255, 255, 0.06);
-}
-
-.phone-frame::before {
-    /* notch / isla */
-    content: '';
-    position: absolute;
-    top: 14px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 34%;
-    height: 18px;
-    background: var(--phone-frame);
-    border-radius: 0 0 14px 14px;
-    z-index: 3;
-}
-
-.phone-frame::after {
-    /* botón lateral */
-    content: '';
-    position: absolute;
-    right: -2px;
-    top: 28%;
-    width: 3px;
-    height: 56px;
-    border-radius: 3px;
-    background: rgba(255, 255, 255, 0.12);
-}
-
-.phone-screen {
-    position: relative;
-    width: 100%;
-    height: 100%;
-    border-radius: 26px;
-    overflow: hidden;
-    background: #000;
-}
-
-.phone-screen img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
-.phone-screen .glare {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(135deg,
-            rgba(255, 255, 255, 0.13) 0%,
-            rgba(255, 255, 255, 0.06) 22%,
-            rgba(255, 255, 255, 0.015) 42%,
-            transparent 62%);
-    pointer-events: none;
-}
-
-/* mockup estático reutilizable (secciones) */
-.phone-mockup {
-    width: 100%;
-    max-width: 280px;
-    margin: 0 auto;
-}
-
-.phone-mockup.tilt {
-    transform: rotateY(-16deg) rotateX(4deg) rotateZ(-2deg);
-    transition: transform .5s var(--ease);
-}
-
-.phone-mockup.tilt.tilt-right {
-    transform: rotateY(16deg) rotateX(4deg) rotateZ(2deg);
-}
-
-.phone-mockup.tilt:hover {
-    transform: rotateY(0) rotateX(0) rotateZ(0);
-}
-
-/* ---------- STATS STRIP ---------- */
-.stats-strip {
-    background: var(--bg-alt);
-}
-
-.stats-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 1.5rem;
-}
-
-.stat-card {
-    background: var(--surface);
-    padding: 2rem;
-    border-radius: var(--radius);
-    text-align: center;
-    border: 1px solid var(--border);
-    box-shadow: var(--shadow-sm);
-    transition: transform .3s var(--ease), box-shadow .3s;
-}
-
-.stat-card:hover {
-    transform: translateY(-6px);
-    box-shadow: var(--shadow-md);
-}
-
-.stat-number {
-    font-family: 'Poppins', sans-serif;
-    font-size: 2.6rem;
-    font-weight: 800;
-    color: var(--primary);
-    line-height: 1;
-    margin-bottom: 0.4rem;
-}
-
-.stat-label {
-    color: var(--text-muted);
-    font-size: 0.98rem;
-}
-
-/* ---------- OBJETIVO ---------- */
-.objective-box {
-    /* verde fijo (no depende del tema) para contraste estable del texto */
-    background: linear-gradient(135deg, #2E7D58, #1e523a);
-    color: #fff;
-    border-radius: var(--radius-lg);
-    padding: 3.5rem;
-    text-align: center;
-    box-shadow: var(--shadow-md);
-    position: relative;
-    overflow: hidden;
-}
-
-.objective-box::before {
-    content: '\f140';
-    font-family: 'Font Awesome 6 Free';
-    font-weight: 900;
-    position: absolute;
-    right: -10px;
-    bottom: -30px;
-    font-size: 12rem;
-    opacity: .08;
-}
-
-.objective-text {
-    font-size: clamp(1.2rem, 2.3vw, 1.6rem);
-    font-weight: 500;
-    line-height: 1.6;
-    max-width: 880px;
-    margin: 0 auto;
-}
-
-.objective-text strong {
-    color: #9FE7BF;
-    font-weight: 700;
-}
-
-/* ---------- MENÚS (cards) ---------- */
-.menu-showcase {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 1.8rem;
-}
-
-.menu-card {
-    background: var(--surface);
-    padding: 2.5rem 2rem;
-    border-radius: var(--radius);
-    border: 1px solid var(--border);
-    box-shadow: var(--shadow-sm);
-    position: relative;
-    overflow: hidden;
-    transition: transform .3s var(--ease), box-shadow .3s, border-color .3s;
-}
-
-.menu-card::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 4px;
-    background: linear-gradient(90deg, var(--primary), var(--accent));
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform .4s var(--ease);
-}
-
-.menu-card:hover {
-    transform: translateY(-8px);
-    box-shadow: var(--shadow-md);
-    border-color: transparent;
-}
-
-.menu-card:hover::before {
-    transform: scaleX(1);
-}
-
-.menu-number {
-    font-family: 'Poppins', sans-serif;
-    font-size: 0.85rem;
-    font-weight: 700;
-    color: var(--primary);
-    letter-spacing: .1em;
-}
-
-.menu-icon {
-    width: 64px;
-    height: 64px;
-    border-radius: 16px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.7rem;
-    color: #fff;
-    background: linear-gradient(135deg, var(--primary), var(--accent));
-    margin: 0.8rem 0 1.2rem;
-    box-shadow: 0 10px 24px rgba(46, 125, 88, 0.3);
-}
-
-.menu-card h3 {
-    font-family: 'Poppins', sans-serif;
-    font-size: 1.4rem;
-    margin-bottom: 0.6rem;
-}
-
-.menu-card p {
-    color: var(--text-muted);
-}
-
-/* ---------- FUNCIONALIDADES — BENTO ---------- */
-.bento {
-    display: grid;
-    grid-template-columns: repeat(12, 1fr);
-    grid-auto-rows: minmax(200px, auto);
-    gap: 1.4rem;
-}
-
-.bento-cell {
-    position: relative;
-    border-radius: var(--radius);
-    border: 1px solid var(--border);
-    background: var(--surface);
-    box-shadow: var(--shadow-sm);
-    overflow: hidden;
-    transition: transform .35s var(--ease), box-shadow .35s, border-color .35s;
-}
-
-.bento-cell:hover {
-    transform: translateY(-6px);
-    box-shadow: var(--shadow-md);
-    border-color: transparent;
-}
-
-.bento .c-shot-lg { grid-column: span 5; grid-row: span 2; }
-.bento .c-detalle { grid-column: span 7; }
-.bento .c-filtros { grid-column: span 4; }
-.bento .c-colab   { grid-column: span 3; }
-.bento .c-gestion { grid-column: span 7; }
-.bento .c-shot-sm { grid-column: span 5; }
-
-/* celda con captura de la app */
-.bento-shot { padding: 0; }
-
-.bento-shot img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-}
-
-.bento-shot .shot-cap {
-    position: absolute;
-    inset: auto 0 0 0;
-    padding: 1.4rem 1.5rem;
-    background: linear-gradient(transparent, rgba(8, 24, 16, 0.9));
-    color: #fff;
-}
-
-.bento-shot .shot-cap h4 {
-    font-family: 'Poppins', sans-serif;
-    font-size: 1.15rem;
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-}
-
-.bento-shot .shot-cap p {
-    font-size: 0.9rem;
-    opacity: 0.85;
-    margin-top: 0.2rem;
-}
-
-/* celda de característica */
-.bento-feature {
-    padding: 2rem;
-    display: flex;
-    flex-direction: column;
-}
-
-.bento-feature .b-icon {
-    width: 50px;
-    height: 50px;
-    border-radius: 14px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.3rem;
-    color: #fff;
-    background: linear-gradient(135deg, var(--primary), var(--accent));
-    box-shadow: 0 10px 22px rgba(46, 125, 88, 0.28);
-    margin-bottom: 1.1rem;
-}
-
-.bento-feature h3 {
-    font-family: 'Poppins', sans-serif;
-    font-size: 1.3rem;
-    margin-bottom: 0.5rem;
-}
-
-.bento-feature p {
-    color: var(--text-muted);
-    margin-bottom: 1rem;
-}
-
-.bento-tags {
-    list-style: none;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    margin-top: auto;
-}
-
-.bento-tags li {
-    font-size: 0.8rem;
-    font-weight: 600;
-    color: var(--primary);
-    background: var(--surface-2);
-    padding: 0.3rem 0.7rem;
-    border-radius: 50px;
-}
-
-@media (max-width: 900px) {
-    .bento { grid-template-columns: repeat(2, 1fr); }
-
-    .bento .c-shot-lg,
-    .bento .c-detalle,
-    .bento .c-filtros,
-    .bento .c-colab,
-    .bento .c-gestion,
-    .bento .c-shot-sm {
-        grid-column: span 2;
-        grid-row: auto;
-    }
-
-    .bento .c-shot-lg,
-    .bento .c-shot-sm { min-height: 300px; }
-}
-
-@media (max-width: 560px) {
-    .bento { grid-template-columns: 1fr; }
-
-    .bento .c-shot-lg,
-    .bento .c-detalle,
-    .bento .c-filtros,
-    .bento .c-colab,
-    .bento .c-gestion,
-    .bento .c-shot-sm {
-        grid-column: span 1;
-    }
-}
-
-/* ---------- EXTRA SCREENS ---------- */
-.extra-title {
-    text-align: center;
-    font-family: 'Poppins', sans-serif;
-    font-size: 1.6rem;
-    margin: 1rem 0 3rem;
-    color: var(--text-main);
-}
-
-.extra-screens-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 2.5rem;
-    perspective: 1400px;
-}
-
-.mini-screen-card {
-    text-align: center;
-}
-
-.mini-screen-card .phone-mockup {
-    max-width: 200px;
-    transition: transform .45s var(--ease);
-}
-
-.mini-screen-card:hover .phone-mockup {
-    transform: translateY(-8px);
-}
-
-.mini-screen-card h4 {
-    margin-top: 1.2rem;
-    font-size: 1.05rem;
-    color: var(--text-main);
-}
-
-/* ---------- TEAM ---------- */
-.team-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 2rem;
-}
-
-.team-card {
-    background: var(--surface);
-    border-radius: var(--radius);
-    padding: 2.5rem;
-    border: 1px solid var(--border);
-    box-shadow: var(--shadow-sm);
-    transition: transform .3s var(--ease), box-shadow .3s;
-}
-
-.team-card:hover {
-    transform: translateY(-8px);
-    box-shadow: var(--shadow-md);
-}
-
-.team-avatar {
-    width: 90px;
-    height: 90px;
-    background: linear-gradient(135deg, var(--primary), var(--accent));
-    border-radius: 24px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-family: 'Poppins', sans-serif;
-    font-size: 2rem;
-    color: #fff;
-    font-weight: 700;
-    margin-bottom: 1.4rem;
-    box-shadow: 0 12px 28px rgba(46, 125, 88, 0.3);
-}
-
-.team-card h3 {
-    font-family: 'Poppins', sans-serif;
-    font-size: 1.4rem;
-}
-
-.team-role {
-    color: var(--primary);
-    font-weight: 700;
-    margin: 0.2rem 0 1rem;
-}
-
-.team-card p.bio {
-    color: var(--text-muted);
-}
-
-/* ---------- BANNER ALFABETIZACIÓN ---------- */
-.legal-banner {
-    position: relative;
-    background: linear-gradient(135deg, #16462f, #2E7D58);
-    border-radius: var(--radius-lg);
-    padding: 3.5rem;
-    color: #fff;
-    overflow: hidden;
-    display: grid;
-    grid-template-columns: 1.4fr 1fr;
-    gap: 2rem;
-    align-items: center;
-    box-shadow: var(--shadow-md);
-}
-
-.legal-banner::after {
-    content: '\f0e3';
-    font-family: 'Font Awesome 6 Free';
-    font-weight: 900;
-    position: absolute;
-    right: 2rem;
-    bottom: -2rem;
-    font-size: 11rem;
-    opacity: .12;
-}
-
-.legal-banner .eyebrow {
-    color: #9FE7BF;
-}
-
-.legal-banner .eyebrow::before {
-    background: #9FE7BF;
-}
-
-.legal-banner h2 {
-    color: #fff;
-}
-
-.legal-banner p {
-    color: rgba(255, 255, 255, 0.9);
-    font-size: 1.1rem;
-    margin-bottom: 1.8rem;
-}
-
-.legal-banner .btn-light {
-    background: #fff;
-    color: var(--primary-dark);
-}
-
-.legal-banner .btn-light:hover {
-    transform: translateY(-3px);
-    box-shadow: var(--shadow-md);
-}
-
-.legal-points {
-    list-style: none;
-    display: grid;
-    gap: 0.8rem;
-    position: relative;
-    z-index: 1;
-}
-
-.legal-points li {
-    display: flex;
-    align-items: center;
-    gap: 0.7rem;
-    font-weight: 500;
-}
-
-.legal-points li i {
-    color: #9FE7BF;
-}
-
-/* ---------- ACCESIBILIDAD ---------- */
-.a11y-badges {
-    list-style: none;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 0.7rem;
-    margin-bottom: 3rem;
-}
-
-.a11y-badges li {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    padding: 0.5rem 1.1rem;
-    border-radius: 999px;
-    background: var(--surface-2);
-    border: 1px solid var(--border);
-    font-size: 0.88rem;
-    font-weight: 600;
-}
-
-.a11y-badges li i {
-    color: var(--primary);
-}
-
-.a11y-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 1.5rem;
-}
-
-.a11y-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 2.2rem;
-    box-shadow: var(--shadow-sm);
-    transition: transform .3s var(--ease), border-color .3s ease;
-}
-
-.a11y-card:hover {
-    transform: translateY(-6px);
-    border-color: var(--primary);
-}
-
-.a11y-card .ic {
-    width: 52px;
-    height: 52px;
-    display: grid;
-    place-items: center;
-    border-radius: 14px;
-    background: color-mix(in srgb, var(--primary) 12%, transparent);
-    color: var(--primary);
-    font-size: 1.35rem;
-    margin-bottom: 1.1rem;
-}
-
-.a11y-card h3 {
-    font-family: 'Poppins', sans-serif;
-    font-size: 1.2rem;
-    margin-bottom: 0.5rem;
-}
-
-.a11y-card p {
-    color: var(--text-muted);
-}
-
-/* ---------- FOOTER ---------- */
-footer {
-    background: var(--bg-footer);
-    color: rgba(255, 255, 255, 0.85);
-    padding: 4rem 2rem 2.5rem;
-    text-align: center;
-}
-
-.footer-logo {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.7rem;
-    font-weight: 800;
-    font-size: 1.6rem;
-    font-family: 'Poppins', sans-serif;
-    color: #fff;
-    margin-bottom: 0.8rem;
-}
-
-.footer-logo img {
-    height: 54px;
-}
-
-.footer-tag {
-    color: rgba(255, 255, 255, 0.75);
-    margin-bottom: 1.5rem;
-}
-
-.footer-bottom {
-    margin-top: 2rem;
-    padding-top: 2rem;
-    border-top: 1px solid rgba(255, 255, 255, 0.12);
-    font-size: 0.85rem;
-    color: rgba(255, 255, 255, 0.55);
-}
-
-/* ---------- BETA TESTERS ---------- */
-/* Va justo antes del pie a propósito: quien llegó hasta acá ya leyó qué es la
-   app, y es el momento en que tiene sentido pedirle que la pruebe. */
-.beta-strip {
-    background: var(--bg-alt);
-}
-
-.beta-box {
-    display: grid;
-    grid-template-columns: 1.4fr 1fr;
-    gap: clamp(2rem, 5vw, 4rem);
-    align-items: center;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-lg);
-    padding: clamp(2rem, 4vw, 3.4rem);
-    box-shadow: var(--shadow-md);
-}
-
-.beta-box h2 {
-    margin: .6rem 0 1rem;
-}
-
-.beta-box p {
-    color: var(--text-muted);
-    margin-bottom: 1rem;
-}
-
-.beta-detalle {
-    font-size: .95rem;
-}
-
-.beta-acciones {
-    display: flex;
-    flex-wrap: wrap;
-    gap: .9rem;
-    margin-top: 1.6rem;
-}
-
-.beta-pasos {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-    margin: 0;
-    padding: 0;
-}
-
-.beta-pasos li {
-    display: flex;
-    align-items: center;
-    gap: .9rem;
-    padding: 1rem 1.2rem;
-    background: var(--surface-2);
-    border-radius: var(--radius);
-    font-weight: 600;
-    color: var(--text-main);
-}
-
-/* El número va como texto, no como ::before decorativo: es parte de la
-   instrucción y un lector de pantalla tiene que anunciarlo. */
-.beta-pasos span {
-    flex: none;
-    width: 34px;
-    height: 34px;
-    display: grid;
-    place-items: center;
-    border-radius: 50%;
-    background: var(--primary);
-    color: var(--white);
-    font-weight: 700;
-}
-
-@media (max-width: 968px) {
-    .beta-box {
-        grid-template-columns: 1fr;
-    }
-}
-
-/* ---------- REVEAL ANIMATION ---------- */
-/* Ojo con el `.js`: sin él, todo lo que lleva .reveal arranca invisible y solo
-   lo revela el IntersectionObserver. Con JS bloqueado, o para un rastreador, la
-   página se vería casi vacía —son 23 bloques—. Por eso la animación vive dentro
-   de .js, que agrega el propio script del <head>: sin JS no hay animación, pero
-   el contenido está. */
-.js .reveal {
-    opacity: 0;
-    transform: translateY(36px);
-    transition: opacity .7s var(--ease), transform .7s var(--ease);
-}
-
-.js .reveal.visible {
-    opacity: 1;
-    transform: none;
-}
-
-/* Quien pidió menos movimiento ve el contenido de una, sin desplazamiento. */
-@media (prefers-reduced-motion: reduce) {
-    .js .reveal {
-        opacity: 1;
-        transform: none;
-        transition: none;
-    }
-}
-
-/* ---------- RESPONSIVE ---------- */
-@media (max-width: 968px) {
-    .hero {
-        min-height: auto;
-        padding-bottom: 3rem;
-    }
-
-    .hero-content {
-        grid-template-columns: 1fr;
-        text-align: center;
-        gap: 1rem;
-    }
-
-    .hero-text p {
-        margin-left: auto;
-        margin-right: auto;
-    }
-
-    .hero-actions,
-    .hero-mini-stats {
-        justify-content: center;
-    }
-
-    .device-stage {
-        height: 480px;
-        margin-top: 1rem;
-        transform: scale(.72);
-    }
-
-    .feature-block,
-    .feature-block.reverse {
-        grid-template-columns: 1fr;
-        gap: 2.5rem;
-    }
-
-    .feature-block.reverse .feature-visual {
-        order: 0;
-    }
-
-    .feature-text {
-        text-align: center;
-    }
-
-    .feature-text h3 {
-        justify-content: center;
-    }
-
-    .feature-list li {
-        text-align: left;
-    }
-
-    .legal-banner {
-        grid-template-columns: 1fr;
-        text-align: center;
-        padding: 2.5rem;
-    }
-
-    .legal-banner .eyebrow,
-    .legal-points li {
-        justify-content: center;
-    }
-
-    .nav-links {
-        position: fixed;
-        top: var(--nav-h);
-        left: 0;
-        right: 0;
-        background: var(--bg);
-        border-bottom: 1px solid var(--border);
-        flex-direction: column;
-        gap: 1.2rem;
-        padding: 2rem;
-        transform: translateY(-150%);
-        transition: transform .35s var(--ease);
-    }
-
-    .nav-links.active {
-        transform: translateY(0);
-        box-shadow: var(--shadow-md);
-    }
-
-    .menu-toggle {
-        display: block;
-    }
-}
-
-@media (max-width: 520px) {
-    section {
-        padding: 4rem 1.3rem;
-    }
-
-    .objective-box,
-    .legal-banner {
-        padding: 2rem 1.5rem;
-    }
-
-    .hero-mini-stats {
-        gap: 1.5rem;
-    }
-}
-
-/* ---------- REDUCED MOTION ---------- */
-@media (prefers-reduced-motion: reduce) {
-    *,
-    .device--main,
-    .device--left,
-    .device--right {
-        animation: none !important;
-        transition: none !important;
-        scroll-behavior: auto;
-    }
+    max-width: var(--container);
+    margin-inline: auto;
+    padding-inline: var(--gutter);
 }
 
 /* ------------------------------------------------------------
    Salto al contenido
    ------------------------------------------------------------
-   Vive acá y no dentro de una página porque lo necesita cualquiera:
-   estaba solo en testers-form/styles.css y la página de privacidad
-   nació mostrando el enlace siempre visible, en vez de solo al
-   enfocarlo con el teclado.
+   Vive acá y no dentro de una página porque lo necesita cualquiera.
    Es el primer control que encuentra quien navega sin mouse.
    ------------------------------------------------------------ */
 .skip-link {
     position: absolute;
     left: 1rem;
     top: -100px;
-    z-index: 200;
-    background: var(--primary);
-    color: #fff;
+    z-index: 2000;
+    background: var(--fill);
+    color: var(--on-fill);
     padding: 0.8rem 1.4rem;
     border-radius: 0 0 12px 12px;
     font-weight: 700;
@@ -1406,4 +253,1291 @@ footer {
 .skip-link:focus,
 .skip-link:focus-visible {
     top: 0;
+}
+
+/* ------------------------------------------------------------
+   Barra de navegación
+   ------------------------------------------------------------ */
+.navbar {
+    position: fixed;
+    inset: 0 0 auto;
+    height: var(--nav-h);
+    z-index: 1000;
+    background: color-mix(in srgb, var(--bg) 90%, transparent);
+    -webkit-backdrop-filter: saturate(140%) blur(12px);
+    backdrop-filter: saturate(140%) blur(12px);
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.navbar.scrolled {
+    border-bottom-color: var(--border);
+}
+
+.nav-content {
+    max-width: var(--container);
+    height: 100%;
+    margin: 0 auto;
+    padding-inline: var(--gutter);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-weight: 800;
+    font-size: 1.2rem;
+    letter-spacing: -0.01em;
+    color: var(--text-main);
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.logo img {
+    height: 36px;
+    width: auto;
+}
+
+/* Los enlaces van a la derecha, junto a los botones: el logo queda solo a
+   la izquierda, como el nombre de una estación. */
+.nav-principal {
+    margin-left: auto;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 0.15rem;
+    list-style: none;
+}
+
+.nav-links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-height: 44px;
+    padding: 0 0.85rem;
+    border-radius: var(--radius-pill);
+    color: var(--text-main);
+    font-size: var(--fs-ui);
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.nav-links a .fa-arrow-up-right-from-square {
+    font-size: 0.75em;
+    color: var(--text-muted);
+}
+
+.nav-links a.nav-cta {
+    margin-left: 0.5rem;
+    padding: 0 1.2rem;
+    background: var(--fill);
+    color: var(--on-fill);
+}
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.theme-toggle,
+.menu-toggle {
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--text-main);
+    font-size: 1.05rem;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.theme-toggle:active,
+.menu-toggle:active {
+    transform: scale(0.95);
+}
+
+.menu-toggle {
+    display: none;
+    font-size: 1.2rem;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .nav-links a:hover {
+        background: var(--surface-2);
+    }
+
+    .nav-links a.nav-cta:hover {
+        background: var(--fill-hover);
+    }
+
+    .theme-toggle:hover,
+    .menu-toggle:hover {
+        background: var(--surface-2);
+        border-color: var(--border-strong);
+    }
+}
+
+/* ------------------------------------------------------------
+   Botones
+   ------------------------------------------------------------ */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    min-height: 3.25rem;
+    padding: 0.8rem 1.6rem;
+    border-radius: var(--radius-pill);
+    border: 2px solid transparent;
+    font: inherit;
+    font-size: 1.0625rem;
+    font-weight: 700;
+    line-height: 1.2;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.16s var(--ease);
+}
+
+/* Responde al dedo: el botón se hunde apenas al presionarlo. */
+.btn:active {
+    transform: scale(0.97);
+}
+
+.btn-primary {
+    background: var(--fill);
+    color: var(--on-fill);
+}
+
+.btn-ghost {
+    background: transparent;
+    color: var(--text-main);
+    border-color: var(--border-strong);
+}
+
+/* Sobre un campo verde de letrero */
+.btn-light {
+    background: #FFFFFF;
+    color: #1E523A;
+}
+
+.btn-outline-light {
+    background: transparent;
+    color: #FFFFFF;
+    border-color: rgba(255, 255, 255, 0.55);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .btn-primary:hover {
+        background: var(--fill-hover);
+    }
+
+    .btn-ghost:hover {
+        border-color: var(--primary);
+        color: var(--primary);
+    }
+
+    .btn-light:hover {
+        background: #E6F6EC;
+    }
+
+    .btn-outline-light:hover {
+        border-color: #FFFFFF;
+        background: rgba(255, 255, 255, 0.08);
+    }
+}
+
+/* ------------------------------------------------------------
+   Secciones
+   ------------------------------------------------------------ */
+.seccion {
+    padding-block: var(--section-y);
+}
+
+.seccion--alt {
+    background: var(--bg-alt);
+}
+
+/* Cabecera de sección: título y bajada alineados a la izquierda, como un
+   letrero. Centrar cada bloque obliga al ojo a buscar el inicio de cada
+   renglón. */
+.seccion-cabecera {
+    max-width: 46rem;
+    margin-bottom: clamp(2.5rem, 5vw, 3.75rem);
+}
+
+.seccion-cabecera h2,
+.seccion h2 {
+    font-size: var(--fs-h2);
+}
+
+.seccion-intro {
+    margin-top: 1.1rem;
+    font-size: var(--fs-lead);
+    color: var(--text-muted);
+    max-width: 40rem;
+}
+
+/* ------------------------------------------------------------
+   Teléfono
+   ------------------------------------------------------------ */
+.telefono {
+    width: 100%;
+    max-width: 18.5rem;
+    margin-inline: auto;
+}
+
+.phone-frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 9 / 19.5;
+    background: var(--phone-frame);
+    border-radius: 2.6rem;
+    padding: 0.6rem;
+    box-shadow: var(--shadow-phone), inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+/* Isla de la cámara */
+.phone-frame::before {
+    content: '';
+    position: absolute;
+    top: 1.05rem;
+    left: 50%;
+    width: 28%;
+    height: 1.35rem;
+    transform: translateX(-50%);
+    background: var(--phone-frame);
+    border-radius: var(--radius-pill);
+    z-index: 3;
+}
+
+.phone-screen {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 2.05rem;
+    overflow: hidden;
+    background: #000;
+}
+
+.phone-screen img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+}
+
+/* ------------------------------------------------------------
+   Ruta: una línea con paradas
+   ------------------------------------------------------------
+   Es la pieza que da nombre al proyecto y se usa solo para
+   secuencias reales: los pasos de la app, los del programa de
+   pruebas. Cada parada lleva su número como texto —no como adorno
+   en ::before— porque es parte de la instrucción y un lector de
+   pantalla tiene que anunciarlo.
+   ------------------------------------------------------------ */
+.ruta {
+    --parada: 2.75rem;
+    --linea: 4px;
+    position: relative;
+    list-style: none;
+}
+
+.ruta::before {
+    content: '';
+    position: absolute;
+    top: calc(var(--parada) / 2);
+    bottom: calc(var(--parada) / 2);
+    left: calc(var(--parada) / 2 - var(--linea) / 2);
+    width: var(--linea);
+    border-radius: var(--linea);
+    background: var(--accent-soft);
+}
+
+.parada {
+    position: relative;
+    display: grid;
+    grid-template-columns: var(--parada) minmax(0, 1fr);
+    column-gap: 1.25rem;
+    align-items: start;
+    /* Si la parada es más alta que su contenido (por la fila vecina), el
+       espacio sobra abajo; repartido entre filas, desalinearía los títulos. */
+    align-content: start;
+}
+
+.parada-num {
+    position: relative;
+    z-index: 1;
+    width: var(--parada);
+    height: var(--parada);
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 4px solid var(--primary);
+    color: var(--primary);
+    font-weight: 800;
+    font-size: 1.05rem;
+    line-height: 1;
+    transition: background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* ------------------------------------------------------------
+   Letrero: el campo verde de las decisiones
+   ------------------------------------------------------------ */
+.letrero {
+    position: relative;
+    background: var(--field);
+    color: var(--on-field);
+    border-radius: var(--radius-lg);
+    padding: clamp(2rem, 1rem + 4vw, 4rem);
+    overflow: hidden;
+}
+
+.letrero h2 {
+    color: var(--on-field);
+}
+
+.letrero p {
+    color: var(--on-field-muted);
+}
+
+.letrero a:not(.btn) {
+    color: #FFFFFF;
+}
+
+.letrero :focus-visible {
+    outline-color: var(--highlight);
+}
+
+/* ------------------------------------------------------------
+   Pie
+   ------------------------------------------------------------ */
+.pie {
+    background: var(--bg-footer);
+    color: rgba(255, 255, 255, 0.78);
+    padding-block: clamp(3.5rem, 6vw, 5rem) 2rem;
+    font-size: var(--fs-ui);
+}
+
+.pie-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr);
+    gap: 2.5rem;
+}
+
+.pie .logo {
+    color: #FFFFFF;
+    font-size: 1.35rem;
+}
+
+.pie .logo img {
+    height: 40px;
+}
+
+.pie-lema {
+    margin-top: 1rem;
+    max-width: 22rem;
+    color: rgba(255, 255, 255, 0.78);
+}
+
+.pie-titulo {
+    font-size: var(--fs-ui);
+    font-weight: 700;
+    letter-spacing: 0;
+    color: #FFFFFF;
+    margin-bottom: 0.9rem;
+}
+
+.pie ul {
+    list-style: none;
+    display: grid;
+    gap: 0.35rem;
+}
+
+.pie a {
+    color: rgba(255, 255, 255, 0.88);
+    text-decoration-color: rgba(255, 255, 255, 0.35);
+}
+
+.pie a:focus-visible {
+    outline-color: var(--highlight);
+}
+
+.pie-base {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 2rem;
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    font-size: var(--fs-sm);
+    color: rgba(255, 255, 255, 0.66);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .pie a:hover {
+        color: #FFFFFF;
+        text-decoration-color: currentColor;
+    }
+}
+
+/* ============================================================
+   PORTADA
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   Historia: portada + por qué + cómo funciona
+   ------------------------------------------------------------
+   Un solo teléfono acompaña las tres partes. En escritorio queda
+   fijo a la derecha y cambia de pantalla según la parada que estás
+   leyendo, así cada paso se explica con su pantalla real sin repetir
+   capturas. En el celular el teléfono va bajo la portada y cada paso
+   trae su propia captura.
+   ------------------------------------------------------------ */
+.historia-marco {
+    /* `clip` y no `hidden`: recorta el plano que se sale por el borde sin
+       crear un contenedor de scroll, que rompería el teléfono fijo. */
+    overflow-x: clip;
+}
+
+.historia {
+    --phone-h: min(41rem, calc(100vh - var(--nav-h) - 4rem));
+    --phone-top: calc(var(--nav-h) + (100vh - var(--nav-h) - var(--phone-h)) / 2);
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    grid-template-areas:
+        "portada dispositivo"
+        "resto dispositivo";
+    column-gap: clamp(2.5rem, 6vw, 6rem);
+}
+
+.portada {
+    grid-area: portada;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-block: calc(var(--nav-h) + 3rem) 4rem;
+}
+
+.portada h1 {
+    /* También depende del alto: en una laptop de 720 px el titular a tamaño
+       completo empuja los botones fuera de la pantalla. */
+    font-size: clamp(2.65rem, min(1.6rem + 4.4vw, 9vh), 4.75rem);
+    line-height: 1.02;
+    letter-spacing: -0.025em;
+    max-width: 11em;
+}
+
+.portada-bajada {
+    margin-top: 1.6rem;
+    font-size: var(--fs-lead);
+    color: var(--text-muted);
+    max-width: 34rem;
+}
+
+.portada-acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+    margin-top: 2.25rem;
+}
+
+.portada-estado {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    margin-top: 1.75rem;
+    max-width: 34rem;
+    font-size: var(--fs-sm);
+    color: var(--text-muted);
+}
+
+.portada-estado i {
+    margin-top: 0.2em;
+    color: var(--primary);
+    font-size: 1.05rem;
+}
+
+/* --- El dispositivo y el plano detrás --- */
+.dispositivo {
+    grid-area: dispositivo;
+    position: relative;
+    padding-top: var(--phone-top);
+}
+
+.dispositivo-fijo {
+    position: sticky;
+    top: var(--phone-top);
+    z-index: 2;
+}
+
+.dispositivo .telefono {
+    height: var(--phone-h);
+    width: auto;
+    max-width: none;
+    aspect-ratio: 9 / 19.5;
+}
+
+.pantalla {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.35s ease;
+}
+
+.pantalla.is-activa {
+    opacity: 1;
+}
+
+/* Plano: manzanas de una cuadrícula ladeada, como la de Concepción que
+   aparece en la propia app. Se desvanece hacia el texto. */
+.plano {
+    position: absolute;
+    top: 0;
+    left: -30%;
+    width: 160%;
+    height: 100vh;
+    z-index: 0;
+    pointer-events: none;
+    /* Se desvanece hacia los bordes para que no compita con el texto */
+    -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 46%, #000 42%, transparent 100%);
+    mask-image: radial-gradient(ellipse 50% 50% at 50% 46%, #000 42%, transparent 100%);
+}
+
+.plano-manzana {
+    fill: var(--plan-block);
+}
+
+.plano-parque {
+    fill: var(--plan-park);
+}
+
+.plano-agua {
+    fill: var(--plan-water);
+}
+
+.plano-avenida {
+    fill: none;
+    stroke: var(--bg);
+    stroke-width: 16;
+    stroke-linecap: round;
+}
+
+/* Pines: un punto por categoría de la app. Son decorativos —el mapa real
+   está en la pantalla— y se distinguen por el pictograma, no por el color. */
+.pines {
+    position: absolute;
+    inset: 0 0 auto;
+    height: 100vh;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.pin {
+    position: absolute;
+    width: 3rem;
+    height: 3rem;
+    display: grid;
+    place-items: center;
+    background: var(--pin);
+    color: #FFFFFF;
+    border-radius: 50% 50% 50% 6px;
+    transform: rotate(-45deg);
+    box-shadow: 0 0 0 4px var(--bg), 0 12px 20px -8px rgba(16, 51, 36, 0.5);
+}
+
+.pin i {
+    transform: rotate(45deg);
+    font-size: 1.1rem;
+}
+
+.pin--rampa { top: 21%; left: -4%; }
+.pin--bano { top: 12%; right: -2%; }
+.pin--ascensor { top: 55%; right: -9%; }
+.pin--parking { top: 74%; left: 3%; }
+
+/* El único movimiento que nadie pidió: el teléfono sube y los puntos
+   caen sobre el plano, una vez, al cargar. */
+@media (prefers-reduced-motion: no-preference) {
+    .dispositivo-fijo {
+        animation: subir-telefono 0.9s var(--ease) 0.1s both;
+    }
+
+    .pin {
+        animation: caer-pin 0.55s var(--ease) both;
+    }
+
+    .pin--rampa { animation-delay: 0.55s; }
+    .pin--bano { animation-delay: 0.65s; }
+    .pin--ascensor { animation-delay: 0.75s; }
+    .pin--parking { animation-delay: 0.85s; }
+}
+
+/* `translate` y no `transform`: el pin ya está rotado y la animación no
+   tiene que pisar esa rotación. */
+@keyframes subir-telefono {
+    from {
+        opacity: 0;
+        translate: 0 28px;
+    }
+}
+
+@keyframes caer-pin {
+    from {
+        opacity: 0;
+        translate: 0 -16px;
+    }
+}
+
+/* --- Por qué --- */
+.historia-resto {
+    grid-area: resto;
+}
+
+.porque {
+    padding-block: var(--section-y);
+    border-top: 1px solid var(--border);
+}
+
+.porque h2 {
+    font-size: var(--fs-ui);
+    font-weight: 700;
+    letter-spacing: 0;
+    color: var(--primary);
+    margin-bottom: 1.25rem;
+}
+
+.declaracion {
+    font-size: var(--fs-statement);
+    font-weight: 700;
+    line-height: 1.22;
+    letter-spacing: -0.015em;
+    max-width: 22em;
+}
+
+.porque-sigue {
+    margin-top: 1.5rem;
+    font-size: var(--fs-lead);
+    color: var(--text-muted);
+    max-width: 36rem;
+}
+
+.objetivo {
+    margin-top: clamp(2.5rem, 5vw, 3.5rem);
+    padding: 1.6rem 1.8rem;
+    background: var(--surface-2);
+    border-radius: var(--radius);
+    max-width: 40rem;
+}
+
+.objetivo p {
+    font-size: var(--fs-body);
+    line-height: 1.6;
+}
+
+.objetivo strong {
+    color: var(--primary);
+}
+
+.objetivo figcaption {
+    margin-top: 0.9rem;
+    font-size: var(--fs-sm);
+    font-weight: 700;
+    color: var(--text-muted);
+}
+
+/* --- Cómo funciona --- */
+.como-funciona {
+    padding-bottom: var(--section-y);
+}
+
+.como-funciona h2 {
+    font-size: var(--fs-h2);
+}
+
+.ruta--historia {
+    margin-top: clamp(2.5rem, 5vw, 3.5rem);
+}
+
+/* En escritorio cada parada ocupa media pantalla: es el tiempo que el
+   teléfono necesita para mostrar su captura antes de pasar a la otra. */
+.ruta--historia .parada {
+    min-height: 52vh;
+    padding-bottom: 2rem;
+}
+
+.ruta--historia .parada:last-child {
+    min-height: 0;
+    padding-bottom: 0;
+}
+
+.parada-texto h3 {
+    font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+    padding-top: 0.35rem;
+}
+
+.parada-texto p {
+    margin-top: 0.75rem;
+    color: var(--text-muted);
+    max-width: 30rem;
+}
+
+/* La parada que estás leyendo se rellena: "usted está aquí". */
+.ruta--historia .parada.is-activa .parada-num {
+    background: var(--fill);
+    border-color: var(--fill);
+    color: var(--on-fill);
+    box-shadow: 0 0 0 6px color-mix(in srgb, var(--primary) 18%, transparent);
+}
+
+/* Capturas propias de cada paso: solo en el celular */
+.parada-captura {
+    display: none;
+}
+
+/* ------------------------------------------------------------
+   Accesibilidad
+   ------------------------------------------------------------ */
+.a11y {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+    gap: clamp(2.5rem, 7vw, 7rem);
+    align-items: start;
+}
+
+.a11y-captura {
+    position: sticky;
+    top: calc(var(--nav-h) + 2rem);
+}
+
+.a11y-captura .telefono {
+    max-width: 17rem;
+}
+
+.a11y-captura figcaption {
+    margin: 1.5rem auto 0;
+    max-width: 17rem;
+    font-size: var(--fs-sm);
+    color: var(--text-muted);
+    text-align: center;
+}
+
+/* Ficha técnica: término y descripción, como la ficha de accesibilidad de
+   un edificio. Una lista de definiciones, no una grilla de tarjetas. */
+.ficha {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 2.5rem;
+    border-top: 1px solid var(--border-strong);
+}
+
+.ficha-item {
+    padding: 1.6rem 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.ficha dt {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 1.15rem;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+}
+
+.ficha-ic {
+    flex: none;
+    width: 2.5rem;
+    height: 2.5rem;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    background: var(--surface-2);
+    color: var(--primary);
+    font-size: 1.05rem;
+}
+
+.ficha dd {
+    margin-top: 0.6rem;
+    color: var(--text-muted);
+    font-size: 1.05rem;
+}
+
+.a11y-sitio {
+    display: flex;
+    gap: 0.9rem;
+    margin-top: 2.25rem;
+    padding: 1.25rem 1.4rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    font-size: 1.05rem;
+    color: var(--text-muted);
+}
+
+.a11y-sitio i {
+    margin-top: 0.15em;
+    color: var(--primary);
+    font-size: 1.2rem;
+}
+
+.a11y-sitio strong {
+    color: var(--text-main);
+}
+
+/* ------------------------------------------------------------
+   Alfabetización Jurídica
+   ------------------------------------------------------------ */
+.derechos {
+    display: grid;
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+    gap: clamp(2.5rem, 6vw, 6rem);
+    align-items: center;
+}
+
+.derechos-texto p {
+    margin-top: 1.1rem;
+    font-size: var(--fs-lead);
+    color: var(--text-muted);
+    max-width: 34rem;
+}
+
+.derechos-texto .derechos-extra {
+    font-size: var(--fs-body);
+}
+
+.derechos-texto .btn {
+    margin-top: 2rem;
+}
+
+.derechos-enlaces {
+    list-style: none;
+    display: grid;
+    gap: 1rem;
+}
+
+.derechos-enlaces a {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 1.1rem;
+    align-items: center;
+    padding: 1.4rem 1.5rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--text-main);
+    text-decoration: none;
+    transition: border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.derechos-ic {
+    width: 3rem;
+    height: 3rem;
+    display: grid;
+    place-items: center;
+    border-radius: 14px;
+    background: var(--field);
+    color: #FFFFFF;
+    font-size: 1.2rem;
+}
+
+.derechos-enlaces strong {
+    display: block;
+    font-size: 1.2rem;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+}
+
+.derechos-enlaces span span {
+    display: block;
+    margin-top: 0.25rem;
+    font-size: 1rem;
+    color: var(--text-muted);
+}
+
+.derechos-enlaces .fa-arrow-right {
+    color: var(--primary);
+    transition: transform 0.2s var(--ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .derechos-enlaces a:hover {
+        border-color: var(--primary);
+    }
+
+    .derechos-enlaces a:hover .fa-arrow-right {
+        transform: translateX(3px);
+    }
+}
+
+/* ------------------------------------------------------------
+   Equipo
+   ------------------------------------------------------------ */
+.equipo {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(2rem, 4vw, 3rem);
+}
+
+.persona {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0 1.5rem;
+    padding-top: 1.75rem;
+    border-top: 4px solid var(--primary);
+}
+
+.persona-inicial {
+    grid-row: span 3;
+    width: 4.5rem;
+    height: 4.5rem;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--surface);
+    border: 2px solid var(--border-strong);
+    color: var(--primary);
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+}
+
+.persona h3 {
+    font-size: 1.6rem;
+}
+
+.persona-rol {
+    margin-top: 0.2rem;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.persona-bio {
+    margin-top: 0.85rem;
+    color: var(--text-muted);
+}
+
+/* ------------------------------------------------------------
+   Beta testers
+   ------------------------------------------------------------
+   Va justo antes del pie a propósito: quien llegó hasta acá ya leyó
+   qué es la app, y es el momento en que tiene sentido pedirle que la
+   pruebe.
+   ------------------------------------------------------------ */
+.beta {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+    gap: clamp(2.5rem, 6vw, 5rem);
+    align-items: center;
+}
+
+.beta h2 {
+    font-size: var(--fs-h2);
+    max-width: 14em;
+}
+
+.beta-texto p {
+    margin-top: 1.1rem;
+    font-size: var(--fs-lead);
+    max-width: 36rem;
+}
+
+.beta-texto .beta-detalle {
+    font-size: var(--fs-body);
+}
+
+.beta-acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+    margin-top: 2.25rem;
+}
+
+/* La ruta sobre el campo verde: línea y paradas en verde claro. */
+.ruta--letrero {
+    display: grid;
+    gap: 1.75rem;
+}
+
+.ruta--letrero::before {
+    background: rgba(159, 231, 191, 0.35);
+}
+
+.ruta--letrero .parada {
+    align-items: center;
+}
+
+.ruta--letrero .parada-num {
+    background: var(--field);
+    border-color: var(--highlight);
+    color: var(--highlight);
+}
+
+.ruta--letrero .parada p {
+    color: #FFFFFF;
+    font-weight: 700;
+    font-size: 1.125rem;
+    line-height: 1.35;
+}
+
+/* ------------------------------------------------------------
+   Responsive
+   ------------------------------------------------------------ */
+@media (max-width: 1100px) {
+    .menu-toggle {
+        display: grid;
+    }
+
+    /* El menú cerrado queda fuera del orden de tabulación (visibility),
+       no solo fuera de la vista: si no, el teclado recorre enlaces que
+       nadie ve. */
+    .nav-links {
+        position: fixed;
+        top: var(--nav-h);
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.25rem;
+        padding: 0.75rem var(--gutter) 1.5rem;
+        background: var(--bg);
+        border-bottom: 1px solid var(--border);
+        box-shadow: 0 18px 24px -18px rgba(16, 51, 36, 0.3);
+        visibility: hidden;
+        opacity: 0;
+        transform: translateY(-8px);
+        transition: opacity 0.2s ease, transform 0.2s var(--ease), visibility 0s linear 0.2s;
+    }
+
+    .nav-links.active {
+        visibility: visible;
+        opacity: 1;
+        transform: none;
+        transition: opacity 0.2s ease, transform 0.25s var(--ease), visibility 0s;
+    }
+
+    .nav-links a {
+        display: flex;
+        min-height: 52px;
+        padding: 0 1rem;
+        font-size: 1.125rem;
+        border-radius: var(--radius-sm);
+    }
+
+    .nav-links a.nav-cta {
+        margin: 0.5rem 0 0;
+        justify-content: center;
+        border-radius: var(--radius-pill);
+    }
+
+    /* Páginas con un solo enlace (la de privacidad): no hay menú que abrir. */
+    .nav-links.nav-links--siempre {
+        position: static;
+        flex-direction: row;
+        padding: 0;
+        background: none;
+        border: 0;
+        box-shadow: none;
+        visibility: visible;
+        opacity: 1;
+        transform: none;
+    }
+
+    .nav-links--siempre a {
+        min-height: 44px;
+        font-size: var(--fs-ui);
+        border-radius: var(--radius-pill);
+    }
+}
+
+@media (max-width: 960px) {
+    .historia {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas:
+            "portada"
+            "dispositivo"
+            "resto";
+    }
+
+    .portada {
+        min-height: 0;
+        padding-block: calc(var(--nav-h) + 2.5rem) 2.5rem;
+    }
+
+    .dispositivo {
+        padding: 1rem 0 var(--section-y);
+    }
+
+    .dispositivo-fijo {
+        position: relative;
+        top: auto;
+    }
+
+    .dispositivo .telefono {
+        height: auto;
+        width: min(17rem, 62vw);
+        margin-inline: auto;
+    }
+
+    /* En el celular el teléfono de la portada solo muestra el mapa: las
+       demás capturas van dentro de cada paso. Con `display: none` y carga
+       diferida, ni se descargan. */
+    .pantalla:not([data-pantalla="map"]) {
+        display: none;
+    }
+
+    .plano,
+    .pines {
+        height: 100%;
+    }
+
+    .plano {
+        left: -20%;
+        width: 140%;
+    }
+
+    .pin--rampa { top: 18%; left: 4%; }
+    .pin--bano { top: 8%; right: 6%; }
+    .pin--ascensor { top: 48%; right: 2%; }
+    .pin--parking { top: 66%; left: 7%; }
+
+    .ruta--historia .parada {
+        min-height: 0;
+        padding-bottom: 3rem;
+    }
+
+    .parada-captura {
+        display: block;
+        grid-column: 2;
+        margin-top: 1.75rem;
+    }
+
+    .parada-captura .telefono {
+        max-width: 14rem;
+        margin-inline: 0;
+    }
+
+    .a11y {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .a11y-captura {
+        position: static;
+        order: 2;
+    }
+
+    .derechos,
+    .beta {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .pie-grid {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+
+    .pie-marca {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 720px) {
+    .ficha {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .equipo {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 520px) {
+    .logo {
+        font-size: 1.05rem;
+    }
+
+    .logo img {
+        height: 30px;
+    }
+
+    .portada-acciones .btn,
+    .beta-acciones .btn {
+        flex: 1 1 100%;
+    }
+
+    .persona {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .persona-inicial {
+        grid-row: auto;
+        margin-bottom: 1rem;
+    }
+
+    .derechos-enlaces a {
+        grid-template-columns: auto minmax(0, 1fr);
+        padding: 1.2rem;
+    }
+
+    .derechos-enlaces .fa-arrow-right {
+        display: none;
+    }
+
+    .pie-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* ------------------------------------------------------------
+   Menos movimiento
+   ------------------------------------------------------------
+   Quien lo pidió ve todo de una: sin desplazamientos ni animaciones.
+   Los cambios de color y opacidad se quedan, cortos, porque ayudan a
+   entender qué cambió.
+   ------------------------------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .pantalla {
+        transition: opacity 0.15s linear !important;
+    }
+}
+
+/* Alto contraste del sistema: los botones necesitan un borde visible,
+   porque el fondo de color desaparece. */
+@media (forced-colors: active) {
+    .btn,
+    .nav-links a.nav-cta {
+        border-color: ButtonText;
+    }
+
+    .parada-num {
+        forced-color-adjust: none;
+        background: Canvas;
+        color: CanvasText;
+        border-color: CanvasText;
+    }
 }

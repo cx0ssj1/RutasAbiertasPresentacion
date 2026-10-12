@@ -1,77 +1,122 @@
 /* ============================================================
-   RUTAS ABIERTAS — interacciones de la presentación
+   RUTAS ABIERTAS — interacciones compartidas del sitio
+   ------------------------------------------------------------
+   Lo cargan la portada, /testers-form/ y /privacidad/. Va todo
+   dentro de una función para no chocar con los nombres del script
+   propio de cada página, y cada parte revisa que su elemento exista
+   antes de tocarlo.
    ============================================================ */
+(function () {
+    const root = document.documentElement;
 
-// ---------- MENÚ MÓVIL ----------
-const menuToggle = document.querySelector('.menu-toggle');
-const navLinks = document.getElementById('nav-links');
+    // ---------- MENÚ MÓVIL ----------
+    const menuToggle = document.querySelector('.menu-toggle');
+    const navLinks = document.getElementById('nav-links');
 
-menuToggle.addEventListener('click', () => {
-    navLinks.classList.toggle('active');
-    const icon = menuToggle.querySelector('i');
-    icon.classList.toggle('fa-bars');
-    icon.classList.toggle('fa-times');
-});
-
-// Cerrar el menú al pulsar un enlace (móvil)
-navLinks.querySelectorAll('a').forEach(link => {
-    link.addEventListener('click', () => {
-        navLinks.classList.remove('active');
+    function setMenu(open) {
+        navLinks.classList.toggle('active', open);
+        menuToggle.setAttribute('aria-expanded', String(open));
         const icon = menuToggle.querySelector('i');
-        icon.classList.add('fa-bars');
-        icon.classList.remove('fa-times');
-    });
-});
+        icon.classList.toggle('fa-bars', !open);
+        icon.classList.toggle('fa-xmark', open);
+    }
 
-// ---------- TEMA CLARO / OSCURO ----------
-const themeBtn = document.getElementById('theme-btn');
-const htmlElement = document.documentElement;
-const themeIcon = themeBtn.querySelector('i');
-const appScreens = document.querySelectorAll('.app-screen');
+    if (menuToggle && navLinks) {
+        menuToggle.addEventListener('click', () => setMenu(!navLinks.classList.contains('active')));
 
-function updateImages(isDark) {
-    appScreens.forEach(img => {
-        const baseName = img.dataset.name;
-        if (!baseName) return;
-        img.src = isDark ? `/layouts/dark/${baseName}Dark.jpg` : `/layouts/light/${baseName}.jpg`;
-    });
-}
+        // Cerrar el menú al pulsar un enlace (móvil)
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => setMenu(false));
+        });
 
-function setThemeIcon(isDark) {
-    themeIcon.classList.toggle('fa-sun', isDark);
-    themeIcon.classList.toggle('fa-moon', !isDark);
-}
+        // Escape cierra el menú y devuelve el foco al botón que lo abrió
+        document.addEventListener('keydown', ev => {
+            if (ev.key === 'Escape' && navLinks.classList.contains('active')) {
+                setMenu(false);
+                menuToggle.focus();
+            }
+        });
+    }
 
-function applyTheme(theme) {
-    const isDark = theme === 'dark';
-    htmlElement.setAttribute('data-theme', theme);
-    setThemeIcon(isDark);
-    updateImages(isDark);
-}
+    // ---------- TEMA CLARO / OSCURO ----------
+    // Si la persona nunca eligió, manda el sistema. Lo que elija con el
+    // botón queda guardado y desde ahí manda eso.
+    const themeBtn = document.getElementById('theme-btn');
+    const sistemaOscuro = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
 
-themeBtn.addEventListener('click', () => {
-    const next = htmlElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
-    applyTheme(next);
-    localStorage.setItem('theme', next);
-});
+    function temaGuardado() {
+        try { return localStorage.getItem('theme'); } catch (e) { return null; } // modo privado
+    }
 
-applyTheme(localStorage.getItem('theme') || 'light');
+    // Las capturas de la app también cambian de tema: data-name es el nombre
+    // del archivo, y la versión oscura lleva el sufijo "Dark".
+    function updateImages(isDark) {
+        document.querySelectorAll('.app-screen[data-name]').forEach(img => {
+            const name = img.dataset.name;
+            const src = isDark ? `/layouts/web/dark/${name}Dark.webp` : `/layouts/web/light/${name}.webp`;
+            if (img.getAttribute('src') !== src) img.setAttribute('src', src);
+        });
+    }
 
-// ---------- NAVBAR AL HACER SCROLL ----------
-const navbar = document.getElementById('navbar');
-const onScroll = () => navbar.classList.toggle('scrolled', window.scrollY > 20);
-onScroll();
-window.addEventListener('scroll', onScroll, { passive: true });
-
-// ---------- REVELADO AL HACER SCROLL ----------
-const reveals = document.querySelectorAll('.reveal');
-const observer = new IntersectionObserver((entries, obs) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-            obs.unobserve(entry.target);
+    function applyTheme(theme) {
+        const isDark = theme === 'dark';
+        root.setAttribute('data-theme', theme);
+        if (themeBtn) {
+            themeBtn.setAttribute('aria-pressed', String(isDark));
+            const icon = themeBtn.querySelector('i');
+            icon.classList.toggle('fa-sun', isDark);
+            icon.classList.toggle('fa-moon', !isDark);
         }
-    });
-}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+        updateImages(isDark);
+    }
 
-reveals.forEach(el => observer.observe(el));
+    applyTheme(temaGuardado() || (sistemaOscuro && sistemaOscuro.matches ? 'dark' : 'light'));
+
+    if (themeBtn) {
+        themeBtn.addEventListener('click', () => {
+            const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            applyTheme(next);
+            try { localStorage.setItem('theme', next); } catch (e) { /* modo privado */ }
+        });
+    }
+
+    if (sistemaOscuro && sistemaOscuro.addEventListener) {
+        sistemaOscuro.addEventListener('change', ev => {
+            if (!temaGuardado()) applyTheme(ev.matches ? 'dark' : 'light');
+        });
+    }
+
+    // ---------- NAVBAR AL HACER SCROLL ----------
+    const navbar = document.getElementById('navbar');
+    if (navbar) {
+        const onScroll = () => navbar.classList.toggle('scrolled', window.scrollY > 8);
+        onScroll();
+        window.addEventListener('scroll', onScroll, { passive: true });
+    }
+
+    // ---------- HISTORIA: EL TELÉFONO SIGUE A LA PARADA ----------
+    // Cada tramo (portada, por qué, cada parada) dice qué pantalla le toca
+    // con data-pantalla. Manda el que cruza la mitad de la ventana: es el que
+    // se está leyendo. Sin JS el teléfono se queda en el mapa y cada parada
+    // igual se entiende por su texto.
+    const historia = document.querySelector('.historia');
+    if (historia && 'IntersectionObserver' in window) {
+        const tramos = historia.querySelectorAll('[data-pantalla]:not(img)');
+        const pantallas = historia.querySelectorAll('.pantalla');
+        const paradas = historia.querySelectorAll('.ruta--historia .parada');
+
+        const activar = tramo => {
+            const nombre = tramo.dataset.pantalla;
+            pantallas.forEach(img => img.classList.toggle('is-activa', img.dataset.pantalla === nombre));
+            paradas.forEach(parada => parada.classList.toggle('is-activa', parada === tramo));
+        };
+
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) activar(entry.target);
+            });
+        }, { rootMargin: '-48% 0px -48% 0px' });
+
+        tramos.forEach(tramo => observer.observe(tramo));
+    }
+})();

@@ -15,67 +15,8 @@
 const FORM_ENDPOINT = 'https://api.rutasabiertas.cl/api/testers';
 const CONTACT_EMAIL = 'rutas.abiertas1@gmail.com';
 
-// ---------- MENÚ MÓVIL ----------
-const menuToggle = document.querySelector('.menu-toggle');
-const navLinks = document.getElementById('nav-links');
-
-menuToggle.addEventListener('click', () => {
-    const open = navLinks.classList.toggle('active');
-    menuToggle.setAttribute('aria-expanded', String(open));
-    const icon = menuToggle.querySelector('i');
-    icon.classList.toggle('fa-bars', !open);
-    icon.classList.toggle('fa-times', open);
-});
-
-navLinks.querySelectorAll('a').forEach(link => {
-    link.addEventListener('click', () => {
-        navLinks.classList.remove('active');
-        menuToggle.setAttribute('aria-expanded', 'false');
-        const icon = menuToggle.querySelector('i');
-        icon.classList.add('fa-bars');
-        icon.classList.remove('fa-times');
-    });
-});
-
-// ---------- TEMA CLARO / OSCURO ----------
-const themeBtn = document.getElementById('theme-btn');
-const htmlElement = document.documentElement;
-const themeIcon = themeBtn.querySelector('i');
-
-function applyTheme(theme) {
-    const isDark = theme === 'dark';
-    htmlElement.setAttribute('data-theme', theme);
-    themeIcon.classList.toggle('fa-sun', isDark);
-    themeIcon.classList.toggle('fa-moon', !isDark);
-}
-
-themeBtn.addEventListener('click', () => {
-    const next = htmlElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
-    applyTheme(next);
-    try { localStorage.setItem('theme', next); } catch (e) { /* modo privado */ }
-});
-
-let savedTheme = 'light';
-try { savedTheme = localStorage.getItem('theme') || 'light'; } catch (e) { /* modo privado */ }
-applyTheme(savedTheme);
-
-// ---------- NAVBAR AL HACER SCROLL ----------
-const navbar = document.getElementById('navbar');
-const onScroll = () => navbar.classList.toggle('scrolled', window.scrollY > 20);
-onScroll();
-window.addEventListener('scroll', onScroll, { passive: true });
-
-// ---------- REVELADO AL HACER SCROLL ----------
-const observer = new IntersectionObserver((entries, obs) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-            obs.unobserve(entry.target);
-        }
-    });
-}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-
-document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+// El menú, el tema y la barra al hacer scroll los maneja /script.js,
+// que se carga antes que este archivo.
 
 // ---------- AVISO PARA iOS ----------
 const iosNote = document.getElementById('ios-note');

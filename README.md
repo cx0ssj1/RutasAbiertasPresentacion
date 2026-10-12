@@ -31,10 +31,11 @@ Esta **página de presentación web** muestra el proyecto de forma interactiva, 
 ## 🌟 Características de la Presentación
 
 ✨ **Diseño Responsivo** — Compatible con dispositivos móviles, tablets y escritorio  
-🎨 **Mockups 3D Animados** — Cluster de teléfonos ladeados con parallax y revelado al hacer scroll  
-🌗 **Modo Claro / Oscuro** — Con cambio automático de capturas de la app  
-🧭 **Navegación Intuitiva** — Menú sticky con scroll suave  
-📊 **Contenido Estructurado** — Secciones organizadas por temas
+🔤 **Atkinson Hyperlegible** — La tipografía del Braille Institute, pensada para baja visión, en todo el sitio  
+📱 **Recorrido de la app** — Un teléfono fijo que cambia de pantalla según el paso que se está leyendo  
+🌗 **Modo Claro / Oscuro** — Sigue el del sistema, se puede cambiar a mano y cambia también las capturas  
+🧭 **Navegación Intuitiva** — Menú fijo, salto al contenido y foco visible para teclado  
+🖼️ **Capturas livianas** — Versiones WebP en `layouts/web/` (las originales siguen en `layouts/light` y `layouts/dark`)
 
 ---
 
@@ -45,7 +46,7 @@ La carpeta [`alfabetizacion-juridica/`](alfabetizacion-juridica/) contiene una p
 - 📚 Marco legal explicado (Ley 20.422, 21.545, 20.609, 21.015 y la CDPD)
 - 🤝 Recursos, beneficios y guías de trámites
 - ♿ Lectura en voz alta, alto contraste, ajuste de texto y modo oscuro
-- 🟢 Paleta verde de Rutas Abiertas · Bootstrap 5.3
+- 🟢 Paleta verde y tipografía de Rutas Abiertas · Bootstrap 5.3
 
 > Componentes (navbar, footer, modales) se inyectan por `fetch` con rutas relativas, por lo que el sitio funciona montado en cualquier ruta. Requiere servirse vía HTTP (no `file://`).
 

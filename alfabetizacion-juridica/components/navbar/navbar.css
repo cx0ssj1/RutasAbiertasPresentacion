@@ -1,34 +1,155 @@
-.navbar-brand .brand-logo {
-    height: 46px;
+/* =================================================================
+   Navbar de Alfabetización Jurídica
+   La misma barra que el resto del sitio: marca a la izquierda,
+   enlaces en píldora y el botón de tema al final.
+   ================================================================= */
+
+/* Lo fijo es el contenedor donde se inyecta la barra, no la barra: un
+   `sticky` solo se pega dentro de su padre, y ese padre mide lo mismo que
+   la barra, así que la barra se iba con el scroll. */
+#navbar-container {
+    position: sticky;
+    top: 0;
+    z-index: 1030;
+}
+
+.af-nav {
+    min-height: var(--nav-h);
+    padding: 0.5rem 0;
+    background: color-mix(in srgb, var(--white) 92%, transparent);
+    -webkit-backdrop-filter: saturate(140%) blur(12px);
+    backdrop-filter: saturate(140%) blur(12px);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.af-marca {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    margin-right: 1rem;
+    padding: 0;
+}
+
+.af-marca .brand-logo {
+    height: 36px;
     width: auto;
 }
 
-.navbar-brand .fw-bold {
+.af-marca-nombre {
+    display: block;
+    font-weight: 800;
+    font-size: 1.1rem;
+    letter-spacing: -0.01em;
+    line-height: 1.15;
     color: var(--text-dark);
-    font-size: 1.05rem;
 }
 
-.navbar-nav .nav-link {
-    position: relative;
-    margin: 0 10px;
-    font-weight: 500;
+.af-marca-sub {
+    display: block;
+    font-size: 0.82rem;
+    line-height: 1.2;
+    color: var(--text-muted);
 }
 
-.navbar-nav .nav-link:after {
-    content: '';
-    position: absolute;
-    width: 0;
-    height: 2px;
-    background-color: var(--primary-color);
-    bottom: 2px;
-    left: 0;
-    transition: width 0.3s ease;
+.af-nav .nav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-height: 44px;
+    padding: 0 0.9rem !important;
+    border-radius: var(--radius-pill);
+    font-weight: 700;
+    color: var(--text-dark);
+    transition: background-color var(--transition), color var(--transition);
 }
 
-.navbar-nav .nav-link:hover:after {
-    width: 100%;
+.af-nav .nav-link:hover,
+.af-nav .nav-link:focus-visible {
+    color: var(--text-dark);
+    background: var(--surface-2);
 }
 
-.navbar-nav .nav-link:hover {
-    color: var(--primary-color) !important;
+/* La página en la que estás */
+.af-nav .nav-link[aria-current="page"] {
+    color: var(--primary-color);
+    background: var(--primary-light);
+}
+
+.af-nav-externo i {
+    font-size: 0.75em;
+    color: var(--text-muted);
+}
+
+.af-nav-acciones {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.af-nav .navbar-toggler {
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border: 1px solid var(--border-color);
+    border-radius: 50%;
+    color: var(--text-dark);
+    font-size: 1.15rem;
+}
+
+.af-nav .navbar-toggler:focus {
+    box-shadow: none;
+}
+
+.af-nav .navbar-toggler:focus-visible {
+    outline: 3px solid var(--primary-color);
+    outline-offset: 3px;
+}
+
+/* Abierto, la hamburguesa pasa a ser una X */
+.af-nav .navbar-toggler[aria-expanded="true"] .fa-bars::before {
+    content: '\f00d';
+}
+
+@media (min-width: 992px) {
+    .af-nav .navbar-toggler {
+        display: none;
+    }
+
+    .af-nav .navbar-collapse {
+        order: 2;
+    }
+
+    .af-nav-acciones {
+        order: 3;
+        margin-left: 0.75rem;
+    }
+}
+
+@media (max-width: 991.98px) {
+    .af-nav .navbar-collapse {
+        padding: 0.75rem 0 0.5rem;
+    }
+
+    .af-nav .navbar-nav {
+        align-items: stretch !important;
+        gap: 0.15rem;
+    }
+
+    .af-nav .nav-link {
+        min-height: 52px;
+        font-size: 1.125rem;
+        border-radius: var(--radius-sm);
+    }
+}
+
+@media (max-width: 420px) {
+    .af-marca-sub {
+        display: none;
+    }
+
+    .af-marca .brand-logo {
+        height: 30px;
+    }
 }

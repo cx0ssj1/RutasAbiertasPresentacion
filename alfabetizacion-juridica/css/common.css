@@ -1,142 +1,600 @@
 /**
  * =================================================================
- * ALFABETIZACIÓN JURÍDICA — estilos comunes
- * Paleta verde Rutas Abiertas · Light/Dark
+ * ALFABETIZACIÓN JURÍDICA — capa visual
+ * -----------------------------------------------------------------
+ * El mismo sistema que el resto de Rutas Abiertas: Atkinson
+ * Hyperlegible, los verdes de siempre y un letrero verde a la
+ * entrada de cada página. Bootstrap pone la grilla y el
+ * comportamiento (modales, acordeones, menú); esta hoja les pone
+ * la cara.
  * =================================================================
  */
 
-/* === Prevención de FOUC === */
+/* === Bootstrap con la voz del sitio === */
+:root,
+[data-bs-theme="light"] {
+    --bs-body-font-family: var(--font);
+    --bs-body-font-size: 1.0625rem;
+    --bs-body-line-height: 1.6;
+    --bs-body-color: var(--text-body);
+    --bs-body-bg: var(--light-bg);
+    --bs-heading-color: var(--text-dark);
+    --bs-link-color-rgb: 46, 125, 88;
+    --bs-link-hover-color-rgb: 30, 82, 58;
+    --bs-border-color: var(--border-color);
+    --bs-secondary-color: var(--text-muted);
+}
+
+[data-theme="dark"] {
+    --bs-body-color: var(--text-body);
+    --bs-body-bg: var(--light-bg);
+    --bs-heading-color: var(--text-dark);
+    --bs-link-color-rgb: 87, 190, 142;
+    --bs-link-hover-color-rgb: 115, 203, 161;
+    --bs-border-color: var(--border-color);
+    --bs-secondary-color: var(--text-muted);
+}
+
+/* === Prevención de FOUC: la página se muestra cuando llegan navbar y pie === */
 body {
-    font-family: 'Inter', sans-serif;
+    font-family: var(--font);
     background-color: var(--light-bg);
     color: var(--text-body);
     overflow-x: hidden;
     visibility: hidden;
-    transition: background-color .4s ease, color .4s ease;
-}
-
-h1, h2, h3, h4, h5, h6,
-.btn, .navbar-brand, .fw-bold, .display-3, .display-4 {
-    font-family: 'Poppins', sans-serif;
+    -webkit-font-smoothing: antialiased;
 }
 
 body.loaded {
     visibility: visible;
 }
 
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--nav-h) + 1rem);
+}
+
+/* Las páginas con barra de filtros o índice fijo necesitan más margen al
+   saltar a un ancla: si no, el título queda tapado. */
+html:has(.af-subnav) {
+    scroll-padding-top: calc(var(--nav-h) + 5rem);
+}
+
+h1, h2, h3, h4, h5, h6,
+.h1, .h2, .h3, .h4, .h5, .h6 {
+    font-family: var(--font);
+    font-weight: 800;
+    letter-spacing: -0.015em;
+    color: var(--text-dark);
+    text-wrap: balance;
+}
+
+p, li {
+    text-wrap: pretty;
+}
+
+.lead {
+    font-weight: 400;
+    font-size: 1.25rem;
+}
+
+.text-muted {
+    color: var(--text-muted) !important;
+}
+
+.bg-white {
+    background-color: var(--white) !important;
+}
+
+.bg-light {
+    background-color: var(--light-bg) !important;
+}
+
+::selection {
+    background: var(--highlight);
+    color: #0B2A1C;
+}
+
+:focus-visible {
+    outline: 3px solid var(--primary-color);
+    outline-offset: 3px;
+    border-radius: 6px;
+}
+
+/* === Letrero: la entrada de cada página === */
+.hero-section {
+    padding: 1.25rem 0;
+    background: transparent;
+}
+
+.af-letrero {
+    position: relative;
+    background: var(--field);
+    color: #FFFFFF;
+    border-radius: var(--radius-xl);
+    padding: clamp(2rem, 1rem + 4vw, 4rem);
+    overflow: hidden;
+}
+
+.af-letrero h1 {
+    color: #FFFFFF;
+    font-size: clamp(2.3rem, 1.5rem + 3.2vw, 4.25rem);
+    line-height: 1.04;
+    letter-spacing: -0.025em;
+    max-width: 14em;
+}
+
+.af-letrero .lead {
+    margin-top: 1.25rem;
+    margin-bottom: 0;
+    max-width: 40rem;
+    color: rgba(255, 255, 255, 0.88);
+}
+
+.af-acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+    margin-top: 2rem;
+}
+
+.af-letrero :focus-visible {
+    outline-color: var(--highlight);
+}
+
+.af-letrero h2 {
+    color: #FFFFFF;
+    font-size: clamp(1.9rem, 1.4rem + 2vw, 3rem);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    max-width: 16em;
+}
+
+/* Buscador sobre el letrero (Recursos y Apoyo) */
+.af-buscador {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    max-width: 40rem;
+    margin-top: 2rem;
+    padding: 0.4rem;
+    background: var(--white);
+    border-radius: var(--radius-pill);
+}
+
+.af-buscador > i {
+    position: absolute;
+    left: 1.3rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted);
+    pointer-events: none;
+}
+
+.af-letrero .af-buscador .form-control {
+    min-height: 3rem;
+    padding-left: 2.85rem;
+    border: 0;
+    background: transparent;
+    color: var(--text-dark);
+    font-size: 1.125rem;
+    box-shadow: none;
+}
+
+.af-letrero .af-buscador .form-control::placeholder {
+    color: var(--text-muted);
+}
+
+.af-buscador:focus-within {
+    outline: 3px solid var(--highlight);
+    outline-offset: 3px;
+}
+
+.af-letrero .af-buscador .btn {
+    flex: none;
+    --bs-btn-color: var(--on-fill);
+    --bs-btn-bg: var(--fill);
+    --bs-btn-border-color: transparent;
+    --bs-btn-hover-color: var(--on-fill);
+    --bs-btn-hover-bg: var(--fill-hover);
+    --bs-btn-hover-border-color: transparent;
+    --bs-btn-active-color: var(--on-fill);
+    --bs-btn-active-bg: var(--fill-hover);
+    --bs-btn-active-border-color: transparent;
+}
+
+.af-leyes {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 2rem 0 0;
+    padding: 0;
+}
+
+/* Etiquetas sobre el letrero (leyes en la portada de Legislación) */
+.af-letrero .badge {
+    background: rgba(255, 255, 255, 0.1) !important;
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    color: #FFFFFF !important;
+    font-size: 0.95rem !important;
+    font-weight: 700;
+    padding: 0.5em 0.95em;
+}
+
+.af-letrero .badge i {
+    color: var(--highlight);
+}
+
+/* === Encabezados de sección: a la izquierda, como un letrero === */
+.section-heading {
+    font-size: clamp(1.9rem, 1.4rem + 2vw, 2.75rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--text-dark);
+    margin-bottom: 1rem;
+}
+
+.section-intro {
+    font-size: 1.2rem;
+    color: var(--text-muted);
+    max-width: 44rem;
+    margin-bottom: 2.5rem;
+}
+
 /* === Tarjetas === */
 .card-ucsc {
+    display: flex;
+    flex-direction: column;
     background-color: var(--white);
     border: 1px solid var(--border-color);
     border-radius: var(--radius-md);
-    box-shadow: var(--shadow-sm);
-    transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+    transition: border-color var(--transition);
 }
 
-.card-ucsc:hover {
-    transform: translateY(-6px);
-    box-shadow: var(--shadow-md);
+/* El ícono va en una baldosa tranquila: el título es lo que se lee. */
+.card-ucsc > .fs-1 {
+    align-self: flex-start;
+    display: grid;
+    place-items: center;
+    width: 3.25rem;
+    height: 3.25rem;
+    border-radius: 14px;
+    background: var(--surface-2);
+    font-size: 1.35rem !important;
+    margin-bottom: 1rem !important;
+}
+
+.card-ucsc.text-center > .fs-1 {
+    align-self: center;
+}
+
+.card-ucsc > .fs-1,
+.card-ucsc > .fs-1 i {
+    color: var(--primary-color) !important;
+}
+
+.card-ucsc h3,
+.card-ucsc h4,
+.card-ucsc h5,
+.card-ucsc h6 {
+    font-weight: 800;
+    letter-spacing: -0.01em;
+}
+
+.card-ucsc h5,
+.card-ucsc .h5 {
+    font-size: 1.3rem;
+}
+
+.card {
+    border-radius: var(--radius-md);
+    border-color: var(--border-color);
+    background-color: var(--white);
+}
+
+.card.border-0.shadow-sm {
+    border: 1px solid var(--border-color) !important;
+    box-shadow: none !important;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .card-ucsc:hover,
+    .institution-link:hover {
+        border-color: var(--primary-color) !important;
+    }
+}
+
+/* === Botones === */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.9rem;
+    padding: 0.6rem 1.35rem;
+    border-radius: var(--radius-pill);
+    border-width: 2px;
+    font-family: var(--font);
+    font-weight: 700;
+    transition: background-color var(--transition), border-color var(--transition), color var(--transition), transform 0.16s var(--ease);
+}
+
+.btn:active {
+    transform: scale(0.97);
+}
+
+.btn:focus-visible {
+    box-shadow: none;
+    outline: 3px solid var(--primary-color);
+    outline-offset: 3px;
+}
+
+.btn-lg {
+    min-height: 3.25rem;
+    padding: 0.8rem 1.6rem;
+    font-size: 1.0625rem;
+}
+
+.btn-sm {
+    min-height: 2.5rem;
+    padding: 0.35rem 1rem;
+    font-size: 0.95rem;
+}
+
+.btn-ucsc {
+    background: var(--fill);
+    color: var(--on-fill);
     border-color: transparent;
 }
 
-/* === Botones de marca === */
-.btn-ucsc {
-    background-color: var(--primary-color);
-    color: #fff;
-    border-radius: var(--radius-pill);
-    font-weight: 600;
-    transition: all var(--transition);
+.btn-ucsc:hover,
+.btn-ucsc:focus-visible {
+    background: var(--fill-hover);
+    color: var(--on-fill);
 }
 
-.btn-ucsc:hover {
-    background-color: var(--primary-dark);
-    color: #fff;
-    transform: translateY(-2px);
-    box-shadow: var(--shadow-red);
-}
-
-/* armoniza botones de Bootstrap con la marca */
+/* Los botones de contorno de Bootstrap (danger, primary, success, warning,
+   secondary) venían cada uno de su color. Ahora son uno solo. */
 .btn-outline-danger,
-.btn-outline-primary {
-    --bs-btn-color: var(--primary-color);
-    --bs-btn-border-color: var(--primary-color);
-    --bs-btn-hover-bg: var(--primary-color);
+.btn-outline-primary,
+.btn-outline-success,
+.btn-outline-warning,
+.btn-outline-secondary {
+    --bs-btn-color: var(--text-dark);
+    --bs-btn-bg: transparent;
+    --bs-btn-border-color: var(--border-strong);
+    --bs-btn-hover-color: var(--primary-color);
+    --bs-btn-hover-bg: transparent;
     --bs-btn-hover-border-color: var(--primary-color);
-    --bs-btn-active-bg: var(--primary-dark);
-    border-radius: var(--radius-pill);
+    --bs-btn-active-color: var(--on-fill);
+    --bs-btn-active-bg: var(--fill);
+    --bs-btn-active-border-color: var(--fill);
+    --bs-btn-disabled-color: var(--text-muted);
+    --bs-btn-disabled-border-color: var(--border-color);
 }
 
-.btn-light,
+.btn-secondary {
+    --bs-btn-color: var(--text-dark);
+    --bs-btn-bg: var(--surface-2);
+    --bs-btn-border-color: var(--border-color);
+    --bs-btn-hover-color: var(--text-dark);
+    --bs-btn-hover-bg: var(--surface-2);
+    --bs-btn-hover-border-color: var(--border-strong);
+    --bs-btn-active-color: var(--text-dark);
+    --bs-btn-active-bg: var(--surface-2);
+    --bs-btn-active-border-color: var(--primary-color);
+}
+
+/* Sobre el letrero verde */
+.btn-light {
+    --bs-btn-color: #1E523A;
+    --bs-btn-bg: #FFFFFF;
+    --bs-btn-border-color: #FFFFFF;
+    --bs-btn-hover-color: #1E523A;
+    --bs-btn-hover-bg: #E6F6EC;
+    --bs-btn-hover-border-color: #E6F6EC;
+    --bs-btn-active-color: #1E523A;
+    --bs-btn-active-bg: #E6F6EC;
+    --bs-btn-active-border-color: #E6F6EC;
+}
+
 .btn-outline-light {
-    border-radius: var(--radius-pill);
-    font-weight: 600;
+    --bs-btn-color: #FFFFFF;
+    --bs-btn-border-color: rgba(255, 255, 255, 0.55);
+    --bs-btn-hover-color: #FFFFFF;
+    --bs-btn-hover-bg: rgba(255, 255, 255, 0.08);
+    --bs-btn-hover-border-color: #FFFFFF;
+    --bs-btn-active-color: #FFFFFF;
+    --bs-btn-active-bg: rgba(255, 255, 255, 0.12);
+    --bs-btn-active-border-color: #FFFFFF;
 }
 
-.badge.bg-danger { background-color: var(--primary-color) !important; }
-.badge.bg-primary { background-color: var(--secondary-color) !important; }
-
-/* armoniza los "danger" rojos de Bootstrap con el verde de marca */
-.modal-header.bg-danger {
-    background: linear-gradient(135deg, var(--primary-color), var(--primary-dark)) !important;
-}
-.text-danger { color: var(--primary-color) !important; }
-.border-danger { border-color: var(--primary-color) !important; }
-
-/* === Hero === */
-.hero-section {
-    position: relative;
-    background:
-        url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.08'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"),
-        linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
-    color: #fff;
-    padding: 110px 0 90px;
-    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.18);
+.af-letrero .btn:focus-visible {
+    outline-color: var(--highlight);
 }
 
-.hero-section .lead { color: rgba(255, 255, 255, 0.92); }
-
-/* === Encabezados de sección === */
-.section-heading {
-    position: relative;
-    margin-bottom: 40px;
-    font-weight: 800;
+/* === Filtros: píldoras que se rellenan al elegirse === */
+.filter-btn {
+    border: 2px solid var(--border-strong) !important;
+    background-color: var(--white);
     color: var(--text-dark);
+    border-radius: var(--radius-pill) !important;
 }
 
-.section-heading:after {
-    content: '';
-    position: absolute;
-    bottom: -12px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 70px;
-    height: 4px;
-    border-radius: 2px;
-    background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+.filter-btn:hover {
+    border-color: var(--primary-color) !important;
+    color: var(--primary-color);
+    background-color: var(--white);
 }
 
-/* === Animaciones de aparición === */
-.hidden {
-    opacity: 0;
-    transform: translateY(24px);
-    transition: opacity .6s ease, transform .6s ease;
+.filter-btn.active,
+.filter-btn[aria-pressed="true"] {
+    background-color: var(--fill) !important;
+    border-color: var(--fill) !important;
+    color: var(--on-fill) !important;
 }
 
-.show {
-    opacity: 1;
-    transform: translateY(0);
+.btn-group.flex-wrap {
+    gap: 0.5rem;
 }
 
-@media (prefers-reduced-motion: reduce) {
-    .hidden { opacity: 1; transform: none; transition: none; }
+.btn-group.flex-wrap > .btn {
+    margin: 0 !important;
+    border-radius: var(--radius-pill) !important;
+}
+
+/* === Etiquetas: una sola, tranquila. La categoría la dice el texto === */
+.badge {
+    border-radius: var(--radius-pill);
+    font-weight: 700;
+    font-size: 0.85rem;
+    padding: 0.4em 0.85em;
+}
+
+.badge.bg-danger,
+.badge.bg-primary,
+.badge.bg-success,
+.badge.bg-warning {
+    background-color: var(--primary-light) !important;
+    color: var(--primary-dark) !important;
+}
+
+[data-theme="dark"] .badge.bg-danger,
+[data-theme="dark"] .badge.bg-primary,
+[data-theme="dark"] .badge.bg-success,
+[data-theme="dark"] .badge.bg-warning {
+    color: var(--highlight) !important;
+}
+
+/* Los "danger" y "success" de Bootstrap pasan al verde de marca */
+.text-danger,
+.text-success {
+    color: var(--primary-color) !important;
+}
+
+.border-danger {
+    border-color: var(--primary-color) !important;
 }
 
 /* === Utilidades de color === */
-.text-primary-color { color: var(--primary-color) !important; }
-.background-primary-color {
-    background: linear-gradient(135deg, var(--primary-color), var(--primary-dark)) !important;
+.text-primary-color {
+    color: var(--primary-color) !important;
 }
 
+.background-primary-color {
+    background: var(--field) !important;
+    color: #FFFFFF;
+}
+
+/* === Acordeón === */
+.accordion {
+    --bs-accordion-bg: var(--white);
+    --bs-accordion-color: var(--text-body);
+    --bs-accordion-border-color: var(--border-color);
+    --bs-accordion-border-radius: var(--radius-md);
+    --bs-accordion-inner-border-radius: calc(var(--radius-md) - 1px);
+    --bs-accordion-btn-color: var(--text-dark);
+    --bs-accordion-btn-bg: var(--white);
+    --bs-accordion-btn-padding-x: 1.25rem;
+    --bs-accordion-btn-padding-y: 1.1rem;
+    --bs-accordion-active-color: var(--text-dark);
+    --bs-accordion-active-bg: var(--primary-light);
+    --bs-accordion-btn-focus-box-shadow: inset 0 0 0 3px var(--primary-color);
+    --bs-accordion-btn-icon: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%231E523A' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpath d='M2 5L8 11L14 5'/%3e%3c/svg%3e");
+    --bs-accordion-btn-active-icon: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%231E523A' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpath d='M2 5L8 11L14 5'/%3e%3c/svg%3e");
+}
+
+[data-theme="dark"] .accordion {
+    --bs-accordion-btn-icon: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%239FE7BF' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpath d='M2 5L8 11L14 5'/%3e%3c/svg%3e");
+    --bs-accordion-btn-active-icon: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%239FE7BF' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpath d='M2 5L8 11L14 5'/%3e%3c/svg%3e");
+}
+
+.accordion-item {
+    margin-bottom: 0.6rem;
+    border: 1px solid var(--border-color) !important;
+    border-radius: var(--radius-md) !important;
+    overflow: hidden;
+}
+
+.accordion-button {
+    font-family: var(--font);
+    font-weight: 700;
+    font-size: 1.0625rem;
+    line-height: 1.4;
+}
+
+.accordion-button i {
+    color: var(--primary-color);
+}
+
+/* === Modales === */
+.modal-content {
+    border: 0;
+    border-radius: var(--radius-lg);
+    background-color: var(--white);
+    color: var(--text-body);
+    box-shadow: var(--shadow-lg);
+}
+
+.modal-header {
+    border-bottom-color: var(--border-color);
+}
+
+.modal-header.bg-danger,
+.modal-header.bg-success {
+    background: var(--field) !important;
+    border-top-left-radius: calc(var(--radius-lg) - 1px);
+    border-top-right-radius: calc(var(--radius-lg) - 1px);
+    border-bottom: 0;
+}
+
+.modal-title {
+    font-weight: 800;
+    letter-spacing: -0.01em;
+}
+
+.modal-header.bg-danger .modal-title,
+.modal-header.bg-success .modal-title {
+    color: #FFFFFF;
+}
+
+.modal-footer {
+    border-top-color: var(--border-color);
+}
+
+.modal .table {
+    --bs-table-bg: transparent;
+    --bs-table-color: var(--text-body);
+    border-color: var(--border-color);
+}
+
+.modal .table-light {
+    --bs-table-bg: var(--surface-2);
+    --bs-table-color: var(--text-dark);
+}
+
+/* === Alertas (notas dentro del marco legal) === */
+.alert {
+    --bs-alert-border-radius: var(--radius-sm);
+    border-width: 0 0 0 4px;
+}
+
+.alert-info,
+.alert-success,
+.alert-secondary {
+    --bs-alert-bg: var(--primary-light);
+    --bs-alert-color: var(--text-dark);
+    --bs-alert-border-color: var(--primary-color);
+}
+
+.alert-warning {
+    --bs-alert-bg: color-mix(in srgb, #C98A2E 12%, var(--white));
+    --bs-alert-color: var(--text-dark);
+    --bs-alert-border-color: #C98A2E;
+}
+
+/* === Lectura en voz alta: lo que se está leyendo === */
 .reading-highlight {
     background-color: #fcf8e3;
     color: #8a6d3b !important;
@@ -151,133 +609,240 @@ body.high-contrast .reading-highlight {
 }
 
 /* === Filtro de recursos === */
-.resource-item {
-    transition: opacity 0.4s ease, transform 0.4s ease;
-}
-
 .resource-item.resource-hidden {
-    opacity: 0;
-    transform: scale(0.9);
     display: none;
-}
-
-/* === Acordeón === */
-.accordion-button {
-    background-color: var(--primary-color);
-    color: #fff;
-    border-radius: var(--radius-sm) !important;
-    padding: 15px;
-    font-weight: 600;
-}
-
-.accordion-button:not(.collapsed) {
-    background-color: var(--primary-color);
-    color: #fff;
-    box-shadow: none;
-}
-
-.accordion-button:focus {
-    box-shadow: 0 0 0 0.2rem var(--primary-muted);
-}
-
-.accordion-button::after {
-    filter: brightness(0) invert(1);
 }
 
 /* === Notificaciones === */
 .custom-notification {
     position: fixed;
-    top: 20px;
-    right: 20px;
+    top: calc(var(--nav-h) + 1rem);
+    right: 1rem;
     z-index: 1060;
-    padding: 15px 20px;
-    border-radius: 10px;
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
-    min-width: 300px;
-    color: white;
+    padding: 0.9rem 1.1rem 0.9rem 1.25rem;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-md);
+    min-width: min(20rem, calc(100vw - 2rem));
+    color: #FFFFFF;
+    font-weight: 700;
     display: flex;
     justify-content: space-between;
     align-items: center;
     transform: translateX(120%);
-    transition: transform 0.4s ease-in-out;
+    transition: transform 0.35s var(--ease);
 }
 
-.custom-notification.show { transform: translateX(0); }
-.custom-notification.notification-info { background-color: var(--secondary-color); }
-.custom-notification.notification-success { background-color: #198754; }
-.custom-notification.notification-error { background-color: #dc3545; }
+.custom-notification.show {
+    transform: translateX(0);
+}
+
+.custom-notification.notification-info,
+.custom-notification.notification-success {
+    background-color: var(--field);
+}
+
+.custom-notification.notification-error {
+    background-color: #B3261E;
+}
 
 .btn-close-notif {
     background: none;
     border: none;
-    color: white;
-    font-size: 24px;
+    color: #FFFFFF;
+    font-size: 1.5rem;
     line-height: 1;
     cursor: pointer;
-    margin-left: 15px;
-    opacity: 0.8;
+    margin-left: 1rem;
+    opacity: 0.85;
 }
 
-.btn-close-notif:hover { opacity: 1; }
+.btn-close-notif:hover {
+    opacity: 1;
+}
 
-/* === Skip link === */
+/* === Salto al contenido === */
 .skip-link {
     position: absolute;
-    left: 50%;
-    transform: translateX(-50%);
-    top: -60px;
-    background: var(--primary-color);
-    color: #fff;
-    padding: 10px 18px;
-    border-radius: 0 0 10px 10px;
+    left: 1rem;
+    top: -100px;
     z-index: 2000;
-    transition: top .2s ease;
+    background: var(--fill);
+    color: var(--on-fill);
+    padding: 0.8rem 1.4rem;
+    border-radius: 0 0 12px 12px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: top 0.2s var(--ease);
 }
 
-.skip-link:focus { top: 0; }
+.skip-link:focus,
+.skip-link:focus-visible {
+    top: 0;
+}
 
-/* === Toggle de tema (en la navbar) === */
+/* === Botón de tema (en la navbar) === */
 .theme-toggle {
-    background: var(--surface-2);
-    border: 1px solid var(--border-color);
-    color: var(--text-dark);
-    width: 42px;
-    height: 42px;
+    width: 44px;
+    height: 44px;
+    display: inline-grid;
+    place-items: center;
     border-radius: 50%;
+    border: 1px solid var(--border-color);
+    background: transparent;
+    color: var(--text-dark);
+    font-size: 1.05rem;
     cursor: pointer;
+    transition: background-color var(--transition), border-color var(--transition);
+}
+
+.theme-toggle:active {
+    transform: scale(0.95);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .theme-toggle:hover {
+        background: var(--surface-2);
+        border-color: var(--border-strong);
+    }
+}
+
+/* === Barra secundaria fija (filtros de Recursos, índice de Legislación) === */
+.af-subnav {
+    position: sticky;
+    top: var(--nav-h);
+    z-index: 1010;
+    background: color-mix(in srgb, var(--white) 92%, transparent);
+    -webkit-backdrop-filter: saturate(140%) blur(12px);
+    backdrop-filter: saturate(140%) blur(12px);
+    border-bottom: 1px solid var(--border-color);
+}
+
+/* Las píldoras de la barra secundaria: en el celular no se apilan en tres
+   filas (taparían media pantalla); se deslizan de lado. */
+.af-subnav-pistas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+@media (max-width: 767.98px) {
+    .af-subnav-pistas {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        scrollbar-width: none;
+        margin-inline: calc(-0.5 * var(--bs-gutter-x, 1.5rem));
+        padding-inline: calc(0.5 * var(--bs-gutter-x, 1.5rem));
+    }
+
+    .af-subnav-pistas::-webkit-scrollbar {
+        display: none;
+    }
+
+    .af-subnav-pistas > * {
+        flex: none;
+    }
+}
+
+/* Tarjetas con acento a la izquierda (Ley 20.422): `border-3` engrosaba los
+   cuatro lados y la tarjeta quedaba enmarcada en verde. El acento va solo
+   en el borde de entrada. */
+.card.border-start.border-danger {
+    border: 1px solid var(--border-color) !important;
+    border-left: 4px solid var(--primary-color) !important;
+}
+
+/* Encabezados de tarjeta del marco legal */
+.card-header.bg-secondary {
+    background: var(--primary-dark) !important;
+}
+
+.card-header {
+    border-bottom: 0;
+}
+
+/* === Pie === */
+.af-pie {
+    background: #0C1A13;
+    color: rgba(255, 255, 255, 0.78);
+    padding: clamp(3.5rem, 6vw, 5rem) 0 2rem;
+}
+
+[data-theme="dark"] .af-pie {
+    background: #060D09;
+}
+
+.af-pie-marca {
     display: inline-flex;
     align-items: center;
-    justify-content: center;
-    font-size: 1.05rem;
-    transition: transform .3s ease, color .3s ease;
+    gap: 0.65rem;
+    color: #FFFFFF;
+    font-weight: 800;
+    font-size: 1.25rem;
+    letter-spacing: -0.01em;
+    text-decoration: none;
 }
 
-.theme-toggle:hover {
-    transform: rotate(-20deg) scale(1.05);
-    color: var(--primary-color);
+.af-pie-marca img {
+    height: 40px;
+    width: auto;
+}
+
+.af-pie p {
+    color: rgba(255, 255, 255, 0.78);
+}
+
+.af-pie-titulo {
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0;
+    color: #FFFFFF;
+    margin-bottom: 0.9rem;
+}
+
+.af-pie ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 0.35rem;
+}
+
+.af-pie a:not(.af-pie-marca) {
+    color: rgba(255, 255, 255, 0.88);
+    text-decoration: underline;
+    text-decoration-color: rgba(255, 255, 255, 0.35);
+    text-underline-offset: 0.18em;
+}
+
+.af-pie a:hover {
+    color: #FFFFFF;
+}
+
+.af-pie a:focus-visible {
+    outline-color: var(--highlight);
+}
+
+.af-pie-base {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 2rem;
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    font-size: 0.95rem;
+}
+
+.af-pie-base p {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.66);
 }
 
 /* =================================================================
-   MODO OSCURO — overrides para utilidades de Bootstrap
+   MODO OSCURO — utilidades de Bootstrap que traen color fijo
    ================================================================= */
-[data-theme="dark"] body { background-color: var(--light-bg); color: var(--text-body); }
-
-[data-theme="dark"] .bg-white,
-[data-theme="dark"] .navbar.bg-white,
-[data-theme="dark"] .card:not(.background-primary-color) {
-    background-color: var(--white) !important;
-}
-
-[data-theme="dark"] .bg-light { background-color: var(--light-bg) !important; }
-
 [data-theme="dark"] .text-dark { color: var(--text-dark) !important; }
-[data-theme="dark"] .text-muted { color: var(--text-muted) !important; }
 [data-theme="dark"] .text-body { color: var(--text-body) !important; }
-
-[data-theme="dark"] .card,
-[data-theme="dark"] .card-ucsc {
-    border-color: var(--border-color);
-}
 
 [data-theme="dark"] .border-bottom,
 [data-theme="dark"] .border-top,
@@ -289,22 +854,6 @@ body.high-contrast .reading-highlight {
 [data-theme="dark"] .shadow { box-shadow: var(--shadow-sm) !important; }
 [data-theme="dark"] .shadow-lg { box-shadow: var(--shadow-lg) !important; }
 
-[data-theme="dark"] .accordion-button.collapsed {
-    background-color: var(--surface-2);
-    color: var(--text-dark);
-}
-
-[data-theme="dark"] .accordion-button.collapsed::after { filter: none; }
-
-[data-theme="dark"] .badge.bg-light {
-    background-color: var(--surface-2) !important;
-    color: var(--text-dark) !important;
-}
-
-[data-theme="dark"] .alert { --bs-alert-bg: var(--surface-2); --bs-alert-color: var(--text-body); }
-
-[data-theme="dark"] footer.bg-dark { background-color: #060d09 !important; }
-
 [data-theme="dark"] input.form-control,
 [data-theme="dark"] textarea.form-control,
 [data-theme="dark"] .form-select {
@@ -315,159 +864,16 @@ body.high-contrast .reading-highlight {
 
 [data-theme="dark"] .form-control::placeholder { color: var(--text-muted); }
 
-/* =================================================================
-   MEJORAS DE DISEÑO — capa visual compartida
-   ================================================================= */
-
-html { scroll-behavior: smooth; scroll-padding-top: 90px; }
-
-:focus-visible {
-    outline: 3px solid var(--primary-color);
-    outline-offset: 2px;
-    border-radius: 4px;
-}
-
+/* === Menos movimiento === */
 @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-}
+    html {
+        scroll-behavior: auto;
+    }
 
-/* --- Hero más inmersivo --- */
-.hero-section {
-    position: relative;
-    padding: 132px 0 118px;
-    border-bottom-left-radius: 40px;
-    border-bottom-right-radius: 40px;
-    text-shadow: none;
-    background:
-        radial-gradient(42% 55% at 82% 6%, rgba(255, 255, 255, 0.18), transparent 62%),
-        radial-gradient(58% 65% at 4% 110%, rgba(0, 0, 0, 0.22), transparent 60%),
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Ccircle cx='3' cy='3' r='1.5' fill='%23ffffff' fill-opacity='0.10'/%3E%3C/svg%3E"),
-        linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
-}
-
-.hero-section h1 {
-    letter-spacing: -0.02em;
-    text-shadow: 0 2px 14px rgba(0, 0, 0, 0.18);
-}
-
-.hero-section .lead {
-    font-size: 1.25rem;
-    color: rgba(255, 255, 255, 0.95);
-}
-
-.hero-section .btn-light {
-    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.18);
-}
-
-/* --- Encabezados de sección --- */
-.section-heading {
-    font-size: clamp(1.8rem, 3.4vw, 2.45rem);
-    letter-spacing: -0.01em;
-}
-
-/* --- Botón de marca con degradado --- */
-.btn-ucsc {
-    background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
-    border: none;
-}
-
-/* --- Tarjetas: acento superior + chip de icono --- */
-.card-ucsc {
-    position: relative;
-}
-
-.card-ucsc::after {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 4px;
-    border-radius: var(--radius-md) var(--radius-md) 0 0;
-    background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform var(--transition);
-}
-
-.card-ucsc:hover::after {
-    transform: scaleX(1);
-}
-
-.card-ucsc > .fs-1 {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 62px;
-    height: 62px;
-    border-radius: 16px;
-    font-size: 1.55rem;
-    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
-    box-shadow: var(--shadow-red);
-}
-
-.card-ucsc > .fs-1,
-.card-ucsc > .fs-1 i {
-    color: #fff !important;
-}
-
-/* --- Contadores con número en degradado --- */
-.counter-box {
-    border: 1px solid var(--border-color);
-    background-color: var(--white);
-    border-radius: var(--radius-md);
-}
-
-.animated-counter {
-    font-size: 3rem;
-    line-height: 1;
-    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-}
-
-/* --- Acordeón como tarjetas separadas --- */
-.accordion-item {
-    margin-bottom: 0.7rem;
-    border: 1px solid var(--border-color);
-    border-radius: var(--radius-sm) !important;
-    overflow: hidden;
-    box-shadow: var(--shadow-xs);
-}
-
-/* --- Tarjetas e imágenes redondeadas --- */
-.card {
-    border-radius: var(--radius-md);
-}
-
-.img-fluid.rounded {
-    border-radius: var(--radius-lg) !important;
-}
-
-/* --- Filtros y grupos de botones como píldoras separadas --- */
-.filter-btn {
-    border-radius: var(--radius-pill) !important;
-}
-
-.filter-btn.active {
-    background-color: var(--primary-color);
-    border-color: var(--primary-color);
-    color: #fff;
-}
-
-.btn-group.flex-wrap {
-    gap: 0.5rem;
-}
-
-.btn-group.flex-wrap > .btn {
-    margin: 0 !important;
-    border-radius: var(--radius-pill) !important;
-}
-
-/* --- Badges más suaves --- */
-.badge {
-    border-radius: var(--radius-pill);
-    font-weight: 600;
-    padding: 0.4em 0.8em;
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition-duration: 0.01ms !important;
+    }
 }

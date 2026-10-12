@@ -4,11 +4,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}
-    /* Marca que hay JS. Las animaciones de aparición parten en opacity:0, así que
-       sin esta clase el contenido quedaría invisible para quien tenga JS bloqueado
-       o para un rastreador: la regla .reveal solo aplica dentro de .js. */
-    document.documentElement.classList.add('js');</script>
+    <script>
+    /* El tema se fija antes de pintar, para que no parpadee. Si la persona
+       nunca eligió uno, manda el del sistema: el modo oscuro también es una
+       necesidad de accesibilidad (fotosensibilidad, fatiga visual). */
+    try{var t=localStorage.getItem('theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.setAttribute('data-theme','dark');}catch(e){}
+    </script>
     <title>Rutas Abiertas — App de Accesibilidad Urbana en Chile</title>
     <meta name="description"
         content="Rutas Abiertas: app móvil colaborativa para mapear y compartir puntos de accesibilidad urbana en Chile. Rampas, ascensores y baños adaptados, registrados por la comunidad.">
@@ -45,7 +46,7 @@
     <link rel="icon" href="/icons/icon-512.png" type="image/png" sizes="512x512">
     <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
     <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400..800;1,400..800&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="/style.css">
@@ -95,441 +96,419 @@
 </head>
 
 <body>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
     <!-- ================= NAVBAR ================= -->
-    <nav class="navbar" id="navbar">
+    <header class="navbar" id="navbar">
         <div class="nav-content">
-            <a class="logo" href="#inicio" aria-label="Rutas Abiertas — inicio">
-                <img src="/logo/logo_sin_fondo.png" alt=""> <span>Rutas Abiertas</span>
+            <a class="logo" href="#inicio">
+                <img src="/logo/marca.png" alt="" width="207" height="160">
+                <span>Rutas Abiertas</span>
             </a>
-            <ul class="nav-links" id="nav-links">
-                <li><a href="#inicio">Inicio</a></li>
-                <li><a href="#menus">La App</a></li>
-                <li><a href="#funcionalidades">Funciones</a></li>
-                <li><a href="#equipo">Equipo</a></li>
-                <li><a href="#beta">Sé tester</a></li>
-                <li><a class="nav-cta" href="/alfabetizacion-juridica/">Alfabetización Jurídica</a></li>
-            </ul>
+            <nav class="nav-principal" aria-label="Principal">
+                <ul class="nav-links" id="nav-links">
+                    <li><a href="#como-funciona">Cómo funciona</a></li>
+                    <li><a href="#accesibilidad">Accesibilidad</a></li>
+                    <li><a href="#equipo">Equipo</a></li>
+                    <li><a href="/alfabetizacion-juridica/">Alfabetización Jurídica</a></li>
+                    <li><a class="nav-cta" href="#beta">Sé tester</a></li>
+                </ul>
+            </nav>
             <div class="nav-actions">
-                <button class="theme-toggle" id="theme-btn" aria-label="Cambiar tema">
-                    <i class="fas fa-moon"></i>
+                <button class="theme-toggle" id="theme-btn" type="button" aria-label="Modo oscuro" aria-pressed="false">
+                    <i class="fas fa-moon" aria-hidden="true"></i>
                 </button>
-                <button class="menu-toggle" aria-label="Abrir menú">
-                    <i class="fas fa-bars"></i>
+                <button class="menu-toggle" type="button" aria-label="Menú" aria-expanded="false"
+                    aria-controls="nav-links">
+                    <i class="fas fa-bars" aria-hidden="true"></i>
                 </button>
-            </div>
-        </div>
-    </nav>
-
-    <!-- ================= HERO ================= -->
-    <header class="hero" id="inicio">
-        <div class="hero-content">
-            <div class="hero-text">
-                <h1>Una ciudad <span class="grad">sin barreras</span>, en la palma de tu mano.</h1>
-                <p>Rutas Abiertas es la app móvil colaborativa para identificar, registrar y compartir puntos de
-                    accesibilidad urbana en Chile.</p>
-                <div class="hero-actions">
-                    <a href="#funcionalidades" class="btn btn-primary"><i class="fas fa-mobile-screen-button"></i> Ver
-                        la app</a>
-                    <a href="/alfabetizacion-juridica/" class="btn btn-ghost"><i class="fas fa-scale-balanced"></i>
-                        Alfabetización Jurídica</a>
-                </div>
-                <div class="hero-mini-stats">
-                    <div>
-                        <div class="num">2.7M+</div>
-                        <div class="lbl">Personas con discapacidad en Chile</div>
-                    </div>
-                    <div>
-                        <div class="num">∞</div>
-                        <div class="lbl">Puntos colaborativos</div>
-                    </div>
-                    <div>
-                        <div class="num">100%</div>
-                        <div class="lbl">Comunitaria y gratuita</div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="hero-visual">
-                <div class="device-stage" id="device-stage">
-                    <div class="glow"></div>
-                    <div class="device device--left">
-                        <div class="phone-frame">
-                            <div class="phone-screen">
-                                <img src="/layouts/light/routes.jpg" data-name="routes" alt="Pantalla Mis Aportes"
-                                    class="app-screen">
-                                <span class="glare"></span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="device device--right">
-                        <div class="phone-frame">
-                            <div class="phone-screen">
-                                <img src="/layouts/light/detail.jpg" data-name="detail" alt="Pantalla de detalle"
-                                    class="app-screen">
-                                <span class="glare"></span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="device device--main">
-                        <div class="phone-frame">
-                            <div class="phone-screen">
-                                <img src="/layouts/light/map.jpg" data-name="map" alt="Mapa de accesibilidad"
-                                    class="app-screen">
-                                <span class="glare"></span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
             </div>
         </div>
     </header>
 
-    <!-- ================= STATS / OBJETIVO ================= -->
-    <section class="stats-strip" id="objetivo">
-        <div class="container">
-            <div class="section-head reveal">
-                <span class="eyebrow">El propósito</span>
-                <h2>Tecnología con impacto social</h2>
-                <p class="section-subtitle">Una herramienta para la autonomía, la movilidad y la inclusión de personas
-                    con discapacidad, adultos mayores y familias.</p>
-            </div>
+    <main id="contenido">
+        <!-- ================= HISTORIA: PORTADA + POR QUÉ + CÓMO FUNCIONA =================
+             Un solo teléfono para las tres partes: en escritorio queda fijo y cambia
+             de pantalla según el tramo que se está leyendo (data-pantalla). -->
+        <div class="historia-marco">
+            <div class="historia container" id="inicio">
 
-            <div class="objective-box reveal">
-                <p class="objective-text">
-                    "Diseñar una app móvil colaborativa que permita <strong>identificar, registrar, consultar y
-                        compartir</strong> información sobre puntos de accesibilidad urbana en Chile, contribuyendo a la
-                    <strong>autonomía e inclusión social</strong> de quienes más lo necesitan."
-                </p>
-            </div>
-
-            <div class="stats-grid reveal" style="margin-top: 3rem;">
-                <div class="stat-card">
-                    <div class="stat-number">2.7M+</div>
-                    <div class="stat-label">Personas con discapacidad en Chile</div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-number">17%</div>
-                    <div class="stat-label">De la población adulta</div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-number">∞</div>
-                    <div class="stat-label">Puntos aportados por la comunidad</div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ================= MENÚ / LA APP ================= -->
-    <section id="menus">
-        <div class="container">
-            <div class="section-head reveal">
-                <span class="eyebrow">La app</span>
-                <h2>Tres secciones, todo lo que necesitas</h2>
-                <p class="section-subtitle">Una barra de navegación inferior da acceso rápido a las funciones
-                    principales del sistema.</p>
-            </div>
-            <div class="menu-showcase">
-                <div class="menu-card reveal">
-                    <span class="menu-number">01</span>
-                    <div class="menu-icon"><i class="fas fa-map-location-dot"></i></div>
-                    <h3>Mapa</h3>
-                    <p>Mapa interactivo con todos los puntos de accesibilidad georreferenciados, filtros dinámicos y la
-                        opción de añadir nuevos lugares.</p>
-                </div>
-                <div class="menu-card reveal">
-                    <span class="menu-number">02</span>
-                    <div class="menu-icon"><i class="fas fa-route"></i></div>
-                    <h3>Mis Aportes</h3>
-                    <p>Listado personal de los puntos que registraste. Edita, actualiza o elimina tus aportes a la
-                        comunidad cuando quieras.</p>
-                </div>
-                <div class="menu-card reveal">
-                    <span class="menu-number">03</span>
-                    <div class="menu-icon"><i class="fas fa-user-gear"></i></div>
-                    <h3>Perfil</h3>
-                    <p>Gestión de cuenta, configuración de accesibilidad de la propia app y opciones de seguridad.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ================= FUNCIONALIDADES ================= -->
-    <section id="funcionalidades" style="background: var(--bg-alt);">
-        <div class="container">
-            <div class="section-head reveal">
-                <span class="eyebrow">Funcionalidades</span>
-                <h2>Diseñada hasta el último detalle</h2>
-                <p class="section-subtitle">Explora las pantallas principales de la aplicación.</p>
-            </div>
-
-            <div class="bento reveal">
-                <div class="bento-cell bento-shot c-shot-lg">
-                    <img src="/layouts/light/map.jpg" data-name="map" alt="Mapa de accesibilidad" class="app-screen">
-                    <div class="shot-cap">
-                        <h4><i class="fas fa-map-location-dot"></i> Mapa interactivo</h4>
-                        <p>Todos los puntos accesibles, georreferenciados y filtrables por categoría.</p>
-                    </div>
-                </div>
-
-                <div class="bento-cell bento-feature c-detalle">
-                    <div class="b-icon"><i class="fas fa-circle-info"></i></div>
-                    <h3>Detalle completo del lugar</h3>
-                    <p>Nombre, categoría, coordenadas, foto, la descripción de su accesibilidad y quién lo registró. Abre el
-                        lugar en Google Maps con un solo toque.</p>
-                    <ul class="bento-tags">
-                        <li>GPS</li>
-                        <li>Accesibilidad</li>
-                        <li>Google Maps</li>
-                        <li>Contribuidor</li>
-                    </ul>
-                </div>
-
-                <div class="bento-cell bento-feature c-filtros">
-                    <div class="b-icon"><i class="fas fa-sliders"></i></div>
-                    <h3>Filtros dinámicos</h3>
-                    <p>Combina criterios —rampas, ascensores, baños adaptados— y el mapa se actualiza al instante.</p>
-                    <ul class="bento-tags">
-                        <li>Al instante</li>
-                        <li>Multi-filtro</li>
-                    </ul>
-                </div>
-
-                <div class="bento-cell bento-feature c-colab">
-                    <div class="b-icon"><i class="fas fa-circle-plus"></i></div>
-                    <h3>Colaboración</h3>
-                    <p>Aporta lugares con ubicación precisa y validación de datos.</p>
-                    <ul class="bento-tags">
-                        <li>Comunidad</li>
-                    </ul>
-                </div>
-
-                <div class="bento-cell bento-feature c-gestion">
-                    <div class="b-icon"><i class="fas fa-list-check"></i></div>
-                    <h3>Gestión de tus aportes</h3>
-                    <p>Listado personal de los puntos que registraste. Edita, actualiza o elimina cuando quieras, con
-                        acceso directo al detalle en el mapa y todo tu historial.</p>
-                    <ul class="bento-tags">
-                        <li>Editar</li>
-                        <li>Historial</li>
-                        <li>Acceso rápido</li>
-                    </ul>
-                </div>
-
-                <div class="bento-cell bento-shot c-shot-sm">
-                    <img src="/layouts/light/newPoint.jpg" data-name="newPoint" alt="Añadir punto" class="app-screen">
-                    <div class="shot-cap">
-                        <h4><i class="fas fa-circle-plus"></i> Añadir un punto</h4>
-                        <p>Formulario guiado y sincronización en la nube.</p>
-                    </div>
-                </div>
-            </div>
-
-            <div class="extra-title reveal" style="margin-top: 5rem;">Configuración y acceso</div>
-            <div class="extra-screens-grid reveal">
-                <div class="mini-screen-card">
-                    <div class="phone-mockup">
-                        <div class="phone-frame">
-                            <div class="phone-screen">
-                                <img src="/layouts/light/login.jpg" data-name="login" alt="Login" class="app-screen">
-                                <span class="glare"></span>
-                            </div>
-                        </div>
-                    </div>
-                    <h4>Login seguro</h4>
-                </div>
-                <div class="mini-screen-card">
-                    <div class="phone-mockup">
-                        <div class="phone-frame">
-                            <div class="phone-screen">
-                                <img src="/layouts/light/profile.jpg" data-name="profile" alt="Perfil"
-                                    class="app-screen">
-                                <span class="glare"></span>
-                            </div>
-                        </div>
-                    </div>
-                    <h4>Vista de perfil</h4>
-                </div>
-                <div class="mini-screen-card">
-                    <div class="phone-mockup">
-                        <div class="phone-frame">
-                            <div class="phone-screen">
-                                <img src="/layouts/light/settings.jpg" data-name="settings" alt="Ajustes"
-                                    class="app-screen">
-                                <span class="glare"></span>
-                            </div>
-                        </div>
-                    </div>
-                    <h4>Ajustes</h4>
-                </div>
-                <div class="mini-screen-card">
-                    <div class="phone-mockup">
-                        <div class="phone-frame">
-                            <div class="phone-screen">
-                                <img src="/layouts/light/editProfile.jpg" data-name="editProfile" alt="Editar datos"
-                                    class="app-screen">
-                                <span class="glare"></span>
-                            </div>
-                        </div>
-                    </div>
-                    <h4>Editar datos</h4>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ================= BANNER ALFABETIZACIÓN ================= -->
-    <section id="alfabetizacion">
-        <div class="container">
-            <div class="legal-banner reveal">
-                <div class="legal-banner-text">
-                    <span class="eyebrow">Conoce tus derechos</span>
-                    <h2>Alfabetización Jurídica</h2>
-                    <p>Un espacio accesible para comprender los derechos de las personas con discapacidad en Chile:
-                        legislación, recursos y guías de trámites, explicados de forma clara.</p>
-                    <a href="/alfabetizacion-juridica/" class="btn btn-light"><i class="fas fa-scale-balanced"></i>
-                        Explorar la plataforma</a>
-                </div>
-                <ul class="legal-points">
-                    <li><i class="fas fa-gavel"></i> Marco legal explicado</li>
-                    <li><i class="fas fa-hand-holding-heart"></i> Recursos y beneficios</li>
-                    <li><i class="fas fa-universal-access"></i> Totalmente accesible</li>
-                    <li><i class="fas fa-volume-high"></i> Lectura en voz alta</li>
-                </ul>
-            </div>
-        </div>
-    </section>
-
-    <!-- ================= EQUIPO ================= -->
-    <section id="equipo" style="background: var(--bg-alt);">
-        <div class="container">
-            <div class="section-head reveal">
-                <span class="eyebrow">El equipo</span>
-                <h2>Quiénes lo construyen</h2>
-                <p class="section-subtitle">Desarrollado por estudiantes de Ingeniería en Informática del Instituto
-                    Profesional Virginio Gómez.</p>
-            </div>
-            <div class="team-grid">
-                <div class="team-card reveal">
-                    <div class="team-avatar">MZ</div>
-                    <h3>Mauro Zapata</h3>
-                    <p class="team-role">Scrum Master & Dev</p>
-                    <p class="bio">Responsable de la gestión ágil del proyecto, la arquitectura de software y la
-                        integración con servicios en la nube.</p>
-                </div>
-                <div class="team-card reveal">
-                    <div class="team-avatar">CS</div>
-                    <h3>Carlos Salvo</h3>
-                    <p class="team-role">Desarrollador Full Stack</p>
-                    <p class="bio">Desarrollador principal del software: funcionalidades móviles, integración con Flutter
-                        y Mapbox, interfaz y experiencia de accesibilidad.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ================= ACCESIBILIDAD ================= -->
-    <section id="accesibilidad">
-        <div class="container">
-            <div class="section-head reveal">
-                <span class="eyebrow">Compromiso</span>
-                <h2>Accesible por diseño, no como añadido</h2>
-                <p class="section-subtitle">Una app sobre accesibilidad tiene que ser, primero, una app accesible. Estos
-                    son los criterios que aplicamos en cada pantalla.</p>
-            </div>
-
-            <ul class="a11y-badges reveal">
-                <li><i class="fas fa-circle-check"></i> Criterios WCAG 2.1 AA como guía</li>
-                <li><i class="fas fa-circle-check"></i> Compatible con TalkBack</li>
-                <li><i class="fas fa-circle-check"></i> Áreas táctiles de 48 dp</li>
-            </ul>
-
-            <div class="a11y-grid">
-                <div class="a11y-card reveal">
-                    <div class="ic"><i class="fas fa-circle-half-stroke"></i></div>
-                    <h3>Contraste verificado</h3>
-                    <p>Toda la paleta cumple una relación de contraste mínima de 4.5:1 sobre texto, tanto en modo claro
-                        como oscuro.</p>
-                </div>
-                <div class="a11y-card reveal">
-                    <div class="ic"><i class="fas fa-volume-high"></i></div>
-                    <h3>Lectores de pantalla</h3>
-                    <p>Cada control tiene etiqueta semántica y orden de foco lógico, para que TalkBack describa la
-                        pantalla completa sin zonas mudas.</p>
-                </div>
-                <div class="a11y-card reveal">
-                    <div class="ic"><i class="fas fa-text-height"></i></div>
-                    <h3>Texto escalable</h3>
-                    <p>La app respeta el tamaño de letra que tengas configurado en el teléfono y le suma su propio
-                        control, del 80% al 150%, sin recortar contenido ni romper la maquetación.</p>
-                </div>
-                <div class="a11y-card reveal">
-                    <div class="ic"><i class="fas fa-hand-pointer"></i></div>
-                    <h3>Objetivos táctiles amplios</h3>
-                    <p>Botones y controles de al menos 48 dp, con separación suficiente para reducir errores de pulsación
-                        por temblor o motricidad reducida.</p>
-                </div>
-                <div class="a11y-card reveal">
-                    <div class="ic"><i class="fas fa-moon"></i></div>
-                    <h3>Modo claro y oscuro</h3>
-                    <p>Tema conmutable y persistente, pensado para fotosensibilidad, fatiga visual y uso nocturno de la
-                        aplicación.</p>
-                </div>
-                <div class="a11y-card reveal">
-                    <div class="ic"><i class="fas fa-comment-dots"></i></div>
-                    <h3>Lenguaje claro</h3>
-                    <p>Textos directos, íconos siempre acompañados de etiqueta y ninguna información transmitida solo
-                        mediante el color.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ================= BETA TESTERS ================= -->
-    <section id="beta" class="beta-strip">
-        <div class="container">
-            <div class="beta-box reveal">
-                <div class="beta-texto">
-                    <span class="eyebrow">Antes de publicarla</span>
-                    <h2>Buscamos gente que la pruebe de verdad</h2>
-                    <p>
-                        Rutas Abiertas está terminada y todavía no se publica. Antes de subirla a
-                        Google Play queremos que la use gente que no somos nosotros: quien se mueve
-                        en silla, quien acompaña, quien conoce su barrio mejor que cualquier mapa.
-                    </p>
-                    <p class="beta-detalle">
-                        Es para Android. En iPhone todavía no existe. Toma unos minutos inscribirse
-                        y te escribimos nosotros.
-                    </p>
-                    <div class="beta-acciones">
+                <section class="portada" aria-labelledby="t-portada" data-pantalla="map">
+                    <h1 id="t-portada">Encuentra lugares accesibles antes de salir.</h1>
+                    <p class="portada-bajada">Rutas Abiertas es un mapa colaborativo de accesibilidad urbana en
+                        Chile: rampas, baños adaptados, ascensores y estacionamientos que registra la propia
+                        comunidad. Lo que una persona encuentra en la calle le sirve a la siguiente.</p>
+                    <div class="portada-acciones">
                         <a class="btn btn-primary" href="/testers-form/">
-                            <i class="fas fa-mobile-screen-button" aria-hidden="true"></i> Quiero ser tester
+                            <i class="fab fa-android" aria-hidden="true"></i> Quiero ser tester
                         </a>
-                        <a class="btn btn-ghost" href="mailto:rutas.abiertas1@gmail.com">
-                            <i class="fas fa-envelope" aria-hidden="true"></i> Escribirnos
-                        </a>
+                        <a class="btn btn-ghost" href="#como-funciona">Cómo funciona</a>
+                    </div>
+                    <p class="portada-estado">
+                        <i class="fas fa-circle-info" aria-hidden="true"></i>
+                        <span>Todavía no está en Google Play: estamos en etapa de pruebas, y por ahora solo en
+                            Android.</span>
+                    </p>
+                </section>
+
+                <div class="dispositivo">
+                    <!-- Plano de fondo: manzanas de una cuadrícula ladeada, un parque y el río.
+                         Decorativo; el mapa de verdad es la captura del teléfono. -->
+                    <svg class="plano" viewBox="0 0 640 960" preserveAspectRatio="xMidYMid slice"
+                        aria-hidden="true" focusable="false">
+                        <defs>
+                            <pattern id="plano-manzanas" width="88" height="64" patternUnits="userSpaceOnUse"
+                                patternTransform="rotate(-32)">
+                                <rect class="plano-manzana" x="7" y="7" width="74" height="50" rx="5" />
+                            </pattern>
+                        </defs>
+                        <g>
+                            <rect width="640" height="960" fill="url(#plano-manzanas)" />
+                            <g transform="rotate(-32)">
+                                <rect class="plano-parque" x="7" y="775" width="162" height="114" rx="8" />
+                                <path class="plano-avenida" d="M-600 320 H1600" />
+                                <path class="plano-avenida" d="M264 -600 V1800" />
+                            </g>
+                            <path class="plano-agua"
+                                d="M-40 862 C 110 806, 250 902, 392 872 S 612 818, 700 858 L 700 1000 L -40 1000 Z" />
+                        </g>
+                    </svg>
+
+                    <div class="pines" aria-hidden="true">
+                        <span class="pin pin--rampa"><i class="fas fa-wheelchair-move"></i></span>
+                        <span class="pin pin--bano"><i class="fas fa-restroom"></i></span>
+                        <span class="pin pin--ascensor"><i class="fas fa-elevator"></i></span>
+                        <span class="pin pin--parking"><i class="fas fa-square-parking"></i></span>
+                    </div>
+
+                    <div class="dispositivo-fijo">
+                        <div class="telefono">
+                            <div class="phone-frame">
+                                <div class="phone-screen">
+                                    <img class="app-screen pantalla is-activa" data-name="map" data-pantalla="map"
+                                        src="/layouts/web/light/map.webp" width="720" height="1560" fetchpriority="high"
+                                        alt="Pantalla Explorar de la app: mapa de Concepción con el buscador, filtros por categoría y la lista de lugares cerca de ti.">
+                                    <img class="app-screen pantalla" data-name="detail" data-pantalla="detail"
+                                        src="/layouts/web/light/detail.webp" width="720" height="1735" loading="lazy"
+                                        alt="Ficha de un lugar: categoría Rampa de acceso, quién lo registró, la pregunta ¿Sigue siendo accesible? con votos a favor y en contra, la descripción y el botón Cómo llegar.">
+                                    <img class="app-screen pantalla" data-name="newPoint" data-pantalla="newPoint"
+                                        src="/layouts/web/light/newPoint.webp" width="720" height="1560" loading="lazy"
+                                        alt="Formulario Nuevo punto accesible: ubicación en el mapa, categoría, nombre del lugar y descripción.">
+                                    <img class="app-screen pantalla" data-name="routes" data-pantalla="routes"
+                                        src="/layouts/web/light/routes.webp" width="720" height="1560" loading="lazy"
+                                        alt="Pantalla Mis Aportes: cuántos lugares registraste y la lista de cada uno.">
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
-                <ul class="beta-pasos">
-                    <li><span>1</span> Completas el formulario</li>
-                    <li><span>2</span> Te contactamos por correo</li>
-                    <li><span>3</span> Recibes la app y nos cuentas qué falla</li>
-                </ul>
+
+                <div class="historia-resto">
+                    <section class="porque" aria-labelledby="t-porque" data-pantalla="map">
+                        <h2 id="t-porque">Por qué la hicimos</h2>
+                        <p class="declaracion">En Chile hay más de 2,7 millones de personas con discapacidad, y hasta
+                            hoy no existe una forma simple de saber si un lugar tiene rampa, ascensor o baño adaptado
+                            antes de llegar.</p>
+                        <p class="porque-sigue">Esa información existe: la tiene quien ya fue. Rutas Abiertas la junta
+                            en un solo mapa, para que la siguiente persona no tenga que averiguarlo en la puerta.</p>
+                        <figure class="objetivo">
+                            <blockquote>
+                                <p>«Diseñar una app móvil colaborativa que permita <strong>identificar, registrar,
+                                        consultar y compartir</strong> información sobre puntos de accesibilidad urbana
+                                    en Chile, contribuyendo a la <strong>autonomía e inclusión social</strong> de
+                                    quienes más lo necesitan.»</p>
+                            </blockquote>
+                            <figcaption>Objetivo del proyecto</figcaption>
+                        </figure>
+                    </section>
+
+                    <section class="como-funciona" id="como-funciona" aria-labelledby="t-como">
+                        <h2 id="t-como">Cómo funciona</h2>
+                        <p class="seccion-intro">La app tiene tres pestañas: Explorar, Mis Aportes y Perfil. Este es
+                            el recorrido de un lugar, desde que lo buscas hasta que registras uno tú.</p>
+
+                        <ol class="ruta ruta--historia" role="list">
+                            <li class="parada" data-pantalla="map">
+                                <span class="parada-num">1</span>
+                                <div class="parada-texto">
+                                    <h3>Explora el mapa</h3>
+                                    <p>Busca un lugar o mira qué hay cerca de ti, y filtra por rampas, baños,
+                                        estacionamientos o ascensores.</p>
+                                </div>
+                            </li>
+                            <li class="parada" data-pantalla="detail">
+                                <span class="parada-num">2</span>
+                                <div class="parada-texto">
+                                    <h3>Revisa el lugar</h3>
+                                    <p>Cada lugar muestra su categoría, sus coordenadas, la descripción de quien lo
+                                        registró y, si la tiene, una foto. Puedes confirmar si sigue siendo accesible,
+                                        y «Cómo llegar» lo abre en Google Maps.</p>
+                                </div>
+                                <div class="parada-captura">
+                                    <div class="telefono">
+                                        <div class="phone-frame">
+                                            <div class="phone-screen">
+                                                <img class="app-screen" data-name="detail"
+                                                    src="/layouts/web/light/detail.webp" width="720" height="1735"
+                                                    loading="lazy"
+                                                    alt="Ficha de un lugar: categoría Rampa de acceso, quién lo registró, la pregunta ¿Sigue siendo accesible? con votos a favor y en contra, la descripción y el botón Cómo llegar.">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="parada" data-pantalla="newPoint">
+                                <span class="parada-num">3</span>
+                                <div class="parada-texto">
+                                    <h3>Aporta lo que encuentras</h3>
+                                    <p>Marca el punto en el mapa, elige la categoría y cuenta qué tan accesible es. Tu
+                                        aporte queda a la vista de toda la comunidad.</p>
+                                </div>
+                                <div class="parada-captura">
+                                    <div class="telefono">
+                                        <div class="phone-frame">
+                                            <div class="phone-screen">
+                                                <img class="app-screen" data-name="newPoint"
+                                                    src="/layouts/web/light/newPoint.webp" width="720" height="1560"
+                                                    loading="lazy"
+                                                    alt="Formulario Nuevo punto accesible: ubicación en el mapa, categoría, nombre del lugar y descripción.">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="parada" data-pantalla="routes">
+                                <span class="parada-num">4</span>
+                                <div class="parada-texto">
+                                    <h3>Cuida tus aportes</h3>
+                                    <p>En Mis Aportes ves todo lo que registraste, y lo editas o eliminas cuando
+                                        quieras.</p>
+                                </div>
+                                <div class="parada-captura">
+                                    <div class="telefono">
+                                        <div class="phone-frame">
+                                            <div class="phone-screen">
+                                                <img class="app-screen" data-name="routes"
+                                                    src="/layouts/web/light/routes.webp" width="720" height="1560"
+                                                    loading="lazy"
+                                                    alt="Pantalla Mis Aportes: cuántos lugares registraste y la lista de cada uno.">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </li>
+                        </ol>
+                    </section>
+                </div>
             </div>
         </div>
-    </section>
 
-    <!-- ================= FOOTER ================= -->
-    <footer>
-        <div class="container">
-            <div class="footer-logo">
-                <img src="/logo/logo_sin_fondo.png" alt=""> Rutas Abiertas
+        <!-- ================= ACCESIBILIDAD ================= -->
+        <section class="seccion seccion--alt" id="accesibilidad" aria-labelledby="t-a11y">
+            <div class="container a11y">
+                <figure class="a11y-captura">
+                    <div class="telefono">
+                        <div class="phone-frame">
+                            <div class="phone-screen">
+                                <img class="app-screen" data-name="settings" src="/layouts/web/light/settings.webp"
+                                    width="720" height="1560" loading="lazy"
+                                    alt="Ajustes de la app: interruptor de modo oscuro y control del tamaño de letra con una vista previa del texto.">
+                            </div>
+                        </div>
+                    </div>
+                    <figcaption>Ajustes de la app: modo oscuro y tamaño de letra.</figcaption>
+                </figure>
+
+                <div class="a11y-contenido">
+                    <div class="seccion-cabecera">
+                        <h2 id="t-a11y">Accesible por diseño, no como añadido</h2>
+                        <p class="seccion-intro">Una app sobre accesibilidad tiene que ser, primero, una app
+                            accesible. Tomamos los criterios WCAG 2.1 AA como guía, y estos son los que aplicamos en
+                            cada pantalla.</p>
+                    </div>
+
+                    <dl class="ficha">
+                        <div class="ficha-item">
+                            <dt><span class="ficha-ic" aria-hidden="true"><i class="fas fa-circle-half-stroke"></i></span>
+                                Contraste verificado</dt>
+                            <dd>Toda la paleta cumple una relación de contraste mínima de 4.5:1 sobre texto, tanto en
+                                modo claro como oscuro.</dd>
+                        </div>
+                        <div class="ficha-item">
+                            <dt><span class="ficha-ic" aria-hidden="true"><i class="fas fa-volume-high"></i></span>
+                                Compatible con TalkBack</dt>
+                            <dd>Cada control tiene etiqueta semántica y orden de foco lógico, para que TalkBack describa
+                                la pantalla completa sin zonas mudas.</dd>
+                        </div>
+                        <div class="ficha-item">
+                            <dt><span class="ficha-ic" aria-hidden="true"><i class="fas fa-text-height"></i></span>
+                                Texto escalable</dt>
+                            <dd>La app respeta el tamaño de letra que tengas configurado en el teléfono y le suma su
+                                propio control, del 80% al 150%, sin recortar contenido ni romper la maquetación.</dd>
+                        </div>
+                        <div class="ficha-item">
+                            <dt><span class="ficha-ic" aria-hidden="true"><i class="fas fa-hand-pointer"></i></span>
+                                Áreas táctiles de 48 dp</dt>
+                            <dd>Botones y controles de al menos 48 dp, con separación suficiente para reducir errores de
+                                pulsación por temblor o motricidad reducida.</dd>
+                        </div>
+                        <div class="ficha-item">
+                            <dt><span class="ficha-ic" aria-hidden="true"><i class="fas fa-moon"></i></span>
+                                Modo claro y oscuro</dt>
+                            <dd>Tema conmutable y persistente, pensado para fotosensibilidad, fatiga visual y uso
+                                nocturno de la aplicación.</dd>
+                        </div>
+                        <div class="ficha-item">
+                            <dt><span class="ficha-ic" aria-hidden="true"><i class="fas fa-comment-dots"></i></span>
+                                Lenguaje claro</dt>
+                            <dd>Textos directos, íconos siempre acompañados de etiqueta y ninguna información
+                                transmitida solo mediante el color.</dd>
+                        </div>
+                    </dl>
+
+                    <p class="a11y-sitio">
+                        <i class="fas fa-universal-access" aria-hidden="true"></i>
+                        <span><strong>Este sitio también.</strong> Está escrito en Atkinson Hyperlegible, la tipografía
+                            del Braille Institute pensada para que las letras no se confundan con baja visión, y sigue
+                            el modo claro u oscuro de tu sistema.</span>
+                    </p>
+                </div>
             </div>
-            <p class="footer-tag">Construyendo un Chile más accesible e inclusivo.</p>
-            <p style="color: rgba(255,255,255,0.7);">Desarrollado por Mauro Zapata y Carlos Salvo</p>
-            <p class="footer-bottom">
-                <a href="/privacidad/" style="color: rgba(255,255,255,0.85);">Política de privacidad</a>
-                &nbsp;·&nbsp; © 2026 Rutas Abiertas. Todos los derechos reservados.
-            </p>
+        </section>
+
+        <!-- ================= ALFABETIZACIÓN JURÍDICA ================= -->
+        <section class="seccion" id="alfabetizacion" aria-labelledby="t-derechos">
+            <div class="container derechos">
+                <div class="derechos-texto">
+                    <h2 id="t-derechos">Alfabetización Jurídica</h2>
+                    <p>Conoce tus derechos: un espacio accesible para comprender los derechos de las personas con
+                        discapacidad en Chile, con la legislación, los recursos y las guías de trámites explicados de
+                        forma clara.</p>
+                    <p class="derechos-extra">Incluye lectura en voz alta, alto contraste, ajuste de texto y modo
+                        oscuro.</p>
+                    <a class="btn btn-primary" href="/alfabetizacion-juridica/">
+                        <i class="fas fa-scale-balanced" aria-hidden="true"></i> Explorar la plataforma
+                    </a>
+                </div>
+
+                <ul class="derechos-enlaces" role="list">
+                    <li>
+                        <a href="/alfabetizacion-juridica/pages/legislacion.html">
+                            <span class="derechos-ic" aria-hidden="true"><i class="fas fa-gavel"></i></span>
+                            <span>
+                                <strong>Marco legal</strong>
+                                <span>La CDPD y las leyes 20.422, 21.545, 20.609 y 21.015, en lenguaje claro.</span>
+                            </span>
+                            <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/alfabetizacion-juridica/pages/apoyo.html">
+                            <span class="derechos-ic" aria-hidden="true"><i class="fas fa-hand-holding-heart"></i></span>
+                            <span>
+                                <strong>Recursos y apoyo</strong>
+                                <span>Credencial de discapacidad, pensiones, becas, ayudas técnicas y organismos de
+                                    apoyo.</span>
+                            </span>
+                            <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- ================= EQUIPO ================= -->
+        <section class="seccion seccion--alt" id="equipo" aria-labelledby="t-equipo">
+            <div class="container">
+                <div class="seccion-cabecera">
+                    <h2 id="t-equipo">Quiénes lo hacemos</h2>
+                    <p class="seccion-intro">Somos estudiantes de Ingeniería en Informática del Instituto Profesional
+                        Virginio Gómez.</p>
+                </div>
+                <ul class="equipo" role="list">
+                    <li class="persona">
+                        <span class="persona-inicial" aria-hidden="true">MZ</span>
+                        <h3>Mauro Zapata</h3>
+                        <p class="persona-rol">Scrum Master & Dev</p>
+                        <p class="persona-bio">Responsable de la gestión ágil del proyecto, la arquitectura de software
+                            y la integración con servicios en la nube.</p>
+                    </li>
+                    <li class="persona">
+                        <span class="persona-inicial" aria-hidden="true">CS</span>
+                        <h3>Carlos Salvo</h3>
+                        <p class="persona-rol">Desarrollador Full Stack</p>
+                        <p class="persona-bio">Desarrollador principal del software: funcionalidades móviles,
+                            integración con Flutter y Mapbox, interfaz y experiencia de accesibilidad.</p>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- ================= BETA TESTERS ================= -->
+        <section class="seccion" id="beta" aria-labelledby="t-beta">
+            <div class="container">
+                <div class="letrero beta">
+                    <div class="beta-texto">
+                        <h2 id="t-beta">Buscamos gente que la pruebe de verdad</h2>
+                        <p>Rutas Abiertas está terminada y todavía no se publica. Antes de subirla a Google Play
+                            queremos que la use gente que no somos nosotros: quien se mueve en silla, quien acompaña,
+                            quien conoce su barrio mejor que cualquier mapa.</p>
+                        <p class="beta-detalle">Es para Android. En iPhone todavía no existe. Toma unos minutos
+                            inscribirse y te escribimos nosotros.</p>
+                        <div class="beta-acciones">
+                            <a class="btn btn-light" href="/testers-form/">
+                                <i class="fab fa-android" aria-hidden="true"></i> Quiero ser tester
+                            </a>
+                            <a class="btn btn-outline-light" href="mailto:rutas.abiertas1@gmail.com">
+                                <i class="fas fa-envelope" aria-hidden="true"></i> Escribirnos
+                            </a>
+                        </div>
+                    </div>
+                    <ol class="ruta ruta--letrero" role="list">
+                        <li class="parada"><span class="parada-num">1</span>
+                            <p>Completas el formulario</p>
+                        </li>
+                        <li class="parada"><span class="parada-num">2</span>
+                            <p>Te contactamos por correo</p>
+                        </li>
+                        <li class="parada"><span class="parada-num">3</span>
+                            <p>Recibes la app y nos cuentas qué falla</p>
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ================= PIE ================= -->
+    <footer class="pie">
+        <div class="container pie-grid">
+            <div class="pie-marca">
+                <a class="logo" href="/">
+                    <img src="/logo/marca-blanca.png" alt="" width="205" height="160">
+                    <span>Rutas Abiertas</span>
+                </a>
+                <p class="pie-lema">Construyendo un Chile más accesible e inclusivo.</p>
+            </div>
+            <nav aria-labelledby="pie-sitio">
+                <h2 class="pie-titulo" id="pie-sitio">El sitio</h2>
+                <ul>
+                    <li><a href="/#como-funciona">Cómo funciona</a></li>
+                    <li><a href="/testers-form/">Programa de pruebas</a></li>
+                    <li><a href="/alfabetizacion-juridica/">Alfabetización Jurídica</a></li>
+                    <li><a href="/privacidad/">Política de privacidad</a></li>
+                </ul>
+            </nav>
+            <div>
+                <h2 class="pie-titulo">Contacto</h2>
+                <p><a href="mailto:rutas.abiertas1@gmail.com">rutas.abiertas1@gmail.com</a></p>
+            </div>
+        </div>
+        <div class="container">
+            <div class="pie-base">
+                <p>Desarrollado por Mauro Zapata y Carlos Salvo.</p>
+                <p>© 2026 Rutas Abiertas. Todos los derechos reservados.</p>
+            </div>
         </div>
     </footer>
 

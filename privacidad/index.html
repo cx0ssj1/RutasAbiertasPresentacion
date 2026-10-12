@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
+    <script>try{var t=localStorage.getItem('theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
     <title>Política de privacidad — Rutas Abiertas</title>
     <meta name="description"
         content="Qué datos recolecta la app Rutas Abiertas, para qué, con quién se comparten y cómo eliminarlos. Incluye el tratamiento de datos sensibles según la ley 21.719.">
@@ -28,7 +28,7 @@
     <link rel="icon" href="/icons/icon-192.png" type="image/png" sizes="192x192">
     <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
     <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400..800;1,400..800&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="/style.css">
@@ -38,26 +38,55 @@
 <body>
     <a class="skip-link" href="#contenido">Saltar al contenido</a>
 
-    <header class="legal-top">
-        <div class="container legal-top-inner">
-            <a class="legal-marca" href="/">
-                <img src="/logo/logo_sin_fondo.png" alt="" width="34" height="34">
+    <header class="navbar" id="navbar">
+        <div class="nav-content">
+            <a class="logo" href="/">
+                <img src="/logo/marca.png" alt="" width="207" height="160">
                 <span>Rutas Abiertas</span>
             </a>
-            <a class="legal-volver" href="/">
-                <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Volver al inicio
-            </a>
+            <nav class="nav-principal" aria-label="Principal">
+                <ul class="nav-links nav-links--siempre" id="nav-links">
+                    <li><a href="/"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Inicio</a></li>
+                </ul>
+            </nav>
+            <div class="nav-actions">
+                <button class="theme-toggle" id="theme-btn" type="button" aria-label="Modo oscuro" aria-pressed="false">
+                    <i class="fas fa-moon" aria-hidden="true"></i>
+                </button>
+            </div>
         </div>
     </header>
 
     <main id="contenido" class="legal">
-        <div class="container legal-container">
+        <div class="container legal-grid">
 
-            <h1>Política de privacidad</h1>
-            <p class="legal-fecha">
-                Vigente desde el <time datetime="2026-09-17">17 de septiembre de 2026</time>.
-                Reemplaza a la versión del 31 de agosto de 2026.
-            </p>
+            <header class="legal-cabecera">
+                <h1>Política de privacidad</h1>
+                <p class="legal-fecha">
+                    Vigente desde el <time datetime="2026-09-17">17 de septiembre de 2026</time>.
+                    Reemplaza a la versión del 31 de agosto de 2026.
+                </p>
+            </header>
+
+            <!-- Índice: el documento es largo y la gente viene a buscar una
+                 respuesta puntual (¿se guarda mi ubicación?, ¿cómo borro mi
+                 cuenta?), no a leerlo de corrido. -->
+            <nav class="legal-indice" aria-labelledby="indice-titulo">
+                <h2 id="indice-titulo">En esta página</h2>
+                <ol role="list">
+                    <li><a href="#quien">Quién trata tus datos</a></li>
+                    <li><a href="#datos">Qué datos recolectamos</a></li>
+                    <li><a href="#terceros">Con quién se comparten</a></li>
+                    <li><a href="#por-que">Con qué justificación</a></li>
+                    <li><a href="#cuanto">Cuánto tiempo</a></li>
+                    <li><a href="#derechos">Tus derechos</a></li>
+                    <li><a href="#menores">Menores de edad</a></li>
+                    <li><a href="#seguridad">Seguridad</a></li>
+                    <li><a href="#cambios">Cambios</a></li>
+                </ol>
+            </nav>
+
+            <div class="legal-cuerpo">
 
             <div class="legal-resumen">
                 <h2>En resumen</h2>
@@ -252,7 +281,7 @@
                 desinstalar.
             </p>
 
-            <h3>2.7 Si te inscribes al programa de pruebas</h3>
+            <h3 id="programa-de-pruebas">2.7 Si te inscribes al programa de pruebas</h3>
             <p>
                 El formulario de este sitio para ser <em>beta tester</em> es un tratamiento
                 aparte del de la app, y conviene que lo sepas porque es el único lugar donde
@@ -438,19 +467,42 @@
                 ¿Dudas sobre tus datos?
                 <a href="mailto:rutas.abiertas1@gmail.com">rutas.abiertas1@gmail.com</a>
             </p>
+            </div>
         </div>
     </main>
 
-    <footer>
-        <div class="container">
-            <div class="footer-logo">
-                <img src="/logo/logo_sin_fondo.png" alt=""> Rutas Abiertas
+    <footer class="pie">
+        <div class="container pie-grid">
+            <div class="pie-marca">
+                <a class="logo" href="/">
+                    <img src="/logo/marca-blanca.png" alt="" width="205" height="160">
+                    <span>Rutas Abiertas</span>
+                </a>
+                <p class="pie-lema">Construyendo un Chile más accesible e inclusivo.</p>
             </div>
-            <p class="footer-tag">Construyendo un Chile más accesible e inclusivo.</p>
-            <p style="color: rgba(255,255,255,0.7);">Desarrollado por Mauro Zapata y Carlos Salvo</p>
-            <p class="footer-bottom">© 2026 Rutas Abiertas. Todos los derechos reservados.</p>
+            <nav aria-labelledby="pie-sitio">
+                <h2 class="pie-titulo" id="pie-sitio">El sitio</h2>
+                <ul>
+                    <li><a href="/#como-funciona">Cómo funciona</a></li>
+                    <li><a href="/testers-form/">Programa de pruebas</a></li>
+                    <li><a href="/alfabetizacion-juridica/">Alfabetización Jurídica</a></li>
+                    <li><a href="/privacidad/">Política de privacidad</a></li>
+                </ul>
+            </nav>
+            <div>
+                <h2 class="pie-titulo">Contacto</h2>
+                <p><a href="mailto:rutas.abiertas1@gmail.com">rutas.abiertas1@gmail.com</a></p>
+            </div>
+        </div>
+        <div class="container">
+            <div class="pie-base">
+                <p>Desarrollado por Mauro Zapata y Carlos Salvo.</p>
+                <p>© 2026 Rutas Abiertas. Todos los derechos reservados.</p>
+            </div>
         </div>
     </footer>
+
+    <script src="/script.js"></script>
 </body>
 
 </html>

@@ -23,6 +23,18 @@
     --peligro: #B3261E;
     --peligro-suave: #FDECEA;
 
+    /* Rellenos y el texto que va encima. En oscuro el verde y el rojo se
+       aclaran, y el blanco encima ya no llega a 4.5:1: la letra pasa a
+       oscura. */
+    --fill: #2E7D58;
+    --fill-hover: #1E523A;
+    --on-fill: #FFFFFF;
+    --on-peligro: #FFFFFF;
+
+    /* La misma tipografía del sitio: Atkinson Hyperlegible, pensada para
+       que las letras no se confundan con baja visión. */
+    --font: 'Atkinson Hyperlegible Next', 'Atkinson Hyperlegible', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
     --shadow-sm: 0 4px 14px rgba(16, 51, 36, 0.06);
     --shadow-md: 0 14px 40px rgba(16, 51, 36, 0.10);
 
@@ -46,6 +58,11 @@
     --peligro: #F2857C;
     --peligro-suave: #2A1614;
 
+    --fill: #57BE8E;
+    --fill-hover: #73CBA1;
+    --on-fill: #0B1A12;
+    --on-peligro: #2A0F0C;
+
     --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.35);
     --shadow-md: 0 14px 40px rgba(0, 0, 0, 0.45);
 }
@@ -68,7 +85,7 @@
 
 body {
     margin: 0;
-    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-family: var(--font);
     background: var(--bg);
     color: var(--text-main);
     /* Sin tamaño fijo en px: si alguien sube el tamaño de letra del
@@ -80,7 +97,9 @@ body {
 h1,
 h2,
 h3 {
-    font-family: 'Poppins', 'Inter', sans-serif;
+    font-family: var(--font);
+    font-weight: 800;
+    letter-spacing: -0.01em;
     margin: 0;
     line-height: 1.25;
 }
@@ -109,8 +128,8 @@ h3 {
     left: -9999px;
     top: 0;
     z-index: 100;
-    background: var(--primary);
-    color: #fff;
+    background: var(--fill);
+    color: var(--on-fill);
     padding: .75rem 1.25rem;
     border-radius: 0 0 var(--radius) 0;
     text-decoration: none;
@@ -140,14 +159,14 @@ h3 {
 }
 
 .btn-primario {
-    background: var(--primary);
-    color: #fff;
+    background: var(--fill);
+    color: var(--on-fill);
     width: 100%;
     justify-content: center;
 }
 
 .btn-primario:hover:not(:disabled) {
-    background: var(--primary-dark);
+    background: var(--fill-hover);
 }
 
 .btn-tenue {
@@ -162,7 +181,7 @@ h3 {
 
 .btn-peligro {
     background: var(--peligro);
-    color: #fff;
+    color: var(--on-peligro);
 }
 
 .btn-peligro:hover {
@@ -280,6 +299,7 @@ select:focus {
 
 .login-logo {
     height: 3.5rem;
+    width: auto;
     margin-bottom: 1rem;
 }
 
@@ -343,7 +363,7 @@ select:focus {
 }
 
 .marca {
-    font-family: 'Poppins', sans-serif;
+    font-family: var(--font);
     font-weight: 700;
     color: var(--primary);
 }
@@ -454,7 +474,7 @@ select:focus {
 }
 
 .tarjeta-cifra {
-    font-family: 'Poppins', sans-serif;
+    font-family: var(--font);
     font-size: 1.9rem;
     font-weight: 700;
     color: var(--primary);
@@ -506,7 +526,7 @@ select:focus {
 
 .serie-marca {
     fill: var(--text-muted);
-    font-family: 'Inter', sans-serif;
+    font-family: var(--font);
     font-size: 11px;
 }
 
@@ -619,9 +639,9 @@ select:focus {
 }
 
 .etiqueta-admin {
-    background: var(--primary);
-    border-color: var(--primary);
-    color: #fff;
+    background: var(--fill);
+    border-color: var(--fill);
+    color: var(--on-fill);
 }
 
 .celda-fecha {
@@ -776,7 +796,7 @@ select:focus {
     margin-left: .4rem;
     border-radius: 999px;
     background: var(--peligro);
-    color: #fff;
+    color: var(--on-peligro);
     font-size: .72rem;
     font-weight: 700;
     line-height: 1.35rem;
@@ -842,8 +862,8 @@ select:focus {
 }
 
 .estado-respondido {
-    background: var(--primary);
-    color: #fff;
+    background: var(--fill);
+    color: var(--on-fill);
 }
 
 .estado-detalle {
@@ -920,7 +940,7 @@ select:focus {
 }
 
 .meta-cifra strong {
-    font-family: 'Poppins', sans-serif;
+    font-family: var(--font);
     font-size: 1.6rem;
     color: var(--primary);
     margin-right: .4rem;
