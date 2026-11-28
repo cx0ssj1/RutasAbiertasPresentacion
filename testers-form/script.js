@@ -3,12 +3,12 @@
    ============================================================ */
 
 /* ------------------------------------------------------------
-   CONFIGURACIÓN — lo único que hay que tocar para recibir datos
+   CONFIGURACIÓN
    ------------------------------------------------------------
-   FORM_ENDPOINT: recibe la inscripción por POST (JSON) y la reenvía
-   por correo al equipo. No guarda nada: el formulario recoge datos
-   de discapacidad y no retenerlos es la forma más simple de
-   tratarlos bien.
+   FORM_ENDPOINT: recibe la inscripción por POST (JSON), la guarda en
+   la tabla `beta_testers` (protegida por RLS y visible solo desde el
+   panel de administración) y envía un aviso mínimo al equipo sin
+   incluir los datos sensibles de salud/accesibilidad en el correo.
    Si se deja vacío, el formulario abre el cliente de correo del
    usuario con los datos ya escritos, dirigido a CONTACT_EMAIL.
    ------------------------------------------------------------ */
@@ -18,13 +18,39 @@ const CONTACT_EMAIL = 'rutas.abiertas1@gmail.com';
 // El menú, el tema y la barra al hacer scroll los maneja /script.js,
 // que se carga antes que este archivo.
 
-// ---------- AVISO PARA iOS ----------
+// ---------- AVISO PARA iOS Y LIMPIEZA DE ERRORES EN RADIO ----------
 const iosNote = document.getElementById('ios-note');
 document.querySelectorAll('input[name="so"]').forEach(radio => {
     radio.addEventListener('change', () => {
         iosNote.hidden = radio.value !== 'iOS' || !radio.checked;
+        document.querySelectorAll('input[name="so"]').forEach(r => r.removeAttribute('aria-invalid'));
+        const err = document.getElementById('so-err');
+        if (err) err.hidden = true;
     });
 });
+
+// Limpia el error de consentimiento al marcar la casilla
+const consentCheckbox = document.getElementById('consentimiento');
+if (consentCheckbox) {
+    consentCheckbox.addEventListener('change', () => {
+        if (consentCheckbox.checked) {
+            consentCheckbox.removeAttribute('aria-invalid');
+            const err = document.getElementById('consent-err');
+            if (err) err.hidden = true;
+        }
+    });
+}
+
+// Contador de caracteres para el campo de accesibilidad (tope 600 en la API)
+const accTextarea = document.getElementById('accesibilidad');
+const accCount = document.getElementById('acc-count');
+if (accTextarea && accCount) {
+    const actualizarContador = () => {
+        accCount.textContent = `${accTextarea.value.length} / 600 caracteres`;
+    };
+    accTextarea.addEventListener('input', actualizarContador);
+    actualizarContador();
+}
 
 // ---------- VALIDACIÓN DEL FORMULARIO ----------
 const form = document.getElementById('tester-form');
@@ -71,13 +97,17 @@ const RULES = [
 
 function clearErrors() {
     errorBox.hidden = true;
-    errorList.innerHTML = '';
+    errorList.replaceChildren();
     RULES.forEach(rule => {
         const err = document.getElementById(rule.errId);
         err.hidden = true;
         err.textContent = '';
-        const input = document.getElementById(rule.id);
-        if (input) input.removeAttribute('aria-invalid');
+        if (rule.radio) {
+            form.querySelectorAll('input[name="so"]').forEach(r => r.removeAttribute('aria-invalid'));
+        } else {
+            const input = document.getElementById(rule.id);
+            if (input) input.removeAttribute('aria-invalid');
+        }
     });
 }
 
@@ -108,7 +138,8 @@ function validate() {
             a.textContent = rule.label + ': ' + rule.message;
             a.addEventListener('click', ev => {
                 ev.preventDefault();
-                const target = document.getElementById(rule.id);
+                const target = document.getElementById(rule.id) ||
+                    (rule.radio ? form.querySelector('input[name="so"]') : null);
                 if (target) target.focus();
             });
             li.appendChild(a);
@@ -121,7 +152,7 @@ function validate() {
     return fails.length === 0;
 }
 
-// Limpia el error de un campo apenas el usuario lo corrige
+// Limpia el error de un campo de texto apenas el usuario lo corrige
 ['nombre', 'email'].forEach(id => {
     document.getElementById(id).addEventListener('input', function () {
         if (this.getAttribute('aria-invalid') !== 'true') return;
@@ -163,9 +194,11 @@ function showSuccess(text) {
 
 function setLoading(on) {
     submitBtn.disabled = on;
-    submitBtn.innerHTML = on
-        ? '<i class="fas fa-spinner fa-spin" aria-hidden="true"></i> Enviando...'
-        : '<i class="fas fa-paper-plane" aria-hidden="true"></i> Quiero ser tester';
+    submitBtn.replaceChildren();
+    const icono = document.createElement('i');
+    icono.className = on ? 'fas fa-spinner fa-spin' : 'fas fa-paper-plane';
+    icono.setAttribute('aria-hidden', 'true');
+    submitBtn.append(icono, document.createTextNode(on ? ' Enviando...' : ' Quiero ser tester'));
 }
 
 function mailtoFallback(payload) {
@@ -188,6 +221,18 @@ function mailtoFallback(payload) {
 
     window.location.href = url;
     showSuccess('Abrimos tu aplicación de correo con la inscripción ya escrita. Envía ese correo y quedarás en la lista. Si no se abrió, escríbenos a ' + CONTACT_EMAIL + '.');
+}
+
+function mostrarErrorEnvio(detalle) {
+    const li = document.createElement('li');
+    li.append(document.createTextNode('No pudimos enviar la inscripción. ' + detalle + ', o escríbenos a '));
+    const enlace = document.createElement('a');
+    enlace.href = 'mailto:' + CONTACT_EMAIL;
+    enlace.textContent = CONTACT_EMAIL;
+    li.append(enlace, document.createTextNode('.'));
+    errorList.replaceChildren(li);
+    errorBox.hidden = false;
+    errorBox.focus();
 }
 
 form.addEventListener('submit', async ev => {
@@ -217,9 +262,19 @@ form.addEventListener('submit', async ev => {
         });
         if (res.status === 429) {
             throw new Error('Ya recibimos varias inscripciones desde tu conexión. '
-                + 'Espera un rato o escríbenos por correo.');
+                + 'Espera un rato o escríbenos por correo');
         }
-        if (!res.ok) throw new Error('HTTP ' + res.status);
+        if (!res.ok) {
+            let msg = 'Revisa los datos ingresados e inténtalo otra vez';
+            try {
+                const body = await res.json();
+                if (typeof body?.detail === 'string') msg = body.detail;
+                else if (Array.isArray(body?.detail) && body.detail[0]?.msg) {
+                    msg = 'Revisa los campos del formulario (' + body.detail[0].msg + ')';
+                }
+            } catch (_) { /* cuerpo no JSON */ }
+            throw new Error(msg);
+        }
         showSuccess(payload.sistema === 'iOS'
             ? 'Anotamos tu correo en la lista de espera. Te avisaremos apenas exista la versión para iPhone.'
             : null);
@@ -228,9 +283,6 @@ form.addEventListener('submit', async ev => {
         const detalle = err && err.message && !err.message.startsWith('HTTP')
             ? err.message
             : 'Revisa tu conexión e inténtalo otra vez';
-        errorList.innerHTML = '<li>No pudimos enviar la inscripción. ' + detalle
-            + ', o escríbenos a <a href="mailto:' + CONTACT_EMAIL + '">' + CONTACT_EMAIL + '</a>.</li>';
-        errorBox.hidden = false;
-        errorBox.focus();
+        mostrarErrorEnvio(detalle);
     }
 });

@@ -4,7 +4,8 @@
  *  - Tamaño de texto (+ / -)
  *  - Alto contraste
  *  - Lectura en voz alta (Web Speech API)
- * Las preferencias se persisten en localStorage con la clave 'ucscA11ySettings'.
+ * Las preferencias se persisten en localStorage con la clave 'ucscA11ySettings'
+ * con tolerancia a modo privado o almacenamiento restringido.
  */
 (function () {
     window.addEventListener('componentsLoaded', () => {
@@ -20,10 +21,7 @@
             mainContent: document.querySelector('main')
         };
 
-        if (!elements.bar) {
-            console.error('Error Crítico: No se encontró #accessibility-bar tras el evento componentsLoaded.');
-            return;
-        }
+        if (!elements.bar) return;
 
         const state = {
             isReading: false,
@@ -49,7 +47,10 @@
         // ==========================================
         function applyContrast(isActive) {
             document.body.classList.toggle('high-contrast', isActive);
-            if (elements.contrastBtn) elements.contrastBtn.classList.toggle('active', isActive);
+            if (elements.contrastBtn) {
+                elements.contrastBtn.classList.toggle('active', isActive);
+                elements.contrastBtn.setAttribute('aria-pressed', String(isActive));
+            }
             saveSetting('highContrast', isActive);
         }
 
@@ -93,6 +94,11 @@
         function updateReadButton(reading) {
             if (!elements.readPageBtn) return;
             elements.readPageBtn.classList.toggle('active', reading);
+            elements.readPageBtn.setAttribute('aria-pressed', String(reading));
+            elements.readPageBtn.setAttribute(
+                'aria-label',
+                reading ? 'Detener lectura en voz alta' : 'Leer página en voz alta'
+            );
             const span = elements.readPageBtn.querySelector('span');
             if (span) span.textContent = reading ? 'Detener' : 'Leer';
             const icon = elements.readPageBtn.querySelector('i');
@@ -106,19 +112,30 @@
         }
 
         // ==========================================
-        // PERSISTENCIA (localStorage)
+        // PERSISTENCIA (localStorage tolerante a modo privado)
         // ==========================================
         function loadSettings() {
-            const saved = JSON.parse(localStorage.getItem(A11Y_SETTINGS_KEY));
-            if (!saved) return;
-            if (saved.fontSize) applyTextSize(saved.fontSize);
-            if (saved.highContrast) applyContrast(saved.highContrast);
+            try {
+                const raw = localStorage.getItem(A11Y_SETTINGS_KEY);
+                if (!raw) return;
+                const saved = JSON.parse(raw);
+                if (!saved || typeof saved !== 'object') return;
+                if (typeof saved.fontSize === 'number') applyTextSize(saved.fontSize);
+                if (saved.highContrast) applyContrast(Boolean(saved.highContrast));
+            } catch (_) {
+                /* modo privado o JSON dañado */
+            }
         }
 
         function saveSetting(key, value) {
-            const settings = JSON.parse(localStorage.getItem(A11Y_SETTINGS_KEY)) || {};
-            settings[key] = value;
-            localStorage.setItem(A11Y_SETTINGS_KEY, JSON.stringify(settings));
+            try {
+                const raw = localStorage.getItem(A11Y_SETTINGS_KEY);
+                const settings = raw ? (JSON.parse(raw) || {}) : {};
+                settings[key] = value;
+                localStorage.setItem(A11Y_SETTINGS_KEY, JSON.stringify(settings));
+            } catch (_) {
+                /* modo privado o cuota agotada */
+            }
         }
 
         // ==========================================

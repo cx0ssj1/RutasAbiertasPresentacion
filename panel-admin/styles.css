@@ -1007,3 +1007,85 @@ select:focus {
 .modal-acciones {
     flex-wrap: wrap;
 }
+
+/* ---------------------------------------------- ICONOS SVG INLINE Y FOTO */
+.ic {
+    width: 1.05em;
+    height: 1.05em;
+    stroke: currentColor;
+    stroke-width: 2;
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex-shrink: 0;
+    vertical-align: -0.15em;
+}
+
+.pestana {
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+}
+
+.icono {
+    display: inline-grid;
+    place-items: center;
+}
+
+.btn-foto {
+    display: inline-flex;
+    align-items: center;
+    gap: .3rem;
+    margin-left: .45rem;
+    padding: .15rem .5rem;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--primary);
+    font: inherit;
+    font-size: .78rem;
+    font-weight: 600;
+    cursor: pointer;
+    vertical-align: middle;
+}
+
+.btn-foto:hover {
+    border-color: var(--primary);
+}
+
+.modal-foto {
+    width: min(40rem, 100%);
+}
+
+.modal-foto-img {
+    display: block;
+    width: 100%;
+    max-height: 65vh;
+    object-fit: contain;
+    border-radius: 12px;
+    background: var(--surface-2);
+    margin: 0 0 1.25rem;
+}
+
+/* Zona de cierre del programa de pruebas (Ley 21.719) */
+.zona-peligro {
+    margin-top: 2rem;
+    border-color: var(--peligro);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.zona-peligro h2 {
+    color: var(--peligro);
+    margin-bottom: .35rem;
+}
+
+.zona-peligro-texto {
+    margin: 0;
+    max-width: 44rem;
+    font-size: .9rem;
+    color: var(--text-muted);
+}

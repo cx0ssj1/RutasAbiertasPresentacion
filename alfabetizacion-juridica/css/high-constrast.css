@@ -1,40 +1,45 @@
-/* high-contrast.css */
+/* high-contrast.css — Modo de alto contraste accesible (WCAG AAA)
+   Fondo negro puro (#000), texto de lectura en blanco puro (#FFF) y
+   enlaces/controles interactivos en amarillo (#FF0) subrayados para
+   distinguir claramente qué es clickable y qué es texto informativo. */
 
-/* Reglas generales para el modo de alto contraste */
 body.high-contrast {
     background-color: #000000 !important;
     color: #FFFFFF !important;
 }
 
 body.high-contrast div,
-body.high-contrast .hero-section{
-    background-color: #000000 !important;
-}
-
-/* Sobrescribir fondos claros y textos oscuros */
+body.high-contrast .hero-section,
 body.high-contrast .bg-light,
 body.high-contrast .bg-white {
     background-color: #000000 !important;
 }
 
-body.high-contrast .text-dark {
+body.high-contrast .text-dark,
+body.high-contrast .accordion-body,
+body.high-contrast li,
+body.high-contrast .benefits-highlight-content,
+body.high-contrast p,
+body.high-contrast .container,
+body.high-contrast label,
+body.high-contrast .card-header {
     color: #FFFFFF !important;
 }
 
 body.high-contrast .text-muted {
-    color: #dddddd !important; 
+    color: #E5E7EB !important;
 }
 
-/* Botón principal: un color de alto contraste como amarillo sobre negro */
+/* Botón principal: amarillo sólido con texto negro */
 body.high-contrast .btn-ucsc,
 body.high-contrast button[type="submit"] {
-    background-color: #FFFF00 !important; 
+    background-color: #FFFF00 !important;
     color: #000000 !important;
     border: 2px solid #FFFF00 !important;
 }
 
 body.high-contrast .btn-ucsc:hover {
-    background-color: #FFFFAA !important;  
+    background-color: #FFFFAA !important;
 }
 
 /* Tarjetas y secciones */
@@ -45,46 +50,41 @@ body.high-contrast .accordion-item {
     border: 1px solid #FFFFFF !important;
 }
 
-/* Enlaces y textos con color primario */
+/* Enlaces y destacados interactivos: amarillo + subrayado */
+body.high-contrast a,
+body.high-contrast .nav-link {
+    color: #FFFF00 !important;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
 body.high-contrast .text-danger,
 body.high-contrast .text-primary-color,
-body.high-contrast .accordion-body,
-body.high-contrast li,
-body.high-contrast .benefits-highlight-content,
-body.high-contrast p,
-body.high-contrast .container,
-body.high-contrast label,
-body.high-contrast .text-muted,
-body.high-contrast .card-header,
-body.high-contrast h5,
-body.high-contrast a,
-body.high-contrast .nav-link,
-body.high-contrast .badge{
-    color: #FFFF00 !important; 
+body.high-contrast .badge {
+    color: #FFFF00 !important;
 }
 
 body.high-contrast .navbar {
-    background-color: #000 !important;
-    border-bottom: 1px solid #fff !important;
+    background-color: #000000 !important;
+    border-bottom: 1px solid #FFFFFF !important;
 }
 
 body.high-contrast textarea,
 body.high-contrast input[type="text"],
+body.high-contrast input[type="search"],
 body.high-contrast select,
-body.high-contrast input[type="checkbox"]{
-    background-color: #292828 !important;
-    color: #FFFF00 !important;
+body.high-contrast input[type="checkbox"] {
+    background-color: #1F1F1F !important;
+    color: #FFFFFF !important;
     border: 1px solid #FFFFFF !important;
 }
+
 body.high-contrast .navbar-brand img {
-   background-color: #fff; 
-   border-radius: 4px;
-   padding: 2px;
+    background-color: #FFFFFF;
+    border-radius: 4px;
+    padding: 2px;
 }
 
-/* === Piezas del rediseño ===
-   Los títulos traen su propio color (oscuro) y no heredaban el blanco del
-   cuerpo: sobre el fondo negro quedaban invisibles. */
 body.high-contrast h1,
 body.high-contrast h2,
 body.high-contrast h3,
@@ -94,9 +94,12 @@ body.high-contrast h6 {
     color: #FFFFFF !important;
 }
 
-body.high-contrast dt,
-body.high-contrast dd {
+body.high-contrast dt {
     color: #FFFF00 !important;
+}
+
+body.high-contrast dd {
+    color: #FFFFFF !important;
 }
 
 body.high-contrast .af-nav,
@@ -119,16 +122,12 @@ body.high-contrast .btn-outline-secondary {
     background: #000000 !important;
     color: #FFFF00 !important;
     border: 2px solid #FFFF00 !important;
+    text-decoration: none !important;
 }
 
 body.high-contrast .filter-btn.active {
     background: #FFFF00 !important;
     color: #000000 !important;
-}
-
-body.high-contrast input[type="search"] {
-    background-color: #292828 !important;
-    color: #FFFF00 !important;
 }
 
 body.high-contrast .card-ucsc > .fs-1,

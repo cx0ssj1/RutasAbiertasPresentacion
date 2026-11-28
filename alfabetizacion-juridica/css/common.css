@@ -35,18 +35,13 @@
     --bs-secondary-color: var(--text-muted);
 }
 
-/* === Prevención de FOUC: la página se muestra cuando llegan navbar y pie === */
+/* === Base del documento (visible sin JS para accesibilidad y SEO) === */
 body {
     font-family: var(--font);
     background-color: var(--light-bg);
     color: var(--text-body);
     overflow-x: hidden;
-    visibility: hidden;
     -webkit-font-smoothing: antialiased;
-}
-
-body.loaded {
-    visibility: visible;
 }
 
 html {

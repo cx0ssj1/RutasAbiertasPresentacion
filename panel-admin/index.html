@@ -4,15 +4,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <!-- Fuera de los buscadores: es una herramienta interna, no una página del
-         sitio. El noindex no es seguridad —la protección real está en el token
-         que exige la API— pero evita que la URL aparezca en resultados. -->
     <meta name="robots" content="noindex, nofollow">
+    <meta name="referrer" content="no-referrer">
 
+    <!-- Política de seguridad estricta: sin scripts en línea ni CDN externos
+         de iconos. `frame-ancestors 'none'` se refuerza en Nginx/Traefik. -->
+    <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; connect-src https://api.rutasabiertas.cl; img-src 'self' https://api.rutasabiertas.cl https://rutasabiertas.cl data:; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none';">
+
+    <script src="theme-init.js"></script>
     <title>Panel de administración — Rutas Abiertas</title>
 
-    <link rel="icon" href="../icons/favicon.ico" sizes="any">
+    <link rel="icon" href="https://rutasabiertas.cl/icons/favicon.ico" sizes="any">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -21,16 +24,11 @@
         rel="stylesheet">
 
     <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
 
 <body>
     <a class="saltar" href="#principal">Saltar al contenido</a>
 
-    <!-- La barra y las pestañas son hermanas de <main>, no hijas: son
-         navegación del panel, no su contenido. Ambas nacen ocultas y aparecen
-         al iniciar sesión. -->
     <header class="barra" id="barra" hidden>
         <div class="barra-izq">
             <span class="marca">Rutas Abiertas</span>
@@ -39,11 +37,17 @@
         <div class="barra-der">
             <span class="quien" id="quien"></span>
             <button type="button" id="theme-btn" class="icono"
-                aria-label="Cambiar entre tema claro y oscuro">
-                <i class="fa-solid fa-moon" aria-hidden="true"></i>
+                aria-label="Cambiar entre tema claro y oscuro" aria-pressed="false">
+                <svg class="ic" id="ic-tema" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                </svg>
             </button>
             <button type="button" id="btn-salir" class="btn btn-tenue">
-                <i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i>
+                <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                    <polyline points="16 17 21 12 16 7"/>
+                    <line x1="21" y1="12" x2="9" y2="12"/>
+                </svg>
                 Salir
             </button>
         </div>
@@ -51,31 +55,44 @@
 
     <nav class="pestanas" id="pestanas" aria-label="Secciones del panel" hidden>
         <button type="button" class="pestana activa" data-vista="resumen" aria-current="page">
-            <i class="fa-solid fa-chart-line" aria-hidden="true"></i> Resumen
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+            </svg>
+            Resumen
         </button>
         <button type="button" class="pestana" data-vista="usuarios">
-            <i class="fa-solid fa-users" aria-hidden="true"></i> Usuarios
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                <circle cx="9" cy="7" r="4"/>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+            Usuarios
         </button>
         <button type="button" class="pestana" data-vista="reportes">
-            <i class="fa-solid fa-location-dot" aria-hidden="true"></i> Reportes
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                <circle cx="12" cy="10" r="3"/>
+            </svg>
+            Reportes
         </button>
         <button type="button" class="pestana" data-vista="testers">
-            <i class="fa-solid fa-flask-vial" aria-hidden="true"></i> Testers
-            <!-- Cuántos esperan respuesta. Vacío mientras no haya ninguno:
-                 un cero permanente deja de mirarse a los dos días. -->
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M9 3h6"/>
+                <path d="M10 3v6.5L4.5 19a2 2 0 0 0 1.7 3h11.6a2 2 0 0 0 1.7-3L14 9.5V3"/>
+            </svg>
+            Testers
             <span class="chincheta" id="chincheta-testers" hidden></span>
         </button>
-        <!-- El segundo correo, separado del acuse de recibo: acá se manda el
-             enlace de la prueba cerrada. Son dos pantallas porque son dos
-             decisiones distintas —responder y seleccionar— y mezclarlas hace
-             que el botón equivocado quede a un centímetro del correcto. -->
         <button type="button" class="pestana" data-vista="aprobaciones">
-            <i class="fa-solid fa-circle-check" aria-hidden="true"></i> Aprobaciones
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                <polyline points="22 4 12 14.01 9 11.01"/>
+            </svg>
+            Aprobaciones
         </button>
     </nav>
 
-    <!-- Un solo <main> en todo el documento: tener dos, aunque uno esté
-         oculto, deja al lector de pantalla con dos regiones "principal". -->
     <main id="principal">
 
         <!-- ====================================================
@@ -83,7 +100,7 @@
              ==================================================== -->
         <div id="vista-login" class="login">
             <form class="login-caja" id="form-login" novalidate>
-                <img src="../logo/marca.png" alt="" class="login-logo" width="207" height="160" onerror="this.remove()">
+                <img src="https://rutasabiertas.cl/logo/marca.png" alt="" id="login-logo" class="login-logo" width="207" height="160">
                 <h1>Panel de administración</h1>
                 <p class="login-sub">Acceso restringido al equipo de Rutas Abiertas.</p>
 
@@ -100,19 +117,24 @@
                             autocomplete="current-password" required>
                         <button type="button" id="ver-pass" class="ver-pass"
                             aria-label="Mostrar contraseña" aria-pressed="false">
-                            <i class="fa-regular fa-eye" aria-hidden="true"></i>
+                            <svg class="ic" id="ic-pass" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                                <circle cx="12" cy="12" r="3"/>
+                            </svg>
                         </button>
                     </div>
                 </div>
 
                 <button type="submit" class="btn btn-primario" id="btn-entrar">Entrar</button>
 
-                <!-- role=alert para que el lector de pantalla anuncie el error
-                     sin que la persona tenga que ir a buscarlo. -->
                 <p class="aviso aviso-error" id="login-error" role="alert" hidden></p>
 
-                <a class="login-volver" href="../Index.html">
-                    <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Volver al sitio
+                <a class="login-volver" href="https://rutasabiertas.cl/">
+                    <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                        <line x1="19" y1="12" x2="5" y2="12"/>
+                        <polyline points="12 19 5 12 12 5"/>
+                    </svg>
+                    Volver al sitio
                 </a>
             </form>
         </div>
@@ -260,19 +282,22 @@
                     </div>
                 </div>
 
-                <!-- Acciones sobre el conjunto, separadas de los filtros: una
-                     manda correos a gente real y no debe quedar mezclada con
-                     controles que solo cambian lo que se ve. -->
                 <div class="acciones-lote" id="acciones-testers">
                     <p class="acciones-texto" id="resumen-testers"></p>
                     <div class="acciones-botones">
                         <button type="button" class="btn btn-tenue" id="btn-agregar-tester">
-                            <i class="fa-solid fa-plus" aria-hidden="true"></i>
+                            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                                <line x1="12" y1="5" x2="12" y2="19"/>
+                                <line x1="5" y1="12" x2="19" y2="12"/>
+                            </svg>
                             Agregar a mano
                         </button>
                         <button type="button" class="btn btn-primario btn-auto"
                             id="btn-responder-todos">
-                            <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
+                            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                                <line x1="22" y1="2" x2="11" y2="13"/>
+                                <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+                            </svg>
                             Responder a los pendientes
                         </button>
                     </div>
@@ -298,6 +323,22 @@
                     </table>
                 </div>
                 <div class="paginacion" id="pag-testers"></div>
+
+                <!-- Cierre del programa de pruebas (Ley 21.719) -->
+                <article class="panel zona-peligro" aria-labelledby="t-cierre">
+                    <div>
+                        <h2 id="t-cierre">Cerrar programa de pruebas</h2>
+                        <p class="zona-peligro-texto">
+                            Vacía por completo la tabla de inscripciones (incluidos datos
+                            sensibles de perfil y accesibilidad) según la política de
+                            privacidad publicada. Esta acción queda registrada en la
+                            bitácora de auditoría y no se puede deshacer.
+                        </p>
+                    </div>
+                    <button type="button" class="btn btn-peligro" id="btn-cerrar-programa">
+                        Cerrar programa y borrar inscripciones
+                    </button>
+                </article>
             </section>
 
             <!-- ---------- APROBACIONES ---------- -->
@@ -307,9 +348,6 @@
                     <div class="filtros">
                         <label class="campo-linea">
                             <span class="visualmente-oculto">Sistema</span>
-                            <!-- Arranca en Android porque es el único sistema al
-                                 que hoy se le puede mandar algo. iOS se deja ver
-                                 para saber a quién NO. -->
                             <select id="aprob-sistema">
                                 <option value="android" selected>Solo Android</option>
                                 <option value="ios">Solo iPhone (iOS)</option>
@@ -323,9 +361,6 @@
                     </div>
                 </div>
 
-                <!-- Google pide 12 personas en opt-in continuo durante 14 días
-                     para dejar publicar una cuenta personal. Saber si vas en 7 o
-                     en 13 es la información que de verdad se necesita acá. -->
                 <article class="panel meta" aria-labelledby="meta-titulo">
                     <h2 id="meta-titulo">Avance hacia la prueba cerrada</h2>
                     <p class="meta-cifra">
@@ -344,29 +379,27 @@
                     </p>
                 </article>
 
-                <!-- Acciones que le escriben a personas reales, separadas de los
-                     filtros por la misma razón que en la pantalla de Testers. -->
                 <div class="acciones-lote">
                     <p class="acciones-texto" id="resumen-aprobaciones"></p>
                     <div class="acciones-botones">
                         <button type="button" class="btn btn-tenue" id="btn-enlace">
-                            <i class="fa-solid fa-link" aria-hidden="true"></i>
+                            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+                                <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+                            </svg>
                             Enlace de la prueba
                         </button>
-                        <!-- Arranca desactivado a propósito: manda correos, y
-                             todavía no se sabe ni si hay enlace ni a cuántos. Lo
-                             habilita el pintado cuando ambas cosas se saben. -->
                         <button type="button" class="btn btn-primario btn-auto"
                             id="btn-aprobar-todos" disabled>
-                            <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
+                            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                                <line x1="22" y1="2" x2="11" y2="13"/>
+                                <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+                            </svg>
                             Aprobar a los de Android
                         </button>
                     </div>
                 </div>
 
-                <!-- Dice qué URL va a salir, o por qué no puede salir ninguna.
-                     El motivo va en pantalla y no escondido en el `title` de un
-                     botón desactivado: un botón desactivado no recibe foco. -->
                 <p id="aviso-enlace" hidden></p>
 
                 <div class="tabla-scroll">
@@ -392,11 +425,7 @@
         </div>
     </main>
 
-    <!-- ============================================================
-         ALTA MANUAL DE TESTER
-         Las inscripciones anteriores a esta pantalla solo existen en la
-         bandeja del equipo: el formulario no las guardaba.
-         ============================================================ -->
+    <!-- ALTA MANUAL DE TESTER -->
     <div class="modal-fondo" id="modal-tester" hidden>
         <form class="modal" id="form-tester" role="dialog" aria-modal="true"
             aria-labelledby="tester-titulo" novalidate>
@@ -444,19 +473,14 @@
         </form>
     </div>
 
-    <!-- ============================================================
-         ENLACE DE LA PRUEBA
-         El servidor no lo guarda: viaja en cada petición y el panel lo
-         recuerda en el navegador. Es un único valor que cambia una vez, y
-         una tabla de configuración para eso cuesta más de lo que resuelve.
-         ============================================================ -->
+    <!-- ENLACE DE LA PRUEBA -->
     <div class="modal-fondo" id="modal-enlace" hidden>
         <form class="modal" id="form-enlace" role="dialog" aria-modal="true"
             aria-labelledby="enlace-titulo" novalidate>
             <h2 id="enlace-titulo">Enlace de la prueba</h2>
             <p class="modal-sub">
-                La URL de la prueba cerrada en Google Play. Es lo único útil que
-                lleva el correo de aprobación: sin ella no hay nada que mandar.
+                La URL oficial de la prueba cerrada (Google Play o rutasabiertas.cl).
+                Se recuerda solo durante esta pestaña.
             </p>
 
             <div class="campo">
@@ -466,8 +490,7 @@
                     aria-describedby="enlace-ayuda"
                     placeholder="https://play.google.com/apps/testing/…">
                 <p class="campo-nota" id="enlace-ayuda">
-                    En Play Console: Prueba cerrada → Testers → «Copiar vínculo».
-                    Queda guardada en este navegador, no en el servidor.
+                    Solo se permiten URLs https:// de play.google.com o rutasabiertas.cl.
                 </p>
             </div>
 
@@ -483,11 +506,46 @@
         </form>
     </div>
 
-    <!-- ============================================================
-         CONFIRMACIÓN DE BORRADO
-         Nada se borra sin pasar por acá: la eliminación es en cascada y
-         no tiene vuelta atrás.
-         ============================================================ -->
+    <!-- CIERRE DEL PROGRAMA DE PRUEBAS -->
+    <div class="modal-fondo" id="modal-cierre" hidden>
+        <form class="modal" id="form-cierre" role="dialog" aria-modal="true"
+            aria-labelledby="cierre-titulo" novalidate>
+            <h2 id="cierre-titulo">Cerrar programa de pruebas</h2>
+            <p class="modal-sub">
+                Se borrarán permanentemente todas las inscripciones de beta testers
+                (incluidos datos sensibles). Para confirmar, escribe exactamente
+                <strong>BORRAR INSCRIPCIONES</strong>.
+            </p>
+
+            <div class="campo">
+                <label for="cierre-frase">Frase de confirmación</label>
+                <input type="text" id="cierre-frase" autocomplete="off" spellcheck="false"
+                    placeholder="BORRAR INSCRIPCIONES">
+            </div>
+
+            <p class="aviso aviso-error" id="cierre-error" role="alert" hidden></p>
+
+            <div class="modal-acciones">
+                <button type="button" class="btn btn-tenue" id="cierre-cancelar">Cancelar</button>
+                <button type="submit" class="btn btn-peligro" id="cierre-confirmar">
+                    Borrar inscripciones
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <!-- VISTA PREVIA DE FOTO DE REPORTE -->
+    <div class="modal-fondo" id="modal-foto" hidden>
+        <div class="modal modal-foto" role="dialog" aria-modal="true" aria-labelledby="foto-titulo">
+            <h2 id="foto-titulo">Foto del aporte</h2>
+            <img id="foto-preview" class="modal-foto-img" alt="">
+            <div class="modal-acciones">
+                <button type="button" class="btn btn-tenue" id="foto-cerrar">Cerrar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- CONFIRMACIÓN DE BORRADO / ENVÍO -->
     <div class="modal-fondo" id="modal" hidden>
         <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-titulo"
             aria-describedby="modal-texto">
@@ -500,7 +558,6 @@
         </div>
     </div>
 
-    <!-- Los avisos de resultado se anuncian solos al lector de pantalla. -->
     <div class="brindis" id="brindis" role="status" aria-live="polite"></div>
 
     <script src="script.js"></script>

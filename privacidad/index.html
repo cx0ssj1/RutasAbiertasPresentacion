@@ -30,7 +30,9 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400..800;1,400..800&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+        integrity="sha384-t1nt8BQoYMLFN5p42tRAtuAAFQaCQODekUVeKKZrEnEyp4H2R0RHFz0KWpmj7i8g"
+        crossorigin="anonymous">
     <link rel="stylesheet" href="/style.css">
     <link rel="stylesheet" href="/privacidad/styles.css">
 </head>
@@ -63,8 +65,8 @@
             <header class="legal-cabecera">
                 <h1>Política de privacidad</h1>
                 <p class="legal-fecha">
-                    Vigente desde el <time datetime="2026-09-17">17 de septiembre de 2026</time>.
-                    Reemplaza a la versión del 31 de agosto de 2026.
+                    Vigente desde el <time datetime="2026-11-27">27 de noviembre de 2026</time>.
+                    Reemplaza a la versión del 17 de septiembre de 2026.
                 </p>
             </header>
 
@@ -194,10 +196,9 @@
             </p>
             <p class="legal-destacado">
                 Público quiere decir público de verdad, no solo dentro de la app: la lista de
-                aportes se puede consultar sin tener cuenta ni haberla instalado. Lo mismo vale
-                para las validaciones, que además se entregan con un identificador de la cuenta
-                que votó, así que los votos de una misma persona se pueden relacionar entre sí.
-                No se entrega tu correo.
+                aportes se puede consultar sin tener cuenta ni haberla instalado. Las
+                validaciones también son públicas en cuanto al voto y comentario, pero
+                <strong>no exponen quién votó</strong> ni entregan tu correo.
             </p>
             <p>
                 Las validaciones —cuando confirmas o descartas que un lugar siga siendo
@@ -274,9 +275,10 @@
 
             <h3>2.6 Lo que queda en tu teléfono</h3>
             <p>
-                Tu sesión y tus preferencias (tema claro u oscuro, tamaño de letra, si ya viste
-                la introducción) se guardan solo en el dispositivo. La app tiene desactivada la
-                copia de seguridad automática de Android, así que
+                Tu sesión se guarda cifrada en el almacén seguro del sistema operativo
+                (Android Keystore / iOS Keychain), y tus preferencias de interfaz (tema,
+                alto contraste, tamaño de letra y onboarding) quedan solo en el dispositivo.
+                La app tiene desactivada la copia de seguridad automática de Android, así que
                 <strong>tu sesión no se respalda en Google Drive</strong>. Se borran al
                 desinstalar.
             </p>
@@ -297,10 +299,12 @@
             </p>
             <div class="legal-nota legal-nota-aviso">
                 <p>
-                    Cada inscripción nos llega además <strong>por correo</strong>, con esos
-                    mismos campos, a la casilla del equipo. Al cerrar el programa de pruebas
-                    borramos la tabla de inscripciones <strong>y esos correos</strong>. Si
-                    quieres que borremos los tuyos antes, escríbenos y lo hacemos.
+                    Los campos sensibles (<strong>perfil</strong> y
+                    <strong>necesidades de accesibilidad</strong>) se guardan únicamente en la
+                    base de datos protegida y <strong>no se reenvían por correo electrónico</strong>.
+                    El aviso que recibe el equipo solo incluye nombre, correo, teléfono y comuna.
+                    Al cerrar el programa de pruebas vaciamos la tabla completa de inscripciones.
+                    Si quieres que borremos tus datos antes, escríbenos y lo hacemos.
                 </p>
             </div>
             <p>
@@ -349,10 +353,11 @@
                     </tr>
                     <tr>
                         <td>Gmail</td>
-                        <td>Tu correo y tu nombre al pedir recuperar la contraseña. Si te
-                            inscribes al programa de pruebas, también el contenido de ese
-                            formulario, porque el aviso de cada inscripción nos llega por correo</td>
-                        <td>Enviar el código de recuperación y avisarnos de las inscripciones</td>
+                        <td>Tu correo y tu nombre al pedir recuperar la contraseña o recibir respuestas
+                            del programa de pruebas. Al inscribirte, el aviso interno al equipo incluye
+                            solo nombre, correo, sistema y comuna —nunca tus datos sensibles de salud o
+                            accesibilidad—</td>
+                        <td>Enviar códigos de recuperación, avisos mínimos al equipo e invitaciones</td>
                     </tr>
                 </tbody>
             </table>

@@ -169,14 +169,73 @@ function brindis(texto) {
 }
 
 /* ------------------------------------------------------------
-   TEMA
+   TEMA E ICONOS SVG (sin CDN ni innerHTML)
    ------------------------------------------------------------ */
+function svgEl(tag, attrs) {
+    const n = document.createElementNS('http://www.w3.org/2000/svg', tag);
+    Object.entries(attrs || {}).forEach(([k, v]) => n.setAttribute(k, String(v)));
+    return n;
+}
+
+function pintarIconoTema(esOscuro) {
+    const svg = $('#ic-tema');
+    if (!svg) return;
+    if (esOscuro) {
+        svg.replaceChildren(
+            svgEl('circle', { cx: 12, cy: 12, r: 5 }),
+            svgEl('line', { x1: 12, y1: 1, x2: 12, y2: 3 }),
+            svgEl('line', { x1: 12, y1: 21, x2: 12, y2: 23 }),
+            svgEl('line', { x1: 4.22, y1: 4.22, x2: 5.64, y2: 5.64 }),
+            svgEl('line', { x1: 18.36, y1: 18.36, x2: 19.78, y2: 19.78 }),
+            svgEl('line', { x1: 1, y1: 12, x2: 3, y2: 12 }),
+            svgEl('line', { x1: 21, y1: 12, x2: 23, y2: 12 }),
+            svgEl('line', { x1: 4.22, y1: 19.78, x2: 5.64, y2: 18.36 }),
+            svgEl('line', { x1: 18.36, y1: 5.64, x2: 19.78, y2: 4.22 }),
+        );
+    } else {
+        svg.replaceChildren(
+            svgEl('path', { d: 'M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z' }),
+        );
+    }
+}
+
+function pintarIconoOjo(visible) {
+    const svg = $('#ic-pass');
+    if (!svg) return;
+    if (visible) {
+        svg.replaceChildren(
+            svgEl('path', { d: 'M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94' }),
+            svgEl('path', { d: 'M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19' }),
+            svgEl('line', { x1: 1, y1: 1, x2: 23, y2: 23 }),
+        );
+    } else {
+        svg.replaceChildren(
+            svgEl('path', { d: 'M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z' }),
+            svgEl('circle', { cx: 12, cy: 12, r: 3 }),
+        );
+    }
+}
+
+function crearIconoCamara() {
+    const svg = svgEl('svg', { class: 'ic', viewBox: '0 0 24 24', 'aria-hidden': 'true' });
+    svg.append(
+        svgEl('path', { d: 'M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z' }),
+        svgEl('circle', { cx: 12, cy: 13, r: 4 }),
+    );
+    return svg;
+}
+
 function aplicarTema(tema) {
+    const esOscuro = tema === 'dark';
     document.documentElement.setAttribute('data-theme', tema);
-    const icono = $('#theme-btn')?.querySelector('i');
-    if (icono) {
-        icono.classList.toggle('fa-sun', tema === 'dark');
-        icono.classList.toggle('fa-moon', tema !== 'dark');
+    const btn = $('#theme-btn');
+    if (btn) btn.setAttribute('aria-pressed', String(esOscuro));
+    pintarIconoTema(esOscuro);
+    const logo = $('#login-logo');
+    if (logo) {
+        logo.src = esOscuro
+            ? 'https://rutasabiertas.cl/logo/marca-blanca.png'
+            : 'https://rutasabiertas.cl/logo/marca.png';
     }
 }
 
@@ -187,7 +246,12 @@ $('#theme-btn').addEventListener('click', () => {
     try { localStorage.setItem('theme', siguiente); } catch (e) { /* modo privado */ }
 });
 
-try { aplicarTema(localStorage.getItem('theme') || 'light'); } catch (e) { aplicarTema('light'); }
+(function initTema() {
+    let guardado = null;
+    try { guardado = localStorage.getItem('theme'); } catch (e) { /* modo privado */ }
+    const prefiereOscuro = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    aplicarTema(guardado || (prefiereOscuro ? 'dark' : 'light'));
+})();
 
 /* ------------------------------------------------------------
    INICIO DE SESIÓN
@@ -199,7 +263,7 @@ $('#ver-pass').addEventListener('click', () => {
     const b = $('#ver-pass');
     b.setAttribute('aria-pressed', String(!visible));
     b.setAttribute('aria-label', visible ? 'Mostrar contraseña' : 'Ocultar contraseña');
-    b.querySelector('i').className = visible ? 'fa-regular fa-eye' : 'fa-regular fa-eye-slash';
+    pintarIconoOjo(!visible);
 });
 
 $('#form-login').addEventListener('submit', async e => {
@@ -221,21 +285,30 @@ $('#form-login').addEventListener('submit', async e => {
         });
 
         if (!r.ok) {
-            // Mismo texto para correo inexistente y contraseña mala: distinguirlos
-            // permite averiguar qué correos están registrados.
             throw new Error(r.status === 401
                 ? 'Correo o contraseña incorrectos.'
-                : 'No se pudo iniciar sesión. Intenta más tarde.');
+                : r.status === 429
+                    ? 'Demasiados intentos. Espera unos minutos e inténtalo de nuevo.'
+                    : 'No se pudo iniciar sesión. Intenta más tarde.');
         }
 
         const datos = await r.json();
         sesion.guardar(datos);
 
         // El login no dice si la cuenta es administradora: eso lo responde el
-        // panel. Si no lo es, se cierra la sesión acá mismo.
+        // panel. Si no lo es, revocamos también el refresh token en el servidor.
         try {
             await api('/api/admin/stats?dias=7');
         } catch (err) {
+            if (datos.refresh_token) {
+                try {
+                    await fetch(API + '/api/auth/logout', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ refresh_token: datos.refresh_token }),
+                    });
+                } catch (_) { /* limpieza local igual ocurre */ }
+            }
             sesion.borrar();
             throw new Error(err.codigo === 404
                 ? 'Esta cuenta no tiene permisos de administración.'
@@ -619,13 +692,13 @@ function filaReporte(r) {
 
     const lugar = document.createElement('td');
     const titulo = el('div', 'celda-principal', r.title);
-    if (r.photo_path) {
-        const camara = el('i', 'fa-solid fa-camera');
-        camara.setAttribute('aria-hidden', 'true');
-        camara.style.marginLeft = '.4rem';
-        camara.style.color = 'var(--text-muted)';
-        titulo.appendChild(camara);
-        titulo.appendChild(el('span', 'visualmente-oculto', ' (con foto)'));
+    if (r.photo_path && typeof r.photo_path === 'string' && r.photo_path.startsWith('/media/')) {
+        const btnFoto = el('button', 'btn-foto');
+        btnFoto.type = 'button';
+        btnFoto.setAttribute('aria-label', `Ver foto del reporte ${r.title}`);
+        btnFoto.append(crearIconoCamara(), document.createTextNode(' Ver foto'));
+        btnFoto.addEventListener('click', () => abrirModalFoto(r.title, API + r.photo_path));
+        titulo.appendChild(btnFoto);
     }
     lugar.append(titulo, el('div', 'celda-sub', recortar(r.description, 90)));
     tr.appendChild(lugar);
@@ -804,14 +877,54 @@ $('#modal-confirmar').addEventListener('click', async () => {
     }
 });
 
-document.addEventListener('keydown', e => {
-    if (e.key === 'Escape' && !$('#modal').hidden) cerrarModal();
-    if (e.key === 'Escape' && !$('#modal-tester').hidden) cerrarModalTester();
-    if (e.key === 'Escape' && !$('#modal-enlace').hidden) cerrarModalEnlace();
+/* ---------- VISTA PREVIA DE FOTO ---------- */
+let focoPrevioFoto = null;
 
-    // El foco no debe escaparse del modal mientras está abierto.
-    if (e.key === 'Tab' && !$('#modal').hidden) {
-        const focos = $('#modal').querySelectorAll('button');
+function abrirModalFoto(titulo, url) {
+    focoPrevioFoto = document.activeElement;
+    $('#foto-titulo').textContent = titulo || 'Foto del aporte';
+    const img = $('#foto-preview');
+    img.src = url;
+    img.alt = `Foto del lugar ${titulo || ''}`;
+    $('#modal-foto').hidden = false;
+    $('#foto-cerrar').focus();
+}
+
+function cerrarModalFoto() {
+    $('#modal-foto').hidden = true;
+    $('#foto-preview').removeAttribute('src');
+    if (focoPrevioFoto && document.contains(focoPrevioFoto)) focoPrevioFoto.focus();
+    focoPrevioFoto = null;
+}
+
+$('#foto-cerrar').addEventListener('click', cerrarModalFoto);
+$('#modal-foto').addEventListener('click', e => {
+    if (e.target === $('#modal-foto')) cerrarModalFoto();
+});
+
+const MODALES_CON_TRAMPA = [
+    { id: '#modal', cerrar: cerrarModal },
+    { id: '#modal-tester', cerrar: () => cerrarModalTester() },
+    { id: '#modal-enlace', cerrar: () => cerrarModalEnlace() },
+    { id: '#modal-cierre', cerrar: () => cerrarModalCierre() },
+    { id: '#modal-foto', cerrar: cerrarModalFoto },
+];
+
+document.addEventListener('keydown', e => {
+    const abierto = MODALES_CON_TRAMPA.find(m => !$(m.id).hidden);
+    if (!abierto) return;
+
+    if (e.key === 'Escape') {
+        abierto.cerrar();
+        return;
+    }
+
+    // El foco no debe escaparse de ningún modal mientras esté abierto.
+    if (e.key === 'Tab') {
+        const focos = $(abierto.id).querySelectorAll(
+            'button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        );
+        if (!focos.length) return;
         const primero = focos[0], ultimo = focos[focos.length - 1];
         if (e.shiftKey && document.activeElement === primero) {
             e.preventDefault(); ultimo.focus();
@@ -1065,7 +1178,10 @@ $('#btn-responder-todos').addEventListener('click', async () => {
 });
 
 /* ---------- ALTA MANUAL ---------- */
+let focoPrevioTester = null;
+
 $('#btn-agregar-tester').addEventListener('click', () => {
+    focoPrevioTester = document.activeElement;
     $('#form-tester').reset();
     $('#tester-error').hidden = true;
     $('#modal-tester').hidden = false;
@@ -1080,7 +1196,64 @@ $('#modal-tester').addEventListener('click', e => {
 
 function cerrarModalTester() {
     $('#modal-tester').hidden = true;
+    if (focoPrevioTester && document.contains(focoPrevioTester)) focoPrevioTester.focus();
+    focoPrevioTester = null;
 }
+
+/* ---------- CIERRE DEL PROGRAMA DE PRUEBAS (LEY 21.719) ---------- */
+let focoPrevioCierre = null;
+
+$('#btn-cerrar-programa').addEventListener('click', () => {
+    focoPrevioCierre = document.activeElement;
+    $('#form-cierre').reset();
+    $('#cierre-error').hidden = true;
+    $('#modal-cierre').hidden = false;
+    $('#cierre-frase').focus();
+});
+
+$('#cierre-cancelar').addEventListener('click', cerrarModalCierre);
+$('#modal-cierre').addEventListener('click', e => {
+    if (e.target === $('#modal-cierre')) cerrarModalCierre();
+});
+
+function cerrarModalCierre() {
+    $('#modal-cierre').hidden = true;
+    if (focoPrevioCierre && document.contains(focoPrevioCierre)) focoPrevioCierre.focus();
+    focoPrevioCierre = null;
+}
+
+$('#form-cierre').addEventListener('submit', async e => {
+    e.preventDefault();
+    const error = $('#cierre-error');
+    const boton = $('#cierre-confirmar');
+    const frase = $('#cierre-frase').value.trim();
+    error.hidden = true;
+
+    if (frase !== 'BORRAR INSCRIPCIONES') {
+        error.textContent = 'Escribe exactamente «BORRAR INSCRIPCIONES» para confirmar.';
+        error.hidden = false;
+        $('#cierre-frase').focus();
+        return;
+    }
+
+    boton.disabled = true;
+    boton.textContent = 'Borrando…';
+    try {
+        const res = await api('/api/admin/testers/cerrar-programa', {
+            method: 'POST',
+            body: JSON.stringify({ confirmacion: frase }),
+        });
+        cerrarModalCierre();
+        brindis(`Programa cerrado: ${numero(res.borradas)} inscripción(es) borrada(s).`);
+        cargarTesters();
+    } catch (err) {
+        error.textContent = err.message;
+        error.hidden = false;
+    } finally {
+        boton.disabled = false;
+        boton.textContent = 'Borrar inscripciones';
+    }
+});
 
 $('#form-tester').addEventListener('submit', async e => {
     e.preventDefault();
@@ -1147,56 +1320,44 @@ const META_TESTERS = 12;
 /* El tope que acepta la API en `limit`. Pedir más responde 422. */
 const TOPE_LISTA = 100;
 
-/* El enlace no se guarda en el servidor: viaja en cada petición y el panel lo
-   recuerda en el navegador. Va en localStorage —y no en sessionStorage como
-   los tokens— porque no es un secreto: es la misma URL pública que va dentro
-   de cada correo enviado. Tener que pegarla de nuevo en cada sesión es lo que
-   lleva a pegar cualquier cosa con tal de seguir. */
+/* El enlace se guarda solo en sessionStorage (no localStorage) para no persistir
+   ni exponerse entre sesiones, y solo acepta hosts oficiales (https://). */
 const CLAVE_ENLACE = 'ra_enlace_prueba';
+const HOSTS_ENLACE_PERMITIDOS = new Set([
+    'play.google.com',
+    'rutasabiertas.cl',
+    'www.rutasabiertas.cl',
+]);
 
-/* Respaldo en memoria para el modo privado, donde `setItem` lanza. Sin esto
-   el enlace se "guardaría" sin guardarse y los botones quedarían apagados
-   para siempre sin explicación. */
+// Limpieza única si quedó guardado en localStorage en una versión anterior.
+try { localStorage.removeItem(CLAVE_ENLACE); } catch (e) { /* modo privado */ }
+
 let enlaceEnMemoria = '';
 
 function leerEnlace() {
     if (enlaceEnMemoria) return enlaceEnMemoria;
-    try { return (localStorage.getItem(CLAVE_ENLACE) || '').trim(); }
+    try { return (sessionStorage.getItem(CLAVE_ENLACE) || '').trim(); }
     catch (e) { return ''; }
 }
 
 function guardarEnlace(url) {
     enlaceEnMemoria = url;
     try {
-        if (url) localStorage.setItem(CLAVE_ENLACE, url);
-        else localStorage.removeItem(CLAVE_ENLACE);
+        if (url) sessionStorage.setItem(CLAVE_ENLACE, url);
+        else sessionStorage.removeItem(CLAVE_ENLACE);
     } catch (e) { /* modo privado: dura lo que la pestaña */ }
 }
 
 /**
- * Mismo criterio que `_validar_enlace` en el servidor: http(s), con dominio y
- * sin espacios en el medio.
- *
- * Se repite acá para que el error aparezca al pegarlo, y no después de pedir
- * la confirmación de un envío a cuarenta personas. Un salto de línea adentro
- * de la URL es lo que suele pasar al copiarla de Play Console, y pasa
- * inadvertido hasta que alguien intenta abrirla.
+ * Mismo criterio estricto que `_validar_enlace` en el servidor: únicamente
+ * `https://`, sin espacios y dentro de `HOSTS_ENLACE_PERMITIDOS`.
  */
 function enlaceValido(url) {
     if (!url || /\s/.test(url)) return false;
-    // El `://` se exige a mano, antes de `new URL()`, porque los dos
-    // validadores tienen que coincidir con el del servidor y no coinciden
-    // solos: `new URL()` sigue la norma WHATWG y NORMALIZA `https:/play...`
-    // o `https:play...` a `https://play...`, mientras que el `urlparse` de
-    // Python los deja sin host y responde 400.
-    //
-    // Sin esta línea el panel guardaba tan tranquilo un enlace que el servidor
-    // iba a rechazar en cada envío, y quien lo pegó no tenía forma de saber
-    // por qué no salía ningún correo.
-    if (!/^https?:\/\//i.test(url)) return false;
+    if (!/^https:\/\//i.test(url)) return false;
     try {
         const u = new URL(url);
-        return (u.protocol === 'http:' || u.protocol === 'https:') && Boolean(u.host);
+        return u.protocol === 'https:' && HOSTS_ENLACE_PERMITIDOS.has(u.hostname.toLowerCase());
     } catch (e) {
         return false;
     }
@@ -1302,9 +1463,9 @@ function pintarAprobaciones() {
     if (sinSistema && estadoAprob.sistema) {
         avisos.push(sinSistema === 1
             ? '1 inscripción no declaró sistema: no aparece en esta lista ni entra ' +
-              'en el envío masivo. Para verla, elegí «Todos los sistemas».'
+              'en el envío masivo. Para verla, elige «Todos los sistemas».'
             : `${numero(sinSistema)} inscripciones no declararon sistema: no aparecen ` +
-              'en esta lista ni entran en el envío masivo. Para verlas, elegí ' +
+              'en esta lista ni entran en el envío masivo. Para verlas, elige ' +
               '«Todos los sistemas».');
     }
 
@@ -1556,8 +1717,8 @@ $('#form-enlace').addEventListener('submit', e => {
     const error = $('#enlace-error');
 
     if (!enlaceValido(url)) {
-        error.textContent = 'Tiene que ser una URL completa, sin espacios, que ' +
-            'empiece con https://. Para dejar el panel sin enlace, usa «Quitar».';
+        error.textContent = 'Debe ser una URL https:// de play.google.com o rutasabiertas.cl, ' +
+            'sin espacios. Para dejar el panel sin enlace, usa «Quitar».';
         error.hidden = false;
         $('#enlace-url').focus();
         return;

@@ -35,7 +35,9 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400..800;1,400..800&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+        integrity="sha384-t1nt8BQoYMLFN5p42tRAtuAAFQaCQODekUVeKKZrEnEyp4H2R0RHFz0KWpmj7i8g"
+        crossorigin="anonymous">
     <link rel="stylesheet" href="/style.css">
     <link rel="stylesheet" href="/testers-form/styles.css">
 </head>
@@ -232,7 +234,7 @@
 
                         <div class="field">
                             <label for="nombre">Nombre completo <span class="req-mark" aria-hidden="true">*</span></label>
-                            <input type="text" id="nombre" name="nombre" autocomplete="name" required
+                            <input type="text" id="nombre" name="nombre" autocomplete="name" required maxlength="120"
                                 aria-describedby="nombre-err">
                             <p class="field-err" id="nombre-err" hidden></p>
                         </div>
@@ -242,7 +244,7 @@
                                     aria-hidden="true">*</span></label>
                             <p class="hint" id="email-hint">Debe ser el correo con el que entras a Google Play en tu
                                 teléfono. Es el único modo de enviarte la invitación de prueba.</p>
-                            <input type="email" id="email" name="email" autocomplete="email" inputmode="email" required
+                            <input type="email" id="email" name="email" autocomplete="email" inputmode="email" required maxlength="200"
                                 aria-describedby="email-hint email-err">
                             <p class="field-err" id="email-err" hidden></p>
                         </div>
@@ -251,7 +253,7 @@
                             <legend>¿Qué teléfono usas? <span class="req-mark" aria-hidden="true">*</span></legend>
                             <div class="choice-grid">
                                 <label class="choice">
-                                    <input type="radio" name="so" value="Android" required aria-describedby="so-err">
+                                    <input type="radio" id="so" name="so" value="Android" required aria-describedby="so-err">
                                     <span class="choice-body">
                                         <i class="fab fa-android" aria-hidden="true"></i>
                                         <span class="choice-title">Android</span>
@@ -279,7 +281,7 @@
                             <label for="comuna">Comuna o ciudad <span class="opt">(opcional)</span></label>
                             <p class="hint" id="comuna-hint">Nos ayuda a cubrir distintas ciudades del país, no solo el
                                 centro de Concepción.</p>
-                            <input type="text" id="comuna" name="comuna" autocomplete="address-level2"
+                            <input type="text" id="comuna" name="comuna" autocomplete="address-level2" maxlength="120"
                                 aria-describedby="comuna-hint">
                         </div>
 
@@ -323,8 +325,9 @@
                             <p class="hint" id="acc-hint">Cuéntanos solo lo que quieras compartir. Nos sirve para armar
                                 un grupo de prueba diverso y para revisar la app con lectores de pantalla, contraste o uso
                                 a una mano. Responder esto no es requisito para participar.</p>
-                            <textarea id="accesibilidad" name="accesibilidad" rows="4"
-                                aria-describedby="acc-hint"></textarea>
+                            <textarea id="accesibilidad" name="accesibilidad" rows="4" maxlength="600"
+                                aria-describedby="acc-hint acc-count"></textarea>
+                            <p class="hint" id="acc-count" aria-live="polite">0 / 600 caracteres</p>
                         </div>
 
                         <div class="field field--check">

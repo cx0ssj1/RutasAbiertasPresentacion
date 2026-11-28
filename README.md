@@ -7,8 +7,8 @@
   **Una plataforma web para presentar el proyecto Rutas Abiertas**
   
   [![HTML](https://img.shields.io/badge/HTML-100%25-E34F26?style=flat&logo=html5&logoColor=white)](https://github.com/cx0ssj1/RutasAbiertasPresentacion)
-  [![Bootstrap](https://img.shields.io/badge/Bootstrap-5.3.2-7952B3?style=flat&logo=bootstrap&logoColor=white)](https://getbootstrap.com/)
-  [![AOS](https://img.shields.io/badge/AOS-Animations-00D9FF?style=flat)](https://michalsnik.github.io/aos/)
+  [![Bootstrap](https://img.shields.io/badge/Bootstrap-5.3.3-7952B3?style=flat&logo=bootstrap&logoColor=white)](https://getbootstrap.com/)
+  [![WCAG](https://img.shields.io/badge/Accesibilidad-WCAG%202.1%20AA-2E7D58?style=flat)](https://rutasabiertas.cl)
 
 </div>
 
@@ -54,7 +54,7 @@ La carpeta [`alfabetizacion-juridica/`](alfabetizacion-juridica/) contiene una p
 
 ## 🌐 Visualización
 
-Puedes ver la presentación en vivo visitando: [Rutas Abiertas](https://presentacion.rutasabiertas.app) 
+Puedes ver la presentación en vivo visitando: [rutasabiertas.cl](https://rutasabiertas.cl) 
 
 ---
 
@@ -80,10 +80,10 @@ Puedes ver la presentación en vivo visitando: [Rutas Abiertas](https://presenta
 
 ## 📱 Sobre la Aplicación Móvil
 
-La app móvil está desarrollada en:
-- **Dart** con Flutter
-- **MongoDB** Para almacenar los datos
-- **Python**
+La plataforma está desarrollada en:
+- **Flutter / Dart** (app móvil con Mapbox y almacenamiento cifrado)
+- **FastAPI / Python** (API REST en Docker detrás de Traefik)
+- **PostgreSQL + PostGIS** en Supabase (con Row Level Security)
 
 ---
 

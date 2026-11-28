@@ -48,12 +48,16 @@
         try { return localStorage.getItem('theme'); } catch (e) { return null; } // modo privado
     }
 
-    // Las capturas de la app también cambian de tema: data-name es el nombre
-    // del archivo, y la versión oscura lleva el sufijo "Dark".
+    // Las capturas de la app y el logotipo de la barra también cambian de tema:
+    // data-name es el nombre del archivo, y la versión oscura lleva el sufijo "Dark".
     function updateImages(isDark) {
         document.querySelectorAll('.app-screen[data-name]').forEach(img => {
             const name = img.dataset.name;
             const src = isDark ? `/layouts/web/dark/${name}Dark.webp` : `/layouts/web/light/${name}.webp`;
+            if (img.getAttribute('src') !== src) img.setAttribute('src', src);
+        });
+        document.querySelectorAll('.navbar .logo img').forEach(img => {
+            const src = isDark ? '/logo/marca-blanca.png' : '/logo/marca.png';
             if (img.getAttribute('src') !== src) img.setAttribute('src', src);
         });
     }
