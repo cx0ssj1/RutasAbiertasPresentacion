@@ -1,17 +1,45 @@
 # robots.txt — Rutas Abiertas
 # https://rutasabiertas.cl
 #
-# Las rutas del sitio público quedan abiertas a propósito: las páginas de
-# Alfabetización Jurídica inyectan navbar, footer y modales por fetch desde
-# /alfabetizacion-juridica/components/, y el estilo/JS vive en /css/ y /js/.
-# Bloquear esas rutas impediría que Googlebot renderice la página completa.
-# Ref: https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics
+# Las páginas públicas, sus activos (/assets/, /layouts/, /alfabetizacion-juridica/components/)
+# y los índices estructurados (/llms.txt, /.well-known/) quedan abiertos a buscadores
+# tradicionales y buscadores con IA para mejorar el acceso a información de accesibilidad
+# urbana y derechos de personas con discapacidad en Chile.
 #
-# El panel de administración no se lista acá para no anunciar su ruta a
-# rastreadores: lleva `noindex, nofollow`, vive aislado en su propio
-# subdominio (`admin.rutasabiertas.cl`) y exige sesión de administrador.
+# El panel de administración no se lista acá: vive aislado en admin.rutasabiertas.cl
+# con cabecera X-Robots-Tag: noindex, nofollow y sesión de administrador obligatoria.
 
 User-agent: *
+Allow: /
+Content-Signal: search=yes, ai-input=yes, ai-train=no
+
+# Buscadores y agentes de respuesta con citas en vivo
+User-agent: OAI-SearchBot
+Allow: /
+Content-Signal: search=yes, ai-input=yes, ai-train=no
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: Amazonbot
 Allow: /
 
 Sitemap: https://rutasabiertas.cl/sitemap.xml

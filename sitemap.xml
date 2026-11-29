@@ -4,48 +4,64 @@
 
   <url>
     <loc>https://rutasabiertas.cl/</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>monthly</changefreq>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
-      <image:loc>https://rutasabiertas.cl/logo/logo.png</image:loc>
-      <image:title>Rutas Abiertas</image:title>
+      <image:loc>https://rutasabiertas.cl/assets/og-rutas-abiertas.png</image:loc>
+      <image:title>Rutas Abiertas — App de Accesibilidad Urbana en Chile</image:title>
+      <image:caption>Mapa colaborativo de rampas, baños adaptados, ascensores y estacionamientos en Chile.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://rutasabiertas.cl/assets/mockups/mapa-3d.webp</image:loc>
+      <image:title>Mapa interactivo de Rutas Abiertas en Android</image:title>
+      <image:caption>Vista 3D de la pantalla Explorar con filtros de accesibilidad urbana y puntos cercanos.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://rutasabiertas.cl/assets/mockups/validacion-3d.webp</image:loc>
+      <image:title>Validación comunitaria en Rutas Abiertas</image:title>
+      <image:caption>Ficha de un lugar accesible con votos comunitarios y botón Cómo llegar.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://rutasabiertas.cl/assets/mockups/accesibilidad-duo-3d.webp</image:loc>
+      <image:title>Accesibilidad WCAG 2.1 AA en modo claro y oscuro</image:title>
+      <image:caption>Modo claro, modo oscuro, alto contraste y texto escalable de Rutas Abiertas.</image:caption>
     </image:image>
   </url>
 
   <url>
     <loc>https://rutasabiertas.cl/testers-form/</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
 
   <url>
     <loc>https://rutasabiertas.cl/alfabetizacion-juridica/</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+
+  <url>
+    <loc>https://rutasabiertas.cl/alfabetizacion-juridica/pages/legislacion.html</loc>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
 
   <url>
-    <loc>https://rutasabiertas.cl/alfabetizacion-juridica/pages/legislacion.html</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <url>
     <loc>https://rutasabiertas.cl/alfabetizacion-juridica/pages/apoyo.html</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
   </url>
 
   <url>
     <loc>https://rutasabiertas.cl/privacidad/</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.5</priority>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
   </url>
 
 </urlset>

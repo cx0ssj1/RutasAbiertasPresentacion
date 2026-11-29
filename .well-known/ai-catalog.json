@@ -1,0 +1,45 @@
+{
+  "specVersion": "0.1",
+  "host": {
+    "displayName": "Rutas Abiertas",
+    "identifier": "urn:air:rutasabiertas.cl:host:main",
+    "url": "https://rutasabiertas.cl/"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:rutasabiertas.cl:docs:llms",
+      "displayName": "Resumen estructurado de Rutas Abiertas (llms.txt)",
+      "description": "Índice en Markdown de la app de accesibilidad urbana en Chile, programa de beta testers, privacidad y guías jurídicas.",
+      "type": "text/markdown",
+      "url": "https://rutasabiertas.cl/llms.txt",
+      "representativeQueries": [
+        "Qué es Rutas Abiertas en Chile",
+        "Cómo inscribirse como beta tester de Rutas Abiertas Android",
+        "App de accesibilidad urbana rampas y baños adaptados en Chile"
+      ]
+    },
+    {
+      "identifier": "urn:air:rutasabiertas.cl:docs:llms-full",
+      "displayName": "Documentación completa de Rutas Abiertas",
+      "description": "Documentación en Markdown con funcionamiento de la app, accesibilidad WCAG 2.1 AA, Ley 21.719, FAQ y marco legal chileno de discapacidad.",
+      "type": "text/markdown",
+      "url": "https://rutasabiertas.cl/llms-full.txt",
+      "representativeQueries": [
+        "Cómo protege Rutas Abiertas los datos sensibles bajo la Ley 21.719",
+        "Qué leyes de discapacidad explica Alfabetización Jurídica de Rutas Abiertas",
+        "Características de accesibilidad WCAG 2.1 AA de Rutas Abiertas"
+      ]
+    },
+    {
+      "identifier": "urn:air:rutasabiertas.cl:api:reports",
+      "displayName": "API pública de puntos de accesibilidad urbana",
+      "description": "Listado JSON público de solo lectura con puntos de accesibilidad urbana en Chile registrados y validados por la comunidad.",
+      "type": "application/json",
+      "url": "https://api.rutasabiertas.cl/api/reports",
+      "representativeQueries": [
+        "Consultar puntos de accesibilidad urbana registrados en Rutas Abiertas",
+        "Lugares con rampas o baños adaptados en Concepción Chile"
+      ]
+    }
+  ]
+}

@@ -161,6 +161,7 @@ body {
     line-height: 1.6;
     color: var(--text-main);
     background: var(--bg);
+    caret-color: var(--primary);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
 }
@@ -502,10 +503,14 @@ strong {
     position: relative;
     width: 100%;
     aspect-ratio: 9 / 19.5;
-    background: var(--phone-frame);
+    background: linear-gradient(145deg, #2a312e 0%, var(--phone-frame) 35%, #121614 100%);
     border-radius: 2.6rem;
     padding: 0.6rem;
-    box-shadow: var(--shadow-phone), inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+    box-shadow:
+        var(--shadow-phone),
+        inset 0 1px 0 rgba(255, 255, 255, 0.22),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.1),
+        0 0 0 1px rgba(16, 51, 36, 0.22);
 }
 
 /* Isla de la cámara */
@@ -589,6 +594,7 @@ strong {
     color: var(--primary);
     font-weight: 800;
     font-size: 1.05rem;
+    font-variant-numeric: tabular-nums;
     line-height: 1;
     transition: background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
 }
@@ -1010,12 +1016,230 @@ strong {
 }
 
 /* ------------------------------------------------------------
+   Galería 3D + Diagrama editorial del ciclo colaborativo
+   ------------------------------------------------------------ */
+.seccion--mockups {
+    border-top: 1px solid var(--border);
+    content-visibility: auto;
+    contain-intrinsic-size: auto 960px;
+}
+
+.mockups-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.22fr) minmax(0, 1fr);
+    gap: clamp(1.5rem, 3vw, 2.25rem);
+    align-items: start;
+}
+
+.mockup-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.mockup-card--destacado {
+    border-color: var(--border-strong);
+}
+
+.mockup-stage {
+    background: #F4F8F5;
+    border-bottom: 1px solid var(--border);
+    overflow: hidden;
+}
+
+[data-theme="dark"] .mockup-stage {
+    background: #101C16;
+}
+
+.mockup-stage img {
+    width: 100%;
+    height: auto;
+    display: block;
+    transition: transform 0.45s var(--ease);
+}
+
+[data-theme="dark"] .mockup-stage img {
+    filter: brightness(0.94) contrast(1.03);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .mockup-card:hover .mockup-stage img {
+        transform: scale(1.025);
+    }
+}
+
+.mockup-pie {
+    padding: clamp(1.35rem, 2.5vw, 1.85rem);
+}
+
+.mockup-pie h3 {
+    font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+    line-height: 1.2;
+}
+
+.mockup-pie p {
+    margin-top: 0.6rem;
+    font-size: var(--fs-ui);
+    color: var(--text-muted);
+    max-width: 44ch;
+}
+
+.mockup-stage--a11y {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+}
+
+/* --- Diagrama editorial (sin sombras, grilla ortogonal 4px) --- */
+.diagrama-bloque {
+    margin-top: clamp(3rem, 5vw, 4.5rem);
+    padding: clamp(1.5rem, 3vw, 2.25rem);
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+}
+
+.diagrama-cabecera {
+    max-width: 42rem;
+    margin-bottom: 1.5rem;
+}
+
+.diagrama-cabecera h3 {
+    font-size: clamp(1.35rem, 1.1rem + 0.8vw, 1.75rem);
+}
+
+.diagrama-cabecera p {
+    margin-top: 0.45rem;
+    font-size: var(--fs-ui);
+    color: var(--text-muted);
+}
+
+.diagrama-scroll {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 0.25rem;
+}
+
+.diagrama-svg {
+    display: block;
+    width: 100%;
+    min-width: 880px;
+    height: auto;
+    font-family: var(--font);
+}
+
+.diag-tag {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    fill: var(--text-muted);
+}
+
+.diag-tag--focal {
+    fill: var(--on-fill);
+}
+
+.diag-name {
+    font-size: 17px;
+    font-weight: 800;
+    fill: var(--text-main);
+}
+
+.diag-sub {
+    font-size: 13px;
+    font-weight: 500;
+    fill: var(--text-muted);
+}
+
+.diag-edge-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    fill: var(--text-muted);
+}
+
+.diag-edge-label--accent {
+    fill: var(--primary);
+}
+
+.diag-legend-txt {
+    font-size: 13px;
+    font-weight: 600;
+    fill: var(--text-muted);
+}
+
+/* ------------------------------------------------------------
+   Preguntas frecuentes (acordeón nativo accesible <details>)
+   ------------------------------------------------------------ */
+.faq-wrap {
+    max-width: 56rem;
+    margin-inline: auto;
+}
+
+.faq-lista {
+    border-top: 1px solid var(--border-strong);
+}
+
+.faq-item {
+    border-bottom: 1px solid var(--border);
+}
+
+.faq-item summary {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+    padding: 1.35rem 0;
+    font-size: clamp(1.1rem, 1rem + 0.35vw, 1.25rem);
+    font-weight: 800;
+    color: var(--text-main);
+    cursor: pointer;
+    min-height: 52px;
+}
+
+.faq-item summary::-webkit-details-marker {
+    display: none;
+}
+
+.faq-item summary::after {
+    content: '+';
+    flex: none;
+    width: 2rem;
+    height: 2rem;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    border: 1.5px solid var(--border-strong);
+    color: var(--primary);
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1;
+    transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+.faq-item[open] summary::after {
+    content: '−';
+    background: var(--fill);
+    border-color: var(--fill);
+    color: var(--on-fill);
+}
+
+.faq-item p {
+    padding: 0 0 1.45rem;
+    color: var(--text-muted);
+    max-width: 65ch;
+}
+
+/* ------------------------------------------------------------
    Accesibilidad
    ------------------------------------------------------------ */
 .a11y {
     display: grid;
-    grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
-    gap: clamp(2.5rem, 7vw, 7rem);
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: clamp(2.5rem, 6vw, 5.5rem);
     align-items: start;
 }
 
@@ -1024,16 +1248,11 @@ strong {
     top: calc(var(--nav-h) + 2rem);
 }
 
-.a11y-captura .telefono {
-    max-width: 17rem;
-}
-
 .a11y-captura figcaption {
-    margin: 1.5rem auto 0;
-    max-width: 17rem;
+    margin: 1rem 0 0;
     font-size: var(--fs-sm);
     color: var(--text-muted);
-    text-align: center;
+    text-align: left;
 }
 
 /* Ficha técnica: término y descripción, como la ficha de accesibilidad de
@@ -1432,6 +1651,7 @@ strong {
         margin-inline: 0;
     }
 
+    .mockups-grid,
     .a11y {
         grid-template-columns: minmax(0, 1fr);
     }

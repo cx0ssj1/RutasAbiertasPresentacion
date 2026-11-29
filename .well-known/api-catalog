@@ -1,0 +1,25 @@
+{
+  "linkset": [
+    {
+      "anchor": "https://api.rutasabiertas.cl/api/reports",
+      "service-doc": [
+        {
+          "href": "https://rutasabiertas.cl/llms-full.txt",
+          "type": "text/markdown"
+        }
+      ],
+      "describedby": [
+        {
+          "href": "https://rutasabiertas.cl/skill.md",
+          "type": "text/markdown"
+        }
+      ],
+      "status": [
+        {
+          "href": "https://api.rutasabiertas.cl/health",
+          "type": "application/json"
+        }
+      ]
+    }
+  ]
+}

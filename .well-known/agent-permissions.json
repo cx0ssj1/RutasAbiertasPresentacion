@@ -1,0 +1,35 @@
+{
+  "version": "1.0",
+  "site": "https://rutasabiertas.cl",
+  "policy": {
+    "search_indexing": "allowed",
+    "ai_retrieval_and_citation": "allowed",
+    "model_training": "disallowed"
+  },
+  "allowed_interactions": [
+    {
+      "resource": "https://rutasabiertas.cl/*",
+      "methods": ["GET", "HEAD"],
+      "description": "Lectura de páginas informativas públicas, Alfabetización Jurídica, Política de Privacidad e índices Markdown."
+    },
+    {
+      "resource": "https://api.rutasabiertas.cl/api/reports",
+      "methods": ["GET"],
+      "description": "Consulta pública de solo lectura de puntos de accesibilidad urbana."
+    },
+    {
+      "resource": "https://api.rutasabiertas.cl/health",
+      "methods": ["GET"],
+      "description": "Verificación de disponibilidad del servicio."
+    }
+  ],
+  "disallowed_interactions": [
+    "Envío automatizado de inscripciones al formulario /api/testers",
+    "Acceso o escaneo automatizado del panel administrativo (admin.rutasabiertas.cl)"
+  ],
+  "rate_limits": {
+    "api_requests_per_second_avg": 30,
+    "api_burst": 60
+  },
+  "contact": "mailto:rutas.abiertas1@gmail.com"
+}

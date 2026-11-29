@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es" data-theme="light">
+<html lang="es-CL" data-theme="light">
 
 <head>
     <meta charset="UTF-8">
@@ -12,11 +12,19 @@
     </script>
     <title>Rutas Abiertas — App de Accesibilidad Urbana en Chile</title>
     <meta name="description"
-        content="Rutas Abiertas: app móvil colaborativa para mapear y compartir puntos de accesibilidad urbana en Chile. Rampas, ascensores y baños adaptados, registrados por la comunidad.">
+        content="Rutas Abiertas: app móvil colaborativa y gratuita de accesibilidad urbana en Chile. Consulta, registra y valida rampas, ascensores, baños adaptados y estacionamientos.">
     <link rel="canonical" href="https://rutasabiertas.cl/">
+    <link rel="alternate" hreflang="es-CL" href="https://rutasabiertas.cl/">
+    <link rel="alternate" hreflang="x-default" href="https://rutasabiertas.cl/">
+    <link rel="alternate" type="text/markdown" href="https://rutasabiertas.cl/llms.txt"
+        title="Resumen estructurado de Rutas Abiertas en Markdown">
+    <link rel="manifest" href="/manifest.webmanifest">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
     <meta name="author" content="Rutas Abiertas">
-    <meta name="theme-color" content="#2E7D58">
+    <meta name="ai:page-type" content="product-landing">
+    <meta name="ai:token-count" content="2400">
+    <meta name="theme-color" content="#2E7D58" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0C1310" media="(prefers-color-scheme: dark)">
     <meta name="color-scheme" content="light dark">
 
     <!-- ===== Open Graph ===== -->
@@ -26,21 +34,24 @@
     <meta property="og:url" content="https://rutasabiertas.cl/">
     <meta property="og:title" content="Rutas Abiertas — App de Accesibilidad Urbana en Chile">
     <meta property="og:description"
-        content="App móvil colaborativa para identificar, registrar y compartir puntos de accesibilidad urbana en Chile.">
-    <meta property="og:image" content="https://rutasabiertas.cl/logo/logo.png">
-    <meta property="og:image:width" content="2048">
-    <meta property="og:image:height" content="2048">
-    <meta property="og:image:alt" content="Logo de Rutas Abiertas">
+        content="Mapa colaborativo de rampas, baños adaptados, ascensores y estacionamientos en Chile, registrado y validado por la comunidad.">
+    <meta property="og:image" content="https://rutasabiertas.cl/assets/og-rutas-abiertas.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Rutas Abiertas: accesibilidad urbana en Chile, vista 3D de la app Android con mapa colaborativo">
 
     <!-- ===== Twitter / X ===== -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Rutas Abiertas — App de Accesibilidad Urbana en Chile">
     <meta name="twitter:description"
-        content="App móvil colaborativa para identificar, registrar y compartir puntos de accesibilidad urbana en Chile.">
-    <meta name="twitter:image" content="https://rutasabiertas.cl/logo/logo.png">
+        content="Mapa colaborativo de rampas, baños adaptados, ascensores y estacionamientos en Chile, registrado y validado por la comunidad.">
+    <meta name="twitter:image" content="https://rutasabiertas.cl/assets/og-rutas-abiertas.png">
+    <meta name="twitter:image:alt" content="Rutas Abiertas: accesibilidad urbana en Chile, vista 3D de la app Android">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preload" as="image" type="image/webp" href="/layouts/web/light/map.webp" fetchpriority="high">
     <link rel="icon" href="/icons/favicon.ico" sizes="any">
     <link rel="icon" href="/icons/icon-192.png" type="image/png" sizes="192x192">
     <link rel="icon" href="/icons/icon-512.png" type="image/png" sizes="512x512">
@@ -53,7 +64,7 @@
         crossorigin="anonymous">
     <link rel="stylesheet" href="/style.css">
 
-    <!-- ===== Datos estructurados ===== -->
+    <!-- ===== Datos estructurados (SEO + GEO) ===== -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -63,7 +74,7 @@
           "@id": "https://rutasabiertas.cl/#website",
           "url": "https://rutasabiertas.cl/",
           "name": "Rutas Abiertas",
-          "description": "Presentación del proyecto Rutas Abiertas, app móvil colaborativa de accesibilidad urbana en Chile.",
+          "description": "Sitio oficial de Rutas Abiertas, app móvil colaborativa de accesibilidad urbana en Chile y plataforma de Alfabetización Jurídica en discapacidad.",
           "inLanguage": "es-CL",
           "publisher": { "@id": "https://rutasabiertas.cl/#organization" }
         },
@@ -72,25 +83,125 @@
           "@id": "https://rutasabiertas.cl/#organization",
           "name": "Rutas Abiertas",
           "url": "https://rutasabiertas.cl/",
-          "logo": "https://rutasabiertas.cl/logo/logo.png",
-          "areaServed": "CL",
-          "member": [
-            { "@type": "Person", "name": "Mauro Zapata", "jobTitle": "Scrum Master" },
-            { "@type": "Person", "name": "Carlos Salvo", "jobTitle": "Desarrollador móvil" }
+          "email": "mailto:rutas.abiertas1@gmail.com",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://rutasabiertas.cl/icons/icon-512.png",
+            "width": 512,
+            "height": 512
+          },
+          "areaServed": {
+            "@type": "Country",
+            "name": "Chile"
+          },
+          "founder": [
+            { "@type": "Person", "name": "Mauro Zapata", "jobTitle": "Scrum Master & Dev" },
+            { "@type": "Person", "name": "Carlos Salvo", "jobTitle": "Desarrollador Full Stack" }
           ]
         },
         {
           "@type": "MobileApplication",
           "@id": "https://rutasabiertas.cl/#app",
           "name": "Rutas Abiertas",
-          "applicationCategory": "TravelApplication",
+          "applicationCategory": "NavigationApplication",
           "operatingSystem": "Android",
           "inLanguage": "es-CL",
-          "description": "App móvil colaborativa para identificar, registrar y compartir puntos de accesibilidad urbana en Chile: rampas, ascensores y baños adaptados.",
+          "isAccessibleForFree": true,
+          "description": "App móvil colaborativa y gratuita para identificar, registrar y validar puntos de accesibilidad urbana en Chile: rampas, baños adaptados, ascensores y estacionamientos reservados.",
           "url": "https://rutasabiertas.cl/",
-          "image": "https://rutasabiertas.cl/logo/logo.png",
+          "image": "https://rutasabiertas.cl/assets/og-rutas-abiertas.png",
+          "screenshot": [
+            "https://rutasabiertas.cl/assets/mockups/mapa-3d.webp",
+            "https://rutasabiertas.cl/assets/mockups/validacion-3d.webp",
+            "https://rutasabiertas.cl/assets/mockups/accesibilidad-duo-3d.webp"
+          ],
+          "featureList": [
+            "Mapa colaborativo de rampas, baños adaptados, ascensores y estacionamientos en Chile",
+            "Validación comunitaria para confirmar si cada punto sigue siendo accesible",
+            "Accesibilidad WCAG 2.1 AA con tipografía Atkinson Hyperlegible Next, modo oscuro, alto contraste y texto escalable hasta 150%",
+            "Compatible con TalkBack y eliminación automática de metadatos EXIF/GPS en fotos"
+          ],
           "author": { "@id": "https://rutasabiertas.cl/#organization" },
           "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CLP" }
+        },
+        {
+          "@type": "HowTo",
+          "@id": "https://rutasabiertas.cl/#howto",
+          "name": "Cómo usar Rutas Abiertas para encontrar y aportar lugares accesibles",
+          "description": "Recorrido en cuatro pasos para explorar, verificar y compartir puntos de accesibilidad urbana en Chile.",
+          "inLanguage": "es-CL",
+          "step": [
+            {
+              "@type": "HowToStep",
+              "position": 1,
+              "name": "Explora el mapa",
+              "text": "Busca un lugar o revisa qué hay cerca de ti, filtrando por rampas, baños adaptados, estacionamientos o ascensores."
+            },
+            {
+              "@type": "HowToStep",
+              "position": 2,
+              "name": "Revisa el lugar",
+              "text": "Consulta la categoría, observaciones, fotografía y validaciones comunitarias, y abre la ruta directa en Google Maps."
+            },
+            {
+              "@type": "HowToStep",
+              "position": 3,
+              "name": "Aporta lo que encuentras",
+              "text": "Marca el punto en el mapa, elige la categoría y describe qué tan accesible es para ayudar a toda la comunidad."
+            },
+            {
+              "@type": "HowToStep",
+              "position": 4,
+              "name": "Cuida tus aportes",
+              "text": "Administra, edita o elimina en cualquier momento tus registros desde la pestaña Mis Aportes."
+            }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://rutasabiertas.cl/#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "¿Rutas Abiertas es gratuita y funciona en todo Chile?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Sí. Rutas Abiertas es 100% gratuita, sin publicidad, y permite consultar y registrar puntos de accesibilidad urbana en las 16 regiones de Chile."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "¿Está disponible para Android y para iPhone (iOS)?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Actualmente estamos en etapa de pruebas cerradas solo para Android, previa a su publicación en Google Play. Quienes usan iPhone pueden dejar su correo en el formulario de pruebas para recibir aviso cuando exista versión para iOS."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "¿Qué puntos de accesibilidad se pueden buscar o registrar?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Puedes buscar, registrar con fotografía y validar rampas de acceso, baños adaptados, estacionamientos reservados, ascensores y otros puntos de accesibilidad urbana."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "¿Cómo protege Rutas Abiertas mi ubicación y mis datos bajo la Ley 21.719?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "La app no guarda tu historial de ubicación personal: solo almacena las coordenadas del lugar público que decides reportar. Además, borra automáticamente los metadatos EXIF y GPS de cada foto subida, y puedes eliminar tu cuenta y tus aportes directamente desde la app."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "¿Qué necesito para participar como beta tester?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Solo necesitas un teléfono Android, una cuenta de Google para recibir el enlace de prueba cerrada en Google Play e inscribirte gratis en el formulario de testers."
+              }
+            }
+          ]
         }
       ]
     }
@@ -305,20 +416,157 @@
             </div>
         </div>
 
+        <!-- ================= GALERÍA 3D + CICLO COLABORATIVO ================= -->
+        <section class="seccion seccion--mockups" id="galeria-3d" aria-labelledby="t-galeria">
+            <div class="container">
+                <div class="seccion-cabecera">
+                    <h2 id="t-galeria">Así se ve en tu teléfono</h2>
+                    <p class="seccion-intro">Interfaz pensada para usarse en movimiento, con luz de sol o de noche,
+                        y controles claros que responden a la primera.</p>
+                </div>
+
+                <div class="mockups-grid">
+                    <figure class="mockup-card mockup-card--destacado">
+                        <div class="mockup-stage">
+                            <img src="/assets/mockups/mapa-3d.webp"
+                                srcset="/assets/mockups/mapa-3d-640.webp 640w, /assets/mockups/mapa-3d.webp 1200w"
+                                sizes="(max-width: 960px) 92vw, 52vw"
+                                width="1200" height="896" loading="lazy" decoding="async"
+                                alt="Vista 3D de un teléfono Android mostrando el mapa de Rutas Abiertas con buscador, filtros por Rampas, Baños y Parking, pines accesibles y lista Cerca de ti.">
+                        </div>
+                        <figcaption class="mockup-pie">
+                            <h3>Mapa en vivo con filtros por necesidad</h3>
+                            <p>Combina rampas, baños adaptados, estacionamientos y ascensores en un solo mapa con
+                                distancias en metros y acceso directo al botón <strong>+ Aportar</strong>.</p>
+                        </figcaption>
+                    </figure>
+
+                    <figure class="mockup-card">
+                        <div class="mockup-stage">
+                            <img src="/assets/mockups/validacion-3d.webp"
+                                srcset="/assets/mockups/validacion-3d-640.webp 640w, /assets/mockups/validacion-3d.webp 1200w"
+                                sizes="(max-width: 960px) 92vw, 40vw"
+                                width="1200" height="896" loading="lazy" decoding="async"
+                                alt="Vista 3D de la ficha de un lugar en Rutas Abiertas: Rampa de Acceso en Biblioteca Municipal, barra de validación comunitaria al 92 por ciento, observaciones y botón Cómo llegar.">
+                        </div>
+                        <figcaption class="mockup-pie">
+                            <h3>Validación comunitaria antes de salir</h3>
+                            <p>Quien visita un lugar confirma si el acceso sigue vigente o si cambió, con observaciones
+                                reales y enlace directo a Google Maps.</p>
+                        </figcaption>
+                    </figure>
+                </div>
+
+                <!-- Diagrama editorial: ciclo colaborativo en 4 etapas (SVG accesible,
+                     trazado ortogonal sobre grilla de 4px, sin sombras). -->
+                <figure class="diagrama-bloque">
+                    <div class="diagrama-cabecera">
+                        <h3>Cómo se mantiene vivo el mapa</h3>
+                        <p>Cada punto registrado pasa por la comunidad y vuelve a orientar a quien recorre la ciudad.</p>
+                    </div>
+                    <div class="diagrama-scroll" tabindex="0" aria-label="Diagrama del ciclo colaborativo de Rutas Abiertas">
+                        <svg class="diagrama-svg" viewBox="0 0 880 336" width="880" height="336" role="img"
+                            aria-labelledby="ciclo-accesibilidad-title ciclo-accesibilidad-desc">
+                            <title id="ciclo-accesibilidad-title">Ciclo colaborativo de accesibilidad en Rutas Abiertas</title>
+                            <desc id="ciclo-accesibilidad-desc">Flujo continuo en cuatro etapas: una persona detecta un punto accesible en la calle, lo registra en la app sin metadatos GPS privados, la comunidad valida si sigue operativo y el mapa orienta a la siguiente persona.</desc>
+                            <defs>
+                                <marker id="ciclo-arrow-muted" viewBox="0 0 10 10" refX="8" refY="5"
+                                    markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                                    <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--text-muted)" />
+                                </marker>
+                                <marker id="ciclo-arrow-accent" viewBox="0 0 10 10" refX="8" refY="5"
+                                    markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                                    <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--primary)" />
+                                </marker>
+                            </defs>
+
+                            <!-- Conectores ortogonales dibujados antes que los nodos -->
+                            <g class="diag-edges">
+                                <!-- 1 -> 2 (focal) -->
+                                <line x1="360" y1="84" x2="512" y2="84" stroke="var(--primary)" stroke-width="2"
+                                    marker-end="url(#ciclo-arrow-accent)" />
+                                <rect x="404" y="52" width="72" height="20" rx="2" fill="var(--surface)" />
+                                <text x="440" y="66" text-anchor="middle" class="diag-edge-label diag-edge-label--accent">PUBLICA</text>
+
+                                <!-- 2 -> 3 (focal) -->
+                                <line x1="680" y1="128" x2="680" y2="176" stroke="var(--primary)" stroke-width="2"
+                                    marker-end="url(#ciclo-arrow-accent)" />
+                                <rect x="692" y="142" width="76" height="20" rx="2" fill="var(--surface)" />
+                                <text x="730" y="156" text-anchor="middle" class="diag-edge-label diag-edge-label--accent">VERIFICA</text>
+
+                                <!-- 3 -> 4 -->
+                                <line x1="520" y1="228" x2="368" y2="228" stroke="var(--text-muted)" stroke-width="1.75"
+                                    marker-end="url(#ciclo-arrow-muted)" />
+                                <rect x="396" y="196" width="88" height="20" rx="2" fill="var(--surface)" />
+                                <text x="440" y="210" text-anchor="middle" class="diag-edge-label">ACTUALIZA</text>
+
+                                <!-- 4 -> 1 (retorno punteado) -->
+                                <line x1="200" y1="184" x2="200" y2="136" stroke="var(--text-muted)" stroke-width="1.75"
+                                    stroke-dasharray="5,4" marker-end="url(#ciclo-arrow-muted)" />
+                                <rect x="212" y="146" width="76" height="20" rx="2" fill="var(--surface)" />
+                                <text x="250" y="160" text-anchor="middle" class="diag-edge-label">ORIENTA</text>
+                            </g>
+
+                            <!-- Nodos (grilla de 4px, rx=6, etiquetas rectangulares rx=2) -->
+                            <g class="diag-nodes">
+                                <!-- Nodo 1: Terreno -->
+                                <rect x="40" y="40" width="320" height="88" rx="6" fill="var(--bg)" stroke="var(--border-strong)" stroke-width="1.5" />
+                                <rect x="56" y="54" width="68" height="18" rx="2" fill="var(--surface-2)" />
+                                <text x="90" y="67" text-anchor="middle" class="diag-tag">TERRENO</text>
+                                <text x="56" y="92" class="diag-name">Persona en la calle</text>
+                                <text x="56" y="112" class="diag-sub">Encuentra rampa, baño, ascensor o parking</text>
+
+                                <!-- Nodo 2: Registro (focal 1) -->
+                                <rect x="520" y="40" width="320" height="88" rx="6" fill="var(--surface-2)" stroke="var(--primary)" stroke-width="2" />
+                                <rect x="536" y="54" width="72" height="18" rx="2" fill="var(--fill)" />
+                                <text x="572" y="67" text-anchor="middle" class="diag-tag diag-tag--focal">REGISTRO</text>
+                                <text x="536" y="92" class="diag-name">Aporte en la app</text>
+                                <text x="536" y="112" class="diag-sub">Ubicación + foto sin metadatos EXIF/GPS</text>
+
+                                <!-- Nodo 3: Comunidad (focal 2) -->
+                                <rect x="520" y="184" width="320" height="88" rx="6" fill="var(--surface-2)" stroke="var(--primary)" stroke-width="2" />
+                                <rect x="536" y="198" width="84" height="18" rx="2" fill="var(--fill)" />
+                                <text x="578" y="211" text-anchor="middle" class="diag-tag diag-tag--focal">COMUNIDAD</text>
+                                <text x="536" y="236" class="diag-name">Validación comunitaria</text>
+                                <text x="536" y="256" class="diag-sub">Votos reales confirman si sigue operativo</text>
+
+                                <!-- Nodo 4: Mapa abierto -->
+                                <rect x="40" y="184" width="320" height="88" rx="6" fill="var(--bg)" stroke="var(--border-strong)" stroke-width="1.5" />
+                                <rect x="56" y="198" width="48" height="18" rx="2" fill="var(--surface-2)" />
+                                <text x="80" y="211" text-anchor="middle" class="diag-tag">MAPA</text>
+                                <text x="56" y="236" class="diag-name">Mapa abierto en Chile</text>
+                                <text x="56" y="256" class="diag-sub">Guía antes de salir · abre Google Maps</text>
+                            </g>
+
+                            <!-- Leyenda inferior horizontal sin colisión -->
+                            <g class="diag-legend" transform="translate(40, 304)">
+                                <rect x="0" y="2" width="14" height="14" rx="3" fill="var(--bg)" stroke="var(--border-strong)" stroke-width="1.5" />
+                                <text x="22" y="14" class="diag-legend-txt">Uso cotidiano</text>
+
+                                <rect x="148" y="2" width="14" height="14" rx="3" fill="var(--surface-2)" stroke="var(--primary)" stroke-width="2" />
+                                <text x="170" y="14" class="diag-legend-txt">Etapa focal de aporte y validación</text>
+
+                                <line x1="428" y1="9" x2="460" y2="9" stroke="var(--text-muted)" stroke-width="1.75" stroke-dasharray="5,4" />
+                                <text x="470" y="14" class="diag-legend-txt">Ciclo de retorno a la comunidad</text>
+                            </g>
+                        </svg>
+                    </div>
+                </figure>
+            </div>
+        </section>
+
         <!-- ================= ACCESIBILIDAD ================= -->
         <section class="seccion seccion--alt" id="accesibilidad" aria-labelledby="t-a11y">
             <div class="container a11y">
                 <figure class="a11y-captura">
-                    <div class="telefono">
-                        <div class="phone-frame">
-                            <div class="phone-screen">
-                                <img class="app-screen" data-name="settings" src="/layouts/web/light/settings.webp"
-                                    width="720" height="1560" loading="lazy"
-                                    alt="Ajustes de la app: interruptor de modo oscuro y control del tamaño de letra con una vista previa del texto.">
-                            </div>
-                        </div>
+                    <div class="mockup-stage mockup-stage--a11y">
+                        <img src="/assets/mockups/accesibilidad-duo-3d.webp"
+                            srcset="/assets/mockups/accesibilidad-duo-3d-640.webp 640w, /assets/mockups/accesibilidad-duo-3d.webp 1200w"
+                            sizes="(max-width: 960px) 92vw, 38vw"
+                            width="1200" height="896" loading="lazy" decoding="async"
+                            alt="Dos teléfonos Android en 3D mostrando Rutas Abiertas en modo claro (Nuevo Punto Accesible) y en modo oscuro con alto contraste y tamaño de letra al 130 por ciento.">
                     </div>
-                    <figcaption>Ajustes de la app: modo oscuro y tamaño de letra.</figcaption>
+                    <figcaption>Modo claro, modo oscuro, alto contraste y texto escalable en acción.</figcaption>
                 </figure>
 
                 <div class="a11y-contenido">
@@ -446,8 +694,51 @@
             </div>
         </section>
 
+        <!-- ================= PREGUNTAS FRECUENTES ================= -->
+        <section class="seccion" id="preguntas" aria-labelledby="t-faq">
+            <div class="container faq-wrap">
+                <div class="seccion-cabecera">
+                    <h2 id="t-faq">Preguntas frecuentes</h2>
+                    <p class="seccion-intro">Respuestas directas sobre cómo funciona Rutas Abiertas, dónde está
+                        disponible y cómo protegemos tus datos.</p>
+                </div>
+
+                <div class="faq-lista">
+                    <details class="faq-item">
+                        <summary>¿Rutas Abiertas es gratuita y funciona en todo Chile?</summary>
+                        <p>Sí. Rutas Abiertas es 100% gratuita, sin publicidad, y permite consultar y registrar puntos
+                            de accesibilidad urbana en las 16 regiones de Chile.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>¿Está disponible para Android y para iPhone (iOS)?</summary>
+                        <p>Actualmente estamos en etapa de pruebas cerradas solo para Android, previa a su publicación
+                            en Google Play. Si usas iPhone puedes dejar tu correo en el <a href="/testers-form/">formulario
+                            de testers</a> para que te avisemos apenas exista versión para iOS.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>¿Qué puntos de accesibilidad se pueden buscar o registrar?</summary>
+                        <p>Puedes buscar, registrar con fotografía y validar en comunidad rampas de acceso, baños
+                            adaptados, estacionamientos reservados, ascensores y otros puntos de accesibilidad urbana.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>¿Cómo protege Rutas Abiertas mi ubicación y mis datos bajo la Ley 21.719?</summary>
+                        <p>La app no guarda tu historial de ubicación personal: solo almacena las coordenadas del lugar
+                            público que decides reportar. Además, borra automáticamente los metadatos EXIF y GPS de
+                            cada foto subida, y puedes eliminar tu cuenta y todos tus aportes desde la app. Revisa el
+                            detalle completo en nuestra <a href="/privacidad/">Política de privacidad</a>.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>¿Qué necesito para participar como beta tester?</summary>
+                        <p>Solo necesitas un teléfono Android, una cuenta de Google para recibir el enlace de prueba
+                            cerrada en Google Play e inscribirte gratis en el <a href="/testers-form/">programa de
+                            pruebas</a>.</p>
+                    </details>
+                </div>
+            </div>
+        </section>
+
         <!-- ================= BETA TESTERS ================= -->
-        <section class="seccion" id="beta" aria-labelledby="t-beta">
+        <section class="seccion seccion--alt" id="beta" aria-labelledby="t-beta">
             <div class="container">
                 <div class="letrero beta">
                     <div class="beta-texto">
@@ -496,9 +787,11 @@
                 <h2 class="pie-titulo" id="pie-sitio">El sitio</h2>
                 <ul>
                     <li><a href="/#como-funciona">Cómo funciona</a></li>
+                    <li><a href="/#preguntas">Preguntas frecuentes</a></li>
                     <li><a href="/testers-form/">Programa de pruebas</a></li>
                     <li><a href="/alfabetizacion-juridica/">Alfabetización Jurídica</a></li>
                     <li><a href="/privacidad/">Política de privacidad</a></li>
+                    <li><a href="/llms.txt">Resumen Markdown (llms.txt)</a></li>
                 </ul>
             </nav>
             <div>
@@ -514,7 +807,7 @@
         </div>
     </footer>
 
-    <script src="/script.js"></script>
+    <script src="/script.js" defer></script>
 </body>
 
 </html>

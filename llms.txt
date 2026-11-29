@@ -1,0 +1,24 @@
+# Rutas Abiertas
+
+> App móvil colaborativa de accesibilidad urbana en Chile para consultar, registrar y validar en comunidad rampas de acceso, baños adaptados, ascensores y estacionamientos reservados. Desarrollada en Chile por Mauro Zapata y Carlos Salvo, diseñada bajo WCAG 2.1 AA con tipografía Atkinson Hyperlegible Next.
+
+- Sitio oficial: https://rutasabiertas.cl/
+- Idioma y ámbito geográfico: Español de Chile (`es-CL`), cobertura nacional (16 regiones de Chile, con origen en Concepción).
+- Plataforma actual: Android (en etapa de prueba cerrada previa a Google Play; gratuita, sin publicidad).
+- Contacto oficial: mailto:rutas.abiertas1@gmail.com
+
+## Páginas principales
+
+- [Portada y explicación de la app](https://rutasabiertas.cl/): Qué es Rutas Abiertas, cómo funciona en cuatro pasos, capturas reales y mockups 3D, criterios de accesibilidad WCAG 2.1 AA y preguntas frecuentes (~2.400 tokens).
+- [Inscripción de beta testers Android](https://rutasabiertas.cl/testers-form/): Formulario gratuito para participar en la prueba cerrada de 14 días en Google Play y ayudar a validar la app en calles reales (~1.600 tokens).
+- [Alfabetización Jurídica en Discapacidad](https://rutasabiertas.cl/alfabetizacion-juridica/): Plataforma accesible en lenguaje claro sobre derechos de personas con discapacidad en Chile (~1.300 tokens).
+- [Marco Legal de Discapacidad en Chile](https://rutasabiertas.cl/alfabetizacion-juridica/pages/legislacion.html): Explicación accesible de la CDPD, Ley 20.422, Ley 21.545 (TEA), Ley 20.609 y Ley 21.015 (~3.200 tokens).
+- [Recursos y Apoyo en Chile](https://rutasabiertas.cl/alfabetizacion-juridica/pages/apoyo.html): Guías de trámites para Credencial de Discapacidad, pensiones, becas, ayudas técnicas y organismos como SENADIS (~3.400 tokens).
+- [Política de privacidad (Ley 21.719)](https://rutasabiertas.cl/privacidad/): Detalle transparente del tratamiento de datos personales y sensibles, eliminación de metadatos EXIF/GPS en fotos y borrado de cuenta desde la app (~2.200 tokens).
+
+## Recursos para agentes y desarrolladores
+
+- [Documentación completa en Markdown](https://rutasabiertas.cl/llms-full.txt): Resumen integral del producto, preguntas frecuentes, accesibilidad y puntos de la API pública (~1.400 tokens).
+- [Descripción de capacidades públicas (skill.md)](https://rutasabiertas.cl/skill.md): Guía estructurada de consulta de puntos de accesibilidad públicos y límites de uso (~600 tokens).
+- [Catálogo de API (RFC 9727)](https://rutasabiertas.cl/.well-known/api-catalog): Descubrimiento estándar del endpoint público de reportes de accesibilidad.
+- [Catálogo de recursos para agentes (ARD)](https://rutasabiertas.cl/.well-known/ai-catalog.json): Índice estructurado de documentos y API pública de solo lectura.

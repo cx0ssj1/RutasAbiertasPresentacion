@@ -1,0 +1,12 @@
+{
+  "$schema": "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
+  "skills": [
+    {
+      "name": "rutas-abiertas-public-info",
+      "type": "skill-md",
+      "description": "Consulta información pública de accesibilidad urbana en Chile, estado de la API y guías jurídicas accesibles de Rutas Abiertas.",
+      "url": "https://rutasabiertas.cl/skill.md",
+      "digest": "sha256:a36131a08187db57835a87730130c2d213f2e90bf4f7524973b98860a3f12fb4"
+    }
+  ]
+}
