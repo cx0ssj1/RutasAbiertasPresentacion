@@ -391,6 +391,7 @@ function cambiarVista(nombre) {
     if (nombre === 'reportes') cargarReportes();
     if (nombre === 'testers') cargarTesters();
     if (nombre === 'aprobaciones') cargarAprobaciones();
+    if (nombre === 'brechas') cargarBrechas();
 }
 
 /* ------------------------------------------------------------
@@ -1729,6 +1730,221 @@ $('#form-enlace').addEventListener('submit', e => {
     brindis('Enlace guardado.');
     pintarAprobaciones();
 });
+
+/* ------------------------------------------------------------
+   INFORME DE BRECHAS (MUNICIPALIDADES / SENADIS / FONAPI)
+   ------------------------------------------------------------ */
+$('#brechas-dias').addEventListener('change', cargarBrechas);
+$('#btn-brechas-pdf').addEventListener('click', () => window.print());
+$('#btn-brechas-csv').addEventListener('click', descargarBrechasCsv);
+
+function porcentajeTasa(tasa) {
+    if (tasa === null || tasa === undefined) return 'Sin votos';
+    return `${Math.round(Number(tasa) * 100)}%`;
+}
+
+async function cargarBrechas() {
+    const dias = $('#brechas-dias').value || '90';
+    const tbCat = $('#tbody-brechas-cat');
+    const tbCrit = $('#tbody-brechas-criticos');
+    const tbSello = $('#tbody-brechas-sello');
+
+    tbCat.replaceChildren(filaMensaje(6, 'Cargando informe de brechas…'));
+    tbCrit.replaceChildren(filaMensaje(6, 'Cargando…'));
+    tbSello.replaceChildren(filaMensaje(5, 'Cargando…'));
+
+    let b;
+    try {
+        b = await api(`/api/admin/brechas?dias=${encodeURIComponent(dias)}`);
+    } catch (e) {
+        tbCat.replaceChildren(filaMensaje(6, e.message));
+        tbCrit.replaceChildren(filaMensaje(6, e.message));
+        tbSello.replaceChildren(filaMensaje(5, e.message));
+        return brindis(e.message);
+    }
+
+    const resumen = $('#brechas-resumen');
+    if (resumen) {
+        resumen.textContent =
+            `Informe 100% anónimo generado el ${fecha(b.generado_en)} ` +
+            `(ventana de ${numero(b.dias)} días · cero datos personales, Ley 21.719).`;
+    }
+
+    const tarjetas = [
+        { cifra: b.total_aportes, nombre: 'Aportes en el período', nota: `Últimos ${numero(b.dias)} días` },
+        { cifra: b.total_validaciones, nombre: 'Validaciones ciudadanas', nota: 'Confirmaciones y alertas' },
+        {
+            cifra: b.aportes_verificados_en_terreno,
+            nombre: 'Verificados en terreno',
+            nota: 'Comprobados a ≤ 150 m del lugar',
+        },
+        { cifra: b.barreras_activas, nombre: 'Barreras activas', nota: 'Alertas temporales vigentes' },
+        {
+            cifra: b.tasa_confirmacion_global === null || b.tasa_confirmacion_global === undefined
+                ? '—'
+                : `${Math.round(b.tasa_confirmacion_global * 100)}%`,
+            nombre: 'Tasa global de confirmación',
+            nota: 'Sobre aportes validados',
+            textoPlano: true,
+        },
+    ];
+
+    $('#brechas-tarjetas').replaceChildren(...tarjetas.map(t => {
+        const n = el('article', 'tarjeta');
+        n.append(
+            el('div', 'tarjeta-cifra', t.textoPlano ? t.cifra : numero(t.cifra)),
+            el('div', 'tarjeta-nombre', t.nombre),
+            el('div', 'tarjeta-nota', t.nota),
+        );
+        return n;
+    }));
+
+    // 1. Cobertura por categoría
+    const cats = b.cobertura_por_categoria || [];
+    if (!cats.length) {
+        tbCat.replaceChildren(filaMensaje(6, 'Sin reportes registrados en este período.'));
+    } else {
+        tbCat.replaceChildren(...cats.map(c => {
+            const tr = document.createElement('tr');
+            tr.append(
+                el('td', 'celda-principal', c.category),
+                el('td', null, numero(c.total)),
+                el('td', 'voto-si', numero(c.confirmados)),
+                el('td', 'voto-no', numero(c.rechazados)),
+                el('td', null, numero(c.en_terreno)),
+                el('td', null, porcentajeTasa(c.tasa_accesibilidad)),
+            );
+            return tr;
+        }));
+    }
+
+    // 2. Puntos críticos y barreras activas
+    const criticos = b.puntos_criticos || [];
+    if (!criticos.length) {
+        tbCrit.replaceChildren(filaMensaje(6, 'No hay puntos críticos ni barreras activas en este período.'));
+    } else {
+        tbCrit.replaceChildren(...criticos.map(p => {
+            const tr = document.createElement('tr');
+
+            const tdLugar = document.createElement('td');
+            tdLugar.appendChild(el('div', 'celda-principal', p.title));
+            if (p.is_barrier) {
+                tdLugar.appendChild(el('span', 'etiqueta brechas-alerta-pill', 'Barrera activa'));
+            }
+            tr.appendChild(tdLugar);
+
+            const tdCat = document.createElement('td');
+            tdCat.appendChild(el('span', 'etiqueta', p.category));
+            tr.appendChild(tdCat);
+
+            tr.appendChild(el('td', 'celda-sub', (p.tags && p.tags.length) ? p.tags.join(', ') : '—'));
+
+            const tdVotos = el('td', 'votos');
+            tdVotos.append(
+                el('span', 'voto-si', `▲ ${numero(p.confirms)}`),
+                el('span', null, '  '),
+                el('span', 'voto-no', `▼ ${numero(p.rejects)}`),
+            );
+            tr.appendChild(tdVotos);
+
+            const tdUbic = document.createElement('td');
+            const lat = Number(p.latitude);
+            const lng = Number(p.longitude);
+            if (Number.isFinite(lat) && Number.isFinite(lng)) {
+                const a = el('a', 'enlace-tabla', `${lat.toFixed(5)}, ${lng.toFixed(5)}`);
+                a.href = `https://www.google.com/maps/search/?api=1&query=${lat.toFixed(6)},${lng.toFixed(6)}`;
+                a.target = '_blank';
+                a.rel = 'noopener noreferrer';
+                tdUbic.appendChild(a);
+            } else {
+                tdUbic.textContent = '—';
+            }
+            tr.appendChild(tdUbic);
+
+            tr.appendChild(el('td', 'celda-fecha', fecha(p.created_at)));
+            return tr;
+        }));
+    }
+
+    // 3. Lugares con Sello QR Comunitario (>= 80%)
+    const sellos = b.lugares_verificados_sello || [];
+    if (!sellos.length) {
+        tbSello.replaceChildren(filaMensaje(5, 'Aún no hay lugares con ≥ 80% de confirmación en este período.'));
+    } else {
+        tbSello.replaceChildren(...sellos.map(p => {
+            const tr = document.createElement('tr');
+            tr.appendChild(el('td', 'celda-principal', p.title));
+
+            const tdCat = document.createElement('td');
+            tdCat.appendChild(el('span', 'etiqueta', p.category));
+            tr.appendChild(tdCat);
+
+            tr.appendChild(el('td', 'voto-si',
+                `${porcentajeTasa(p.tasa_confirmacion)} (▲ ${numero(p.confirms)} / ▼ ${numero(p.rejects)})`));
+
+            const tdTerreno = document.createElement('td');
+            tdTerreno.appendChild(el(
+                'span',
+                p.verified_on_site ? 'etiqueta brechas-sello-pill' : 'etiqueta',
+                p.verified_on_site ? 'Sí (≤ 150 m)' : 'Comunitario',
+            ));
+            tr.appendChild(tdTerreno);
+
+            const tdSello = document.createElement('td');
+            const rid = Number(p.id);
+            if (Number.isInteger(rid) && rid > 0) {
+                const link = el('a', 'enlace-tabla', 'Abrir Sello QR');
+                link.href = `${API}/api/reports/${rid}/sello`;
+                link.target = '_blank';
+                link.rel = 'noopener noreferrer';
+                tdSello.appendChild(link);
+            } else {
+                tdSello.textContent = '—';
+            }
+            tr.appendChild(tdSello);
+            return tr;
+        }));
+    }
+}
+
+async function descargarBrechasCsv(reintentar = true) {
+    const dias = $('#brechas-dias').value || '90';
+    const boton = $('#btn-brechas-csv');
+    boton.disabled = true;
+
+    try {
+        const cabeceras = { 'Accept': 'text/csv' };
+        if (sesion.acceso) cabeceras['Authorization'] = `Bearer ${sesion.acceso}`;
+
+        const r = await fetch(`${API}/api/admin/brechas.csv?dias=${encodeURIComponent(dias)}`, {
+            headers: cabeceras,
+        });
+
+        if (r.status === 401 && reintentar && sesion.refresco) {
+            if (await renovar()) return descargarBrechasCsv(false);
+            cerrarSesion('Tu sesión expiró. Vuelve a entrar.');
+            return;
+        }
+        if (!r.ok) {
+            throw new Error(mensajeDe(r.status, null));
+        }
+
+        const blob = await r.blob();
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `rutas_abiertas_brechas_${dias}d.csv`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        brindis('Informe CSV descargado.');
+    } catch (e) {
+        brindis(e.message || 'No se pudo descargar el CSV.');
+    } finally {
+        boton.disabled = false;
+    }
+}
 
 /* ------------------------------------------------------------
    ARRANQUE

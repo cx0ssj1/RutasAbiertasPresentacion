@@ -1089,3 +1089,63 @@ select:focus {
     font-size: .9rem;
     color: var(--text-muted);
 }
+
+/* ---------------------------------------------- BRECHAS (SENADIS) E IMPRESIÓN */
+.panel-tabla {
+    margin-bottom: 1.25rem;
+}
+
+.panel-tabla h2 {
+    font-size: 1rem;
+    margin: 0 0 .75rem;
+}
+
+.enlace-tabla {
+    color: var(--primary);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.enlace-tabla:hover {
+    text-decoration: underline;
+}
+
+.brechas-sello-pill {
+    background: var(--fill);
+    border-color: var(--fill);
+    color: var(--on-fill);
+}
+
+.brechas-alerta-pill {
+    background: var(--peligro-suave);
+    border-color: var(--peligro);
+    color: var(--peligro);
+}
+
+@media print {
+    .barra,
+    .pestanas,
+    .filtros,
+    .acciones-lote,
+    .brindis,
+    .saltar {
+        display: none !important;
+    }
+
+    body {
+        background: #FFFFFF;
+        color: #111827;
+    }
+
+    .contenido {
+        max-width: none;
+        padding: 0;
+    }
+
+    .panel,
+    .tarjeta,
+    .tabla-scroll {
+        box-shadow: none;
+        break-inside: avoid;
+    }
+}

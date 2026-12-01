@@ -91,6 +91,15 @@
             </svg>
             Aprobaciones
         </button>
+        <button type="button" class="pestana" data-vista="brechas">
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+                <line x1="16" y1="13" x2="8" y2="13"/>
+                <line x1="16" y1="17" x2="8" y2="17"/>
+            </svg>
+            Brechas (SENADIS)
+        </button>
     </nav>
 
     <main id="principal">
@@ -421,6 +430,114 @@
                     </table>
                 </div>
                 <p class="nota-tabla" id="nota-aprobaciones" hidden></p>
+            </section>
+
+            <!-- ---------- INFORME DE BRECHAS (MUNICIPALIDADES / SENADIS / FONAPI) ---------- -->
+            <section id="vista-brechas" class="vista" aria-labelledby="t-brechas" hidden>
+                <div class="vista-cabecera">
+                    <h1 id="t-brechas">Informe de brechas (SENADIS / Municipalidades)</h1>
+                    <div class="filtros">
+                        <label class="campo-linea">
+                            <span>Período</span>
+                            <select id="brechas-dias">
+                                <option value="30">Últimos 30 días</option>
+                                <option value="90" selected>Últimos 90 días</option>
+                                <option value="365">Último año</option>
+                            </select>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="acciones-lote">
+                    <p class="acciones-texto" id="brechas-resumen">
+                        Informe 100% agregado y anónimo (sin nombres, correos ni perfiles individuales, conforme a la Ley 21.719).
+                    </p>
+                    <div class="acciones-botones">
+                        <button type="button" class="btn btn-tenue" id="btn-brechas-pdf">
+                            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                                <polyline points="6 9 6 2 18 2 18 9"/>
+                                <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+                                <rect x="6" y="14" width="12" height="8"/>
+                            </svg>
+                            Imprimir / Guardar PDF
+                        </button>
+                        <button type="button" class="btn btn-primario btn-auto" id="btn-brechas-csv">
+                            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                <polyline points="7 10 12 15 17 10"/>
+                                <line x1="12" y1="15" x2="12" y2="3"/>
+                            </svg>
+                            Descargar CSV
+                        </button>
+                    </div>
+                </div>
+
+                <div class="tarjetas" id="brechas-tarjetas"></div>
+
+                <section class="panel-tabla" aria-labelledby="t-brechas-cat">
+                    <h2 id="t-brechas-cat">Cobertura por categoría</h2>
+                    <div class="tabla-scroll">
+                        <table class="tabla">
+                            <caption class="visualmente-oculto">
+                                Cobertura agregada de reportes y validaciones por categoría de accesibilidad.
+                            </caption>
+                            <thead>
+                                <tr>
+                                    <th scope="col">Categoría</th>
+                                    <th scope="col">Aportes</th>
+                                    <th scope="col">Confirmados</th>
+                                    <th scope="col">Rechazados</th>
+                                    <th scope="col">En terreno</th>
+                                    <th scope="col">Accesibilidad</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tbody-brechas-cat"></tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section class="panel-tabla" aria-labelledby="t-brechas-criticos">
+                    <h2 id="t-brechas-criticos">Puntos críticos y barreras activas</h2>
+                    <div class="tabla-scroll">
+                        <table class="tabla">
+                            <caption class="visualmente-oculto">
+                                Lugares con barreras temporales vigentes o reportes rechazados por la comunidad.
+                            </caption>
+                            <thead>
+                                <tr>
+                                    <th scope="col">Lugar</th>
+                                    <th scope="col">Categoría</th>
+                                    <th scope="col">Etiquetas</th>
+                                    <th scope="col">Votos</th>
+                                    <th scope="col">Ubicación</th>
+                                    <th scope="col">Fecha</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tbody-brechas-criticos"></tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section class="panel-tabla" aria-labelledby="t-brechas-sello">
+                    <h2 id="t-brechas-sello">Lugares con Sello QR Comunitario (&ge; 80% confirmado)</h2>
+                    <div class="tabla-scroll">
+                        <table class="tabla">
+                            <caption class="visualmente-oculto">
+                                Lugares verificados por la comunidad con acceso directo a su sello QR imprimible.
+                            </caption>
+                            <thead>
+                                <tr>
+                                    <th scope="col">Lugar</th>
+                                    <th scope="col">Categoría</th>
+                                    <th scope="col">Confirmación</th>
+                                    <th scope="col">Terreno</th>
+                                    <th scope="col">Sello público</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tbody-brechas-sello"></tbody>
+                        </table>
+                    </div>
+                </section>
             </section>
         </div>
     </main>
