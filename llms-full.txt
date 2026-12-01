@@ -1,60 +1,67 @@
-# Rutas Abiertas — Documentación Completa en Markdown
+# Rutas Abiertas — Documentación Completa en Markdown (v1.4)
 
-> **Resumen ejecutivo:** Rutas Abiertas es una aplicación móvil gratuita y colaborativa de accesibilidad urbana en Chile. Permite a personas con discapacidad, familias, acompañantes y comunidad general consultar en un mapa, registrar con foto y validar si siguen operativos los puntos de accesibilidad urbana: **rampas de acceso**, **baños adaptados**, **ascensores** y **estacionamientos reservados**.
+> **Resumen ejecutivo:** Rutas Abiertas es una aplicación móvil gratuita y colaborativa de accesibilidad urbana en Chile. Permite a personas con discapacidad motora, visual, auditiva o neurodivergente (TEA), familias, acompañantes y comunidad general consultar, registrar con foto y validar 9 categorías inclusivas, trazar rutas peatonales con advertencia de barreras, usar herramientas nativas de voz y comunicación en vivo, y funcionar incluso sin conexión (Offline-First).
 
 ## 1. Qué problema resuelve
 
-En Chile viven más de 2,7 millones de personas con discapacidad, pero antes de salir de casa suele ser difícil saber si un edificio, museo, servicio público o comercio realmente cuenta con rampa utilizable, ascensor operativo o baño adaptado. Esa información existe en la experiencia cotidiana de quienes ya visitaron el lugar; Rutas Abiertas la reúne en un mapa colaborativo y verificable por la propia comunidad.
+En Chile viven más de 2,7 millones de personas con discapacidad, pero antes de salir suele ser difícil saber si un edificio, servicio público o comercio cuenta con rampa utilizable, ascensor operativo, baño adaptado, señalética Braille/podotáctil, atención en LSCh o un espacio calma (TEA) — o si una obra temporal bloqueó la vereda. Rutas Abiertas reúne y mantiene viva esa información mediante validación comunitaria y verificación presencial en terreno.
 
-## 2. Cómo funciona la aplicación
+## 2. Las 9 categorías inclusivas y atributos rápidos
 
-1. **Explorar el mapa:** Busca lugares o explora tu entorno filtrando por Rampas, Baños adaptados, Estacionamientos reservados, Ascensores u Otros puntos.
-2. **Revisar la ficha del lugar:** Consulta la categoría, las observaciones detalladas, la foto real del acceso (sin metadatos GPS privados), las coordenadas y el nivel de confirmación comunitaria («¿Sigue siendo accesible?»). Con «Cómo llegar» se abre la navegación directa en Google Maps.
-3. **Aportar nuevos puntos:** Marca la ubicación exacta en el mapa, elige la categoría, describe qué tan accesible es el acceso y agrega una foto opcional.
-4. **Cuidar y validar aportes:** Desde «Mis Aportes» cada persona puede editar o eliminar sus propios registros en cualquier momento, y la comunidad mantiene la información viva votando si el lugar sigue siendo accesible.
+1. **Rampa de Acceso** (pendiente suave, con pasamanos, antideslizante, entrada a nivel).
+2. **Baño Adaptado** (barras de apoyo, espacio giro silla, puerta ancha, mudador accesible).
+3. **Estacionamiento** (reservado señalizado, franja de transferencia, cerca del acceso).
+4. **Ascensor** (operativo, botones en Braille, anuncio sonoro de piso, cabina amplia).
+5. **Señalética Táctil / Braille** (letreros en Braille, menú en Braille/QR, piso podotáctil continuo, semáforo sonoro operativo, plano táctil).
+6. **Accesibilidad Auditiva / LSCh** (atención en LSCh, atención por escrito/WhatsApp, aro magnético, pantallas/subtítulos, timbre visual).
+7. **Espacio Calma / TEA** (sala de calma, bajo ruido, luz regulada, hora silenciosa, pictogramas).
+8. **Barrera / Alerta Temporal** (rampa bloqueada, vereda rota, ascensor en pana, obra sin desvío): caduca automáticamente en **14 días** salvo que la comunidad confirme que sigue presente.
+9. **Otro** (ayudas técnicas o accesos especiales).
 
-## 3. Accesibilidad por diseño (WCAG 2.1 AA)
+## 3. Funcionalidades destacadas de v1.4
 
-- **Tipografía Atkinson Hyperlegible Next:** Diseñada por el Braille Institute para diferenciar caracteres que se confunden con baja visión (`I / l / 1`, `O / 0`, `b / d`), unificada entre la app Flutter y el sitio web.
-- **Contraste verificado:** Relación mínima ≥ 4,5:1 en texto normal y ≥ 3:1 en texto grande y componentes interactivos, tanto en tema claro como en tema oscuro, más un **modo de alto contraste (WCAG AAA)** activable desde Ajustes.
-- **Lectores de pantalla (TalkBack):** Etiquetas semánticas completas, orden de foco lógico y anuncios claros sin zonas mudas.
-- **Texto escalable:** Respeta la escala de letra del sistema operativo y agrega un control propio del 80% al 150% sin recortar elementos.
-- **Áreas táctiles amplias:** Controles interactivos de al menos 48×48 dp para reducir errores por temblor o motricidad reducida.
-- **Orientación libre y movimiento reducido:** Soporta rotación vertical y horizontal (tablets con `NavigationRail`) y respeta la preferencia de movimiento reducido del sistema.
+- **Ruta peatonal con advertencia de barreras:** Calcula la ruta a pie con Mapbox Directions y la cruza localmente en un corredor de `±45 m` contra los aportes vigentes para alertar barreras activas o puntos rechazados, destacar accesos verificados, ofrecer resumen hablado (**Escuchar alerta**) e indicaciones paso a paso.
+- **Ceguera y baja visión (Modo Lista + Voz nativa):** Vista **«A mi alrededor»** sin mapa visual, ordenada por distancia con dirección cardinal (`al norte`, `al oeste`), botón **Leer cercanos**, **guía por voz y vibración** al acercarse a `<= 50 m` (100% local en el teléfono), lectura de ficha en voz alta y dictado por voz al reportar.
+- **Personas sordas e hipoacúsicas (Comunicación Rápida):** Acceso directo desde el mapa a tarjetas gigantes en alto contraste (blanco/negro y amarillo/negro, 100% offline) y pestaña **Conversar** con reconocimiento de Voz a Texto en pantalla gigante para facilitar la comunicación cotidiana.
+- **Modo Offline-First:** Caché local de reportes y lugares guardados («Mis lugares seguros») + cola persistente que guarda tus validaciones sin señal y las sincroniza automáticamente al reconectar.
+- **Preajustes por perfil, Verificado en terreno y Sello QR:** Filtro rápido en 1 toque según tu perfil (`Visual`, `Motora`, `Auditiva`, `Intelectual`), sello **Verificado en terreno** calculado localmente a `<= 150 m` sin enviar tu GPS, medallas comunitarias reales, **Sello QR público imprimible** para lugares verificados (`>= 80%`) e **Informes anónimos de Brechas (CSV/PDF)** para municipalidades y SENADIS.
 
-## 4. Privacidad y cumplimiento de Ley 21.719 (Chile)
+## 4. Accesibilidad por diseño (WCAG 2.1 AA / AAA)
+
+- **Tipografía Atkinson Hyperlegible Next:** Diseñada por el Braille Institute para diferenciar caracteres con baja visión (`I / l / 1`, `O / 0`, `b / d`), unificada entre la app Flutter y el sitio web.
+- **Contraste verificado:** Relación mínima `>= 4,5:1` en texto normal en modo claro y oscuro, más **modo de Alto Contraste (WCAG AAA)** activable desde Ajustes.
+- **Lectores de pantalla (TalkBack):** Etiquetas semánticas completas, orden de foco lógico y anuncios claros.
+- **Texto escalable:** Respeta la escala de letra del sistema y suma un control propio del 80% al 150%.
+- **Áreas táctiles amplias:** Controles interactivos de al menos 48×48 dp, soporte horizontal/tablet y movimiento reducido.
+
+## 5. Privacidad y cumplimiento de Ley 21.719 (Chile)
 
 - **Sin publicidad ni venta de datos.**
-- **Ubicación efímera:** No se guarda el historial de ubicación personal; solo se almacenan las coordenadas del lugar público aportado.
-- **Fotos limpias de metadatos:** El servidor elimina automáticamente los datos EXIF (incluido el GPS de la cámara) antes de publicar una fotografía.
-- **Autonomía total:** Cualquier persona puede eliminar su cuenta y todos sus aportes directamente desde la app, y solicitar la eliminación de su inscripción al programa de beta testers.
-- **Base de datos separada para testers:** Las inscripciones del formulario web se almacenan aisladas de la base principal de la app y se borran completamente al cerrar el programa de pruebas.
+- **Ubicación efímera:** No se guarda tu historial de ubicación personal; los cálculos de cercanía, guía por voz (`50 m`) y verificación en terreno (`150 m`) ocurren 100% en tu teléfono.
+- **Fotos limpias de metadatos:** El servidor elimina automáticamente los datos EXIF y GPS antes de publicar una fotografía.
+- **Informes de brechas 100% anónimos:** Cero correos, nombres o perfiles individuales.
+- **Autonomía total:** Puedes eliminar tu cuenta y todos tus aportes directamente desde la app.
 
-## 5. Programa de beta testers (Android)
+## 6. Programa de beta testers (Android)
 
-- **Estado actual:** La aplicación está terminada y en fase de prueba cerrada previa a su publicación abierta en Google Play.
-- **Requisitos:** Teléfono Android, cuenta de Google para acceder al canal de prueba cerrada y disponibilidad para probar la app de forma gratuita durante 14 días.
-- **iOS / iPhone:** Aún no disponible; quienes se inscriban declarando iOS quedan registrados para recibir aviso apenas exista versión para iPhone.
+- **Estado actual:** Versión **`v1.4.0`** activa en el canal de prueba cerrada (`alpha`) de Google Play.
+- **Requisitos:** Teléfono Android, cuenta de Google y disponibilidad gratuita para participar en la prueba de 14 días.
 - **Formulario oficial:** https://rutasabiertas.cl/testers-form/
 
-## 6. Alfabetización Jurídica en Discapacidad (Chile)
+## 7. Alfabetización Jurídica en Discapacidad (Chile)
 
-Complemento educativo y accesible del sitio web (https://rutasabiertas.cl/alfabetizacion-juridica/) con lectura en voz alta, alto contraste, ajuste de tamaño de texto y modo oscuro:
+Complemento educativo accesible (https://rutasabiertas.cl/alfabetizacion-juridica/) sobre la CDPD, Ley 20.422, Ley 21.545 (Ley TEA), Ley 20.609, Ley 21.015 y guías de trámites (Credencial de Discapacidad, pensiones, becas, ayudas técnicas y red SENADIS en las 16 regiones de Chile).
 
-- **Marco legal:** Convención sobre los Derechos de las Personas con Discapacidad (CDPD), Ley 20.422 (Igualdad de Oportunidades e Inclusión Social), Ley 21.545 (Ley TEA), Ley 20.609 (Antidiscriminación) y Ley 21.015 (Inclusión Laboral).
-- **Recursos y apoyo:** Guías prácticas para tramitar la Credencial de Discapacidad (COMPIN / Registro Nacional de la Discapacidad), pensiones, becas, ayudas técnicas y contacto con organismos en las 16 regiones de Chile (SENADIS y red de apoyo).
+## 8. API pública de solo lectura
 
-## 7. API pública de solo lectura
+- `GET https://api.rutasabiertas.cl/health` — Estado operativo (`{"status":"ok"}`).
+- `GET https://api.rutasabiertas.cl/api/reports?limit=25&offset=0` — Listado JSON de lugares accesibles vigentes (categoría, etiquetas, frescura, validaciones, sello en terreno y foto).
+- `GET https://api.rutasabiertas.cl/api/reports/{id}/badge` — Resumen público JSON del Sello Comunitario (sin PII).
+- `GET https://api.rutasabiertas.cl/api/reports/{id}/sello` — Ficha pública imprimible con código QR SVG.
 
-Los puntos de accesibilidad aportados por la comunidad son información pública de interés general y pueden consultarse sin autenticación:
+## 9. Preguntas frecuentes (FAQ)
 
-- `GET https://api.rutasabiertas.cl/health` — Estado operativo de la API (`{"status":"ok"}`).
-- `GET https://api.rutasabiertas.cl/api/reports?limit=25&offset=0` — Listado paginado en JSON de lugares accesibles registrados (título, categoría, descripción, latitud, longitud, validaciones comunitarias y ruta de foto pública).
-
-## 8. Preguntas frecuentes (FAQ)
-
-- **¿Rutas Abiertas es gratuita?** Sí, es 100% gratuita y sin publicidad.
-- **¿Está disponible para iPhone (iOS)?** Actualmente la etapa de pruebas cerradas es solo para Android; puedes dejar tu correo en `/testers-form/` para recibir aviso cuando exista versión iOS.
-- **¿Qué categorías de accesibilidad se pueden registrar?** Rampas de acceso, baños adaptados, estacionamientos reservados, ascensores y otros elementos de accesibilidad urbana.
-- **¿Quién desarrolla Rutas Abiertas?** Es un proyecto desarrollado en Chile por Mauro Zapata y Carlos Salvo, estudiantes de Ingeniería en Informática del Instituto Profesional Virginio Gómez (Concepción).
-- **¿Cómo contacto al equipo?** Por correo electrónico a `rutas.abiertas1@gmail.com`.
+- **¿Rutas Abiertas es gratuita?** Sí, 100% gratuita y sin publicidad.
+- **¿Sirve para personas ciegas o sordas?** Sí: incluye Modo Lista «A mi alrededor» con lectura y guía por voz/vibración, dictado por voz, categorías Braille/Táctil y LSCh, y Comunicación Rápida con tarjetas gigantes y Voz a Texto.
+- **¿Funciona sin internet?** Sí: guarda localmente tus lugares y reportes recientes (Offline-First), las tarjetas de Comunicación Rápida funcionan 100% offline y las validaciones hechas sin señal se envían automáticamente al reconectar.
+- **¿Quién desarrolla Rutas Abiertas?** Mauro Zapata y Carlos Salvo, estudiantes de Ingeniería en Informática del Instituto Profesional Virginio Gómez (Concepción, Chile). Contacto: `rutas.abiertas1@gmail.com`.

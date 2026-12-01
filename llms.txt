@@ -1,15 +1,16 @@
 # Rutas Abiertas
 
-> App móvil colaborativa de accesibilidad urbana en Chile para consultar, registrar y validar en comunidad rampas de acceso, baños adaptados, ascensores y estacionamientos reservados. Desarrollada en Chile por Mauro Zapata y Carlos Salvo, diseñada bajo WCAG 2.1 AA con tipografía Atkinson Hyperlegible Next.
+> App móvil colaborativa de accesibilidad urbana en Chile (v1.4) para consultar, registrar y validar en comunidad 9 categorías inclusivas: rampas de acceso, baños adaptados, estacionamientos reservados, ascensores, señalética táctil/Braille, accesibilidad auditiva/LSCh, espacios calma (TEA), barreras temporales (auto-caducan en 14 días) y otros puntos. Incluye rutas peatonales con advertencia de barreras, modo lista accesible con guía por voz, Comunicación Rápida para personas sordas, modo Offline-First, sello Verificado en terreno y Sello QR público. Desarrollada en Chile por Mauro Zapata y Carlos Salvo bajo WCAG 2.1 AA/AAA con tipografía Atkinson Hyperlegible Next.
 
 - Sitio oficial: https://rutasabiertas.cl/
-- Idioma y ámbito geográfico: Español de Chile (`es-CL`), cobertura nacional (16 regiones de Chile, con origen en Concepción).
-- Plataforma actual: Android (en etapa de prueba cerrada previa a Google Play; gratuita, sin publicidad).
+- Versión actual (Android prueba cerrada): v1.4.0 (`cl.rutasabiertas.app`)
+- Idioma y ámbito geográfico: Español de Chile (`es-CL`), cobertura nacional (16 regiones de Chile, con origen en Concepción y Biobío).
+- Plataforma actual: Android (en etapa de prueba cerrada en Google Play; 100% gratuita, sin publicidad).
 - Contacto oficial: mailto:rutas.abiertas1@gmail.com
 
 ## Páginas principales
 
-- [Portada y explicación de la app](https://rutasabiertas.cl/): Qué es Rutas Abiertas, cómo funciona en cuatro pasos, capturas reales y mockups 3D, criterios de accesibilidad WCAG 2.1 AA y preguntas frecuentes (~2.400 tokens).
+- [Portada y explicación de la app](https://rutasabiertas.cl/): Qué es Rutas Abiertas v1.4, cómo funciona, capturas reales en modo claro y oscuro, herramientas para ceguera/baja visión y personas sordas, ruta peatonal con alertas, criterios WCAG 2.1 AA/AAA y preguntas frecuentes (~2.800 tokens).
 - [Inscripción de beta testers Android](https://rutasabiertas.cl/testers-form/): Formulario gratuito para participar en la prueba cerrada de 14 días en Google Play y ayudar a validar la app en calles reales (~1.600 tokens).
 - [Alfabetización Jurídica en Discapacidad](https://rutasabiertas.cl/alfabetizacion-juridica/): Plataforma accesible en lenguaje claro sobre derechos de personas con discapacidad en Chile (~1.300 tokens).
 - [Marco Legal de Discapacidad en Chile](https://rutasabiertas.cl/alfabetizacion-juridica/pages/legislacion.html): Explicación accesible de la CDPD, Ley 20.422, Ley 21.545 (TEA), Ley 20.609 y Ley 21.015 (~3.200 tokens).
@@ -18,7 +19,7 @@
 
 ## Recursos para agentes y desarrolladores
 
-- [Documentación completa en Markdown](https://rutasabiertas.cl/llms-full.txt): Resumen integral del producto, preguntas frecuentes, accesibilidad y puntos de la API pública (~1.400 tokens).
-- [Descripción de capacidades públicas (skill.md)](https://rutasabiertas.cl/skill.md): Guía estructurada de consulta de puntos de accesibilidad públicos y límites de uso (~600 tokens).
+- [Documentación completa en Markdown](https://rutasabiertas.cl/llms-full.txt): Resumen integral de v1.4, 9 categorías inclusivas, herramientas sensoriales, Sello QR público, preguntas frecuentes y endpoints públicos (~1.900 tokens).
+- [Descripción de capacidades públicas (skill.md)](https://rutasabiertas.cl/skill.md): Guía estructurada de consulta de puntos de accesibilidad y sellos QR públicos (~750 tokens).
 - [Catálogo de API (RFC 9727)](https://rutasabiertas.cl/.well-known/api-catalog): Descubrimiento estándar del endpoint público de reportes de accesibilidad.
 - [Catálogo de recursos para agentes (ARD)](https://rutasabiertas.cl/.well-known/ai-catalog.json): Índice estructurado de documentos y API pública de solo lectura.

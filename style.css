@@ -1092,6 +1092,89 @@ strong {
     border-radius: var(--radius-lg);
 }
 
+/* --- Galería de capturas reales v1.4 (cambian con tema claro/oscuro) --- */
+.capturas-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1.25rem, 2.5vw, 2rem);
+    align-items: stretch;
+}
+
+.captura-card {
+    display: flex;
+    flex-direction: column;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    padding: clamp(1.35rem, 2.5vw, 1.85rem);
+    gap: 1.35rem;
+}
+
+.captura-marco {
+    display: flex;
+    justify-content: center;
+    padding: 0.75rem 0.5rem 0.25rem;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.captura-marco .telefono {
+    width: min(14.5rem, 72%);
+    aspect-ratio: 9 / 19.5;
+}
+
+.captura-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    width: fit-content;
+    padding: 0.32rem 0.8rem;
+    border-radius: var(--radius-pill);
+    background: var(--surface-2);
+    border: 1px solid var(--border-strong);
+    color: var(--primary);
+    font-size: var(--fs-sm);
+    font-weight: 700;
+}
+
+.captura-texto h3 {
+    margin-top: 0.75rem;
+    font-size: clamp(1.2rem, 1.05rem + 0.45vw, 1.4rem);
+    line-height: 1.22;
+}
+
+.captura-texto p {
+    margin-top: 0.55rem;
+    font-size: var(--fs-ui);
+    color: var(--text-muted);
+}
+
+.categorias-franja {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 2rem;
+}
+
+.cat-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.48rem 0.9rem;
+    border-radius: var(--radius-pill);
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    color: var(--text-main);
+    font-size: var(--fs-sm);
+    font-weight: 700;
+}
+
+.cat-chip i {
+    color: var(--primary);
+}
+
 /* --- Diagrama editorial (sin sombras, grilla ortogonal 4px) --- */
 .diagrama-bloque {
     margin-top: clamp(3rem, 5vw, 4.5rem);
@@ -1652,6 +1735,7 @@ strong {
     }
 
     .mockups-grid,
+    .capturas-grid,
     .a11y {
         grid-template-columns: minmax(0, 1fr);
     }

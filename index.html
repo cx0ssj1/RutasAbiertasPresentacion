@@ -12,7 +12,7 @@
     </script>
     <title>Rutas Abiertas — App de Accesibilidad Urbana en Chile</title>
     <meta name="description"
-        content="Rutas Abiertas: app móvil colaborativa y gratuita de accesibilidad urbana en Chile. Consulta, registra y valida rampas, ascensores, baños adaptados y estacionamientos.">
+        content="Rutas Abiertas v1.4: app móvil colaborativa y gratuita de accesibilidad urbana en Chile. 9 categorías inclusivas (rampas, baños, Braille, LSCh, TEA, barreras), rutas peatonales con alertas, voz, Comunicación Rápida y modo Offline-First.">
     <link rel="canonical" href="https://rutasabiertas.cl/">
     <link rel="alternate" hreflang="es-CL" href="https://rutasabiertas.cl/">
     <link rel="alternate" hreflang="x-default" href="https://rutasabiertas.cl/">
@@ -22,7 +22,7 @@
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
     <meta name="author" content="Rutas Abiertas">
     <meta name="ai:page-type" content="product-landing">
-    <meta name="ai:token-count" content="2400">
+    <meta name="ai:token-count" content="2800">
     <meta name="theme-color" content="#2E7D58" media="(prefers-color-scheme: light)">
     <meta name="theme-color" content="#0C1310" media="(prefers-color-scheme: dark)">
     <meta name="color-scheme" content="light dark">
@@ -34,7 +34,7 @@
     <meta property="og:url" content="https://rutasabiertas.cl/">
     <meta property="og:title" content="Rutas Abiertas — App de Accesibilidad Urbana en Chile">
     <meta property="og:description"
-        content="Mapa colaborativo de rampas, baños adaptados, ascensores y estacionamientos en Chile, registrado y validado por la comunidad.">
+        content="Mapa colaborativo con 9 categorías inclusivas, rutas peatonales con alertas de barreras, guía por voz, Comunicación Rápida y modo Offline-First en Chile.">
     <meta property="og:image" content="https://rutasabiertas.cl/assets/og-rutas-abiertas.png">
     <meta property="og:image:type" content="image/png">
     <meta property="og:image:width" content="1200">
@@ -45,7 +45,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Rutas Abiertas — App de Accesibilidad Urbana en Chile">
     <meta name="twitter:description"
-        content="Mapa colaborativo de rampas, baños adaptados, ascensores y estacionamientos en Chile, registrado y validado por la comunidad.">
+        content="Mapa colaborativo con 9 categorías inclusivas, rutas peatonales con alertas de barreras, guía por voz, Comunicación Rápida y modo Offline-First en Chile.">
     <meta name="twitter:image" content="https://rutasabiertas.cl/assets/og-rutas-abiertas.png">
     <meta name="twitter:image:alt" content="Rutas Abiertas: accesibilidad urbana en Chile, vista 3D de la app Android">
 
@@ -103,23 +103,30 @@
           "@type": "MobileApplication",
           "@id": "https://rutasabiertas.cl/#app",
           "name": "Rutas Abiertas",
+          "softwareVersion": "1.4.0",
           "applicationCategory": "NavigationApplication",
           "operatingSystem": "Android",
           "inLanguage": "es-CL",
           "isAccessibleForFree": true,
-          "description": "App móvil colaborativa y gratuita para identificar, registrar y validar puntos de accesibilidad urbana en Chile: rampas, baños adaptados, ascensores y estacionamientos reservados.",
+          "description": "App móvil colaborativa y gratuita para identificar, registrar y validar 9 categorías de accesibilidad urbana en Chile (rampas, baños adaptados, ascensores, estacionamientos, señalética táctil/Braille, accesibilidad auditiva/LSCh, espacios calma TEA y barreras temporales), con rutas peatonales con alertas, guía por voz, Comunicación Rápida y modo Offline-First.",
           "url": "https://rutasabiertas.cl/",
           "image": "https://rutasabiertas.cl/assets/og-rutas-abiertas.png",
           "screenshot": [
-            "https://rutasabiertas.cl/assets/mockups/mapa-3d.webp",
-            "https://rutasabiertas.cl/assets/mockups/validacion-3d.webp",
-            "https://rutasabiertas.cl/assets/mockups/accesibilidad-duo-3d.webp"
+            "https://rutasabiertas.cl/layouts/web/light/map.webp",
+            "https://rutasabiertas.cl/layouts/web/light/walkingRoute.webp",
+            "https://rutasabiertas.cl/layouts/web/light/aroundMe.webp",
+            "https://rutasabiertas.cl/layouts/web/light/communication.webp",
+            "https://rutasabiertas.cl/layouts/web/light/detail.webp",
+            "https://rutasabiertas.cl/layouts/web/light/newPoint.webp"
           ],
           "featureList": [
-            "Mapa colaborativo de rampas, baños adaptados, ascensores y estacionamientos en Chile",
-            "Validación comunitaria para confirmar si cada punto sigue siendo accesible",
-            "Accesibilidad WCAG 2.1 AA con tipografía Atkinson Hyperlegible Next, modo oscuro, alto contraste y texto escalable hasta 150%",
-            "Compatible con TalkBack y eliminación automática de metadatos EXIF/GPS en fotos"
+            "9 categorías inclusivas con atributos rápidos: rampas, baños adaptados, estacionamientos, ascensores, señalética táctil/Braille, accesibilidad auditiva/LSCh, espacios calma (TEA) y barreras temporales de 14 días",
+            "Rutas peatonales con advertencia de barreras en corredor de ±45 m, resumen hablado e indicaciones paso a paso",
+            "Modo Lista Accesible (A mi alrededor) sin mapa con lectura por voz y guía por voz y vibración al acercarse a 50 m",
+            "Comunicación Rápida sin conexión para personas sordas e hipoacúsicas: tarjetas gigantes de alto contraste y Voz a Texto en vivo",
+            "Modo Offline-First con caché local, lugares guardados y cola automática de validaciones al reconectar",
+            "Verificación en terreno (<= 150 m), Sello QR público imprimible e informes anónimos de brechas para municipalidades y SENADIS",
+            "Accesibilidad WCAG 2.1 AA/AAA con tipografía Atkinson Hyperlegible Next, TalkBack y eliminación automática de metadatos EXIF/GPS"
           ],
           "author": { "@id": "https://rutasabiertas.cl/#organization" },
           "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CLP" }
@@ -127,33 +134,33 @@
         {
           "@type": "HowTo",
           "@id": "https://rutasabiertas.cl/#howto",
-          "name": "Cómo usar Rutas Abiertas para encontrar y aportar lugares accesibles",
-          "description": "Recorrido en cuatro pasos para explorar, verificar y compartir puntos de accesibilidad urbana en Chile.",
+          "name": "Cómo usar Rutas Abiertas para encontrar, validar y recorrer lugares accesibles",
+          "description": "Recorrido en cuatro pasos para explorar 9 categorías inclusivas, verificar en terreno, trazar rutas con alertas de barreras y aportar en comunidad.",
           "inLanguage": "es-CL",
           "step": [
             {
               "@type": "HowToStep",
               "position": 1,
-              "name": "Explora el mapa",
-              "text": "Busca un lugar o revisa qué hay cerca de ti, filtrando por rampas, baños adaptados, estacionamientos o ascensores."
+              "name": "Explora 9 categorías y filtra según tu perfil",
+              "text": "Busca un lugar o revisa qué hay cerca de ti con filtro rápido por perfil (Visual, Motora, Auditiva o TEA), incluso sin conexión gracias al modo Offline-First."
             },
             {
               "@type": "HowToStep",
               "position": 2,
-              "name": "Revisa el lugar",
-              "text": "Consulta la categoría, observaciones, fotografía y validaciones comunitarias, y abre la ruta directa en Google Maps."
+              "name": "Revisa, valida y abre el Sello QR",
+              "text": "Consulta etiquetas rápidas, frescura de validación, sello Verificado en terreno y Sello QR público imprimible; valida incluso sin señal con sincronización automática."
             },
             {
               "@type": "HowToStep",
               "position": 3,
-              "name": "Aporta lo que encuentras",
-              "text": "Marca el punto en el mapa, elige la categoría y describe qué tan accesible es para ayudar a toda la comunidad."
+              "name": "Traza tu ruta peatonal con alertas",
+              "text": "Calcula el trayecto a pie en el mapa, recibe advertencias de barreras en el camino, escucha el resumen por voz o sigue las indicaciones paso a paso."
             },
             {
               "@type": "HowToStep",
               "position": 4,
-              "name": "Cuida tus aportes",
-              "text": "Administra, edita o elimina en cualquier momento tus registros desde la pestaña Mis Aportes."
+              "name": "Aporta en segundos, incluso dictando por voz",
+              "text": "Marca el punto en el mapa, elige entre las 9 categorías, selecciona chips de atributos (Braille, podotáctil, LSCh, calma TEA o barrera de 14 días) y dicta la descripción."
             }
           ]
         },
@@ -174,7 +181,7 @@
               "name": "¿Está disponible para Android y para iPhone (iOS)?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Actualmente estamos en etapa de pruebas cerradas solo para Android, previa a su publicación en Google Play. Quienes usan iPhone pueden dejar su correo en el formulario de pruebas para recibir aviso cuando exista versión para iOS."
+                "text": "Actualmente está activa la versión 1.4 en prueba cerrada para Android en Google Play. Quienes usan iPhone pueden dejar su correo en el formulario de pruebas para recibir aviso cuando exista versión para iOS."
               }
             },
             {
@@ -182,7 +189,15 @@
               "name": "¿Qué puntos de accesibilidad se pueden buscar o registrar?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Puedes buscar, registrar con fotografía y validar rampas de acceso, baños adaptados, estacionamientos reservados, ascensores y otros puntos de accesibilidad urbana."
+                "text": "Puedes buscar, registrar con foto y validar 9 categorías: rampas de acceso, baños adaptados, estacionamientos reservados, ascensores, señalética táctil/Braille, accesibilidad auditiva/LSCh, espacios calma (TEA), barreras o alertas temporales (que caducan en 14 días) y otros puntos."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "¿Funciona sin conexión y sirve para personas ciegas o sordas?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Sí. Incluye modo Offline-First con caché local y cola automática de validaciones; para personas ciegas o con baja visión ofrece el Modo Lista A mi alrededor con lectura en voz alta, dictado y guía por voz y vibración a 50 m; y para personas sordas o hipoacúsicas incluye Comunicación Rápida con tarjetas gigantes de alto contraste sin conexión y Voz a Texto en vivo."
               }
             },
             {
@@ -190,7 +205,7 @@
               "name": "¿Cómo protege Rutas Abiertas mi ubicación y mis datos bajo la Ley 21.719?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "La app no guarda tu historial de ubicación personal: solo almacena las coordenadas del lugar público que decides reportar. Además, borra automáticamente los metadatos EXIF y GPS de cada foto subida, y puedes eliminar tu cuenta y tus aportes directamente desde la app."
+                "text": "La app no guarda tu historial de ubicación personal: los cálculos de distancia, guía por voz y verificación en terreno ocurren 100% dentro de tu teléfono. Además, borra automáticamente los metadatos EXIF y GPS de cada foto subida, y puedes eliminar tu cuenta y tus aportes directamente desde la app."
               }
             },
             {
@@ -221,8 +236,8 @@
             <nav class="nav-principal" aria-label="Principal">
                 <ul class="nav-links" id="nav-links">
                     <li><a href="#como-funciona">Cómo funciona</a></li>
+                    <li><a href="#herramientas-inclusivas">Novedades v1.4</a></li>
                     <li><a href="#accesibilidad">Accesibilidad</a></li>
-                    <li><a href="#equipo">Equipo</a></li>
                     <li><a href="/alfabetizacion-juridica/">Alfabetización Jurídica</a></li>
                     <li><a class="nav-cta" href="#beta">Sé tester</a></li>
                 </ul>
@@ -249,18 +264,18 @@
                 <section class="portada" aria-labelledby="t-portada" data-pantalla="map">
                     <h1 id="t-portada">Encuentra lugares accesibles antes de salir.</h1>
                     <p class="portada-bajada">Rutas Abiertas es un mapa colaborativo de accesibilidad urbana en
-                        Chile: rampas, baños adaptados, ascensores y estacionamientos que registra la propia
-                        comunidad. Lo que una persona encuentra en la calle le sirve a la siguiente.</p>
+                        Chile: 9 categorías inclusivas —rampas, baños adaptados, Braille, LSCh, espacios calma (TEA) y
+                        barreras temporales—, rutas peatonales con alertas, guía por voz y Comunicación Rápida.</p>
                     <div class="portada-acciones">
                         <a class="btn btn-primary" href="/testers-form/">
                             <i class="fab fa-android" aria-hidden="true"></i> Quiero ser tester
                         </a>
-                        <a class="btn btn-ghost" href="#como-funciona">Cómo funciona</a>
+                        <a class="btn btn-ghost" href="#herramientas-inclusivas">Ver novedades v1.4</a>
                     </div>
                     <p class="portada-estado">
                         <i class="fas fa-circle-info" aria-hidden="true"></i>
-                        <span>Todavía no está en Google Play: estamos en etapa de pruebas, y por ahora solo en
-                            Android.</span>
+                        <span>Versión 1.4 activa en prueba cerrada de Google Play para Android. 100% gratuita y sin
+                            publicidad.</span>
                     </p>
                 </section>
 
@@ -300,16 +315,16 @@
                                 <div class="phone-screen">
                                     <img class="app-screen pantalla is-activa" data-name="map" data-pantalla="map"
                                         src="/layouts/web/light/map.webp" width="720" height="1560" fetchpriority="high"
-                                        alt="Pantalla Explorar de la app: mapa de Concepción con el buscador, filtros por categoría y la lista de lugares cerca de ti.">
+                                        alt="Pantalla Explorar v1.4 de Rutas Abiertas: mapa con filtro rápido Perfil Visual, 9 categorías, orden por cercanía o verificación, acceso directo a Comunicación Rápida y Modo Lista.">
                                     <img class="app-screen pantalla" data-name="detail" data-pantalla="detail"
-                                        src="/layouts/web/light/detail.webp" width="720" height="1735" loading="lazy"
-                                        alt="Ficha de un lugar: categoría Rampa de acceso, quién lo registró, la pregunta ¿Sigue siendo accesible? con votos a favor y en contra, la descripción y el botón Cómo llegar.">
+                                        src="/layouts/web/light/detail.webp" width="720" height="1560" loading="lazy"
+                                        alt="Ficha de lugar v1.4: lectura en voz alta, guardado en favoritos, validación comunitaria, botón Ruta peatonal con alertas, Cómo llegar y Sello QR público.">
+                                    <img class="app-screen pantalla" data-name="walkingRoute" data-pantalla="walkingRoute"
+                                        src="/layouts/web/light/walkingRoute.webp" width="720" height="1560" loading="lazy"
+                                        alt="Pantalla Ruta peatonal accesible v1.4: mapa con trazado a pie de 1.8 km, alerta detectada en el corredor de 45 metros, botón Escuchar alerta e indicaciones paso a paso.">
                                     <img class="app-screen pantalla" data-name="newPoint" data-pantalla="newPoint"
                                         src="/layouts/web/light/newPoint.webp" width="720" height="1560" loading="lazy"
-                                        alt="Formulario Nuevo punto accesible: ubicación en el mapa, categoría, nombre del lugar y descripción.">
-                                    <img class="app-screen pantalla" data-name="routes" data-pantalla="routes"
-                                        src="/layouts/web/light/routes.webp" width="720" height="1560" loading="lazy"
-                                        alt="Pantalla Mis Aportes: cuántos lugares registraste y la lista de cada uno.">
+                                        alt="Formulario Nuevo punto accesible v1.4: 9 categorías inclusivas incluyendo Braille/Táctil, Auditiva/LSCh, Calma/TEA y Barrera, etiquetas rápidas y botón Dictar título por voz.">
                                 </div>
                             </div>
                         </div>
@@ -320,10 +335,11 @@
                     <section class="porque" aria-labelledby="t-porque" data-pantalla="map">
                         <h2 id="t-porque">Por qué la hicimos</h2>
                         <p class="declaracion">En Chile hay más de 2,7 millones de personas con discapacidad, y hasta
-                            hoy no existe una forma simple de saber si un lugar tiene rampa, ascensor o baño adaptado
-                            antes de llegar.</p>
-                        <p class="porque-sigue">Esa información existe: la tiene quien ya fue. Rutas Abiertas la junta
-                            en un solo mapa, para que la siguiente persona no tenga que averiguarlo en la puerta.</p>
+                            hoy no existe una forma simple de saber si un lugar tiene rampa, señalética Braille,
+                            atención en LSCh o si una obra bloqueó la vereda antes de salir.</p>
+                        <p class="porque-sigue">Esa información existe: la tiene quien ya pasó por ahí. Rutas Abiertas
+                            la reúne y la valida en comunidad —incluso sin conexión—, para que moverse por la ciudad no
+                            dependa de la suerte.</p>
                         <figure class="objetivo">
                             <blockquote>
                                 <p>«Diseñar una app móvil colaborativa que permita <strong>identificar, registrar,
@@ -337,45 +353,70 @@
 
                     <section class="como-funciona" id="como-funciona" aria-labelledby="t-como">
                         <h2 id="t-como">Cómo funciona</h2>
-                        <p class="seccion-intro">La app tiene tres pestañas: Explorar, Mis Aportes y Perfil. Este es
-                            el recorrido de un lugar, desde que lo buscas hasta que registras uno tú.</p>
+                        <p class="seccion-intro">Cuatro pasos pensados para usarse en la calle —con o sin señal—, desde
+                            explorar tu barrio hasta caminar con alertas de barreras y compartir aportes con tu voz.</p>
 
                         <ol class="ruta ruta--historia" role="list">
                             <li class="parada" data-pantalla="map">
                                 <span class="parada-num">1</span>
                                 <div class="parada-texto">
-                                    <h3>Explora el mapa</h3>
-                                    <p>Busca un lugar o mira qué hay cerca de ti, y filtra por rampas, baños,
-                                        estacionamientos o ascensores.</p>
+                                    <h3>Explora 9 categorías y filtra según tu perfil</h3>
+                                    <p>Filtra en un toque según tu perfil (Visual, Motora, Auditiva o TEA), ordena por
+                                        más cercanos o recién verificados, guarda tus lugares confiables y consulta tus
+                                        datos incluso sin señal gracias al modo <strong>Offline-First</strong>.</p>
                                 </div>
                             </li>
                             <li class="parada" data-pantalla="detail">
                                 <span class="parada-num">2</span>
                                 <div class="parada-texto">
-                                    <h3>Revisa el lugar</h3>
-                                    <p>Cada lugar muestra su categoría, sus coordenadas, la descripción de quien lo
-                                        registró y, si la tiene, una foto. Puedes confirmar si sigue siendo accesible,
-                                        y «Cómo llegar» lo abre en Google Maps.</p>
+                                    <h3>Revisa, valida en terreno y abre el Sello QR</h3>
+                                    <p>Consulta atributos rápidos, frescura del dato y el sello <strong>Verificado en
+                                        terreno (&le; 150 m)</strong>. Escucha la ficha en voz alta, valida incluso sin
+                                        internet (se sincroniza al reconectar) o abre el <strong>Sello QR
+                                        público</strong> imprimible del lugar.</p>
                                 </div>
                                 <div class="parada-captura">
                                     <div class="telefono">
                                         <div class="phone-frame">
                                             <div class="phone-screen">
                                                 <img class="app-screen" data-name="detail"
-                                                    src="/layouts/web/light/detail.webp" width="720" height="1735"
+                                                    src="/layouts/web/light/detail.webp" width="720" height="1560"
                                                     loading="lazy"
-                                                    alt="Ficha de un lugar: categoría Rampa de acceso, quién lo registró, la pregunta ¿Sigue siendo accesible? con votos a favor y en contra, la descripción y el botón Cómo llegar.">
+                                                    alt="Ficha de lugar v1.4: lectura en voz alta, guardado en favoritos, validación comunitaria, botón Ruta peatonal con alertas, Cómo llegar y Sello QR público.">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="parada" data-pantalla="walkingRoute">
+                                <span class="parada-num">3</span>
+                                <div class="parada-texto">
+                                    <h3>Traza tu ruta peatonal con alertas</h3>
+                                    <p>Toca <strong>Ruta peatonal con alertas</strong> para ver el recorrido a pie en el
+                                        mapa: la app cruza tu camino contra barreras activas en un corredor de &plusmn;45 m,
+                                        lee un resumen hablado con <strong>Escuchar alerta</strong> y despliega pasos en
+                                        español.</p>
+                                </div>
+                                <div class="parada-captura">
+                                    <div class="telefono">
+                                        <div class="phone-frame">
+                                            <div class="phone-screen">
+                                                <img class="app-screen" data-name="walkingRoute"
+                                                    src="/layouts/web/light/walkingRoute.webp" width="720" height="1560"
+                                                    loading="lazy"
+                                                    alt="Pantalla Ruta peatonal accesible v1.4: mapa con trazado a pie de 1.8 km, alerta detectada en el corredor de 45 metros, botón Escuchar alerta e indicaciones paso a paso.">
                                             </div>
                                         </div>
                                     </div>
                                 </div>
                             </li>
                             <li class="parada" data-pantalla="newPoint">
-                                <span class="parada-num">3</span>
+                                <span class="parada-num">4</span>
                                 <div class="parada-texto">
-                                    <h3>Aporta lo que encuentras</h3>
-                                    <p>Marca el punto en el mapa, elige la categoría y cuenta qué tan accesible es. Tu
-                                        aporte queda a la vista de toda la comunidad.</p>
+                                    <h3>Aporta en segundos, incluso dictando por voz</h3>
+                                    <p>Elige entre las 9 categorías, toca etiquetas rápidas (Braille, piso podotáctil,
+                                        atención en LSCh, bajo ruido o barrera temporal que caduca en 14 días) y dicta
+                                        título o descripción con el micrófono nativo del teléfono.</p>
                                 </div>
                                 <div class="parada-captura">
                                     <div class="telefono">
@@ -384,27 +425,7 @@
                                                 <img class="app-screen" data-name="newPoint"
                                                     src="/layouts/web/light/newPoint.webp" width="720" height="1560"
                                                     loading="lazy"
-                                                    alt="Formulario Nuevo punto accesible: ubicación en el mapa, categoría, nombre del lugar y descripción.">
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </li>
-                            <li class="parada" data-pantalla="routes">
-                                <span class="parada-num">4</span>
-                                <div class="parada-texto">
-                                    <h3>Cuida tus aportes</h3>
-                                    <p>En Mis Aportes ves todo lo que registraste, y lo editas o eliminas cuando
-                                        quieras.</p>
-                                </div>
-                                <div class="parada-captura">
-                                    <div class="telefono">
-                                        <div class="phone-frame">
-                                            <div class="phone-screen">
-                                                <img class="app-screen" data-name="routes"
-                                                    src="/layouts/web/light/routes.webp" width="720" height="1560"
-                                                    loading="lazy"
-                                                    alt="Pantalla Mis Aportes: cuántos lugares registraste y la lista de cada uno.">
+                                                    alt="Formulario Nuevo punto accesible v1.4: 9 categorías inclusivas incluyendo Braille/Táctil, Auditiva/LSCh, Calma/TEA y Barrera, etiquetas rápidas y botón Dictar título por voz.">
                                             </div>
                                         </div>
                                     </div>
@@ -415,6 +436,105 @@
                 </div>
             </div>
         </div>
+
+        <!-- ================= NOVEDADES INCLUSIVAS v1.4 ================= -->
+        <section class="seccion seccion--alt" id="herramientas-inclusivas" aria-labelledby="t-novedades">
+            <div class="container">
+                <div class="seccion-cabecera">
+                    <h2 id="t-novedades">Pensada para todas las discapacidades (v1.4)</h2>
+                    <p class="seccion-intro">Ampliamos la app más allá de la movilidad reducida: ahora incluye
+                        herramientas nativas para personas ciegas o con baja visión, personas sordas o hipoacúsicas,
+                        espacios calma (TEA), rutas con alertas y modo sin conexión.</p>
+                </div>
+
+                <div class="capturas-grid">
+                    <article class="captura-card">
+                        <div class="captura-marco">
+                            <div class="telefono">
+                                <div class="phone-frame">
+                                    <div class="phone-screen">
+                                        <img class="app-screen" data-name="aroundMe"
+                                            src="/layouts/web/light/aroundMe.webp" width="720" height="1560"
+                                            loading="lazy" decoding="async"
+                                            alt="Pantalla A mi alrededor de Rutas Abiertas: lista accesible sin mapa con guía por voz y vibración a 50 metros, botón Leer cercanos, filtro Perfil Visual y lugares ordenados por distancia con dirección cardinal.">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="captura-texto">
+                            <span class="captura-badge">
+                                <i class="fas fa-eye-low-vision" aria-hidden="true"></i> Ceguera y baja visión
+                            </span>
+                            <h3>Modo Lista «A mi alrededor» y guía por voz</h3>
+                            <p>Recorre tu entorno sin depender del mapa visual: distancia y dirección cardinal, lectura
+                                en voz alta con <strong>Leer cercanos</strong>, dictado por voz al aportar y <strong>guía
+                                por voz y vibración</strong> al acercarte a 50 m (100% local).</p>
+                        </div>
+                    </article>
+
+                    <article class="captura-card">
+                        <div class="captura-marco">
+                            <div class="telefono">
+                                <div class="phone-frame">
+                                    <div class="phone-screen">
+                                        <img class="app-screen" data-name="communication"
+                                            src="/layouts/web/light/communication.webp" width="720" height="1560"
+                                            loading="lazy" decoding="async"
+                                            alt="Pantalla Comunicación Rápida para personas sordas: pestañas Tarjetas y Conversar, frases rápidas en pantalla gigante sin conexión y botón para crear tarjetas personalizadas.">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="captura-texto">
+                            <span class="captura-badge">
+                                <i class="fas fa-ear-deaf" aria-hidden="true"></i> Personas sordas e hipoacúsicas
+                            </span>
+                            <h3>Comunicación Rápida: tarjetas gigantes y Voz a Texto</h3>
+                            <p>Abre en un toque tarjetas en pantalla gigante con alto contraste (blanco/negro y
+                                amarillo/negro, 100% sin conexión) y pasa a <strong>Conversar</strong> para transcribir
+                                en vivo lo que te dicen en la calle o en atención a público.</p>
+                        </div>
+                    </article>
+
+                    <article class="captura-card">
+                        <div class="captura-marco">
+                            <div class="telefono">
+                                <div class="phone-frame">
+                                    <div class="phone-screen">
+                                        <img class="app-screen" data-name="walkingRoute"
+                                            src="/layouts/web/light/walkingRoute.webp" width="720" height="1560"
+                                            loading="lazy" decoding="async"
+                                            alt="Pantalla Ruta peatonal accesible con trazado en el mapa, alerta detectada en el corredor de 45 metros, botón Escuchar alerta, Google Maps e indicaciones paso a paso.">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="captura-texto">
+                            <span class="captura-badge">
+                                <i class="fas fa-route" aria-hidden="true"></i> Rutas, Offline y Sello QR
+                            </span>
+                            <h3>Rutas con alerta de barreras, Offline-First y Sello QR</h3>
+                            <p>Traza tu recorrido peatonal advirtiendo barreras temporales (auto-caducan en 14 días),
+                                consulta y valida incluso sin señal, imprime el <strong>Sello QR público</strong> de
+                                lugares verificados y genera informes anónimos de brechas para municipalidades y
+                                SENADIS.</p>
+                        </div>
+                    </article>
+                </div>
+
+                <ul class="categorias-franja" role="list" aria-label="Las 9 categorías inclusivas de Rutas Abiertas">
+                    <li class="cat-chip"><i class="fas fa-wheelchair-move" aria-hidden="true"></i> Rampas de Acceso</li>
+                    <li class="cat-chip"><i class="fas fa-restroom" aria-hidden="true"></i> Baños Adaptados</li>
+                    <li class="cat-chip"><i class="fas fa-square-parking" aria-hidden="true"></i> Estacionamientos</li>
+                    <li class="cat-chip"><i class="fas fa-elevator" aria-hidden="true"></i> Ascensores</li>
+                    <li class="cat-chip"><i class="fas fa-braille" aria-hidden="true"></i> Señalética Táctil / Braille</li>
+                    <li class="cat-chip"><i class="fas fa-hands-asl-interpreting" aria-hidden="true"></i> Accesibilidad Auditiva / LSCh</li>
+                    <li class="cat-chip"><i class="fas fa-spa" aria-hidden="true"></i> Espacio Calma / TEA</li>
+                    <li class="cat-chip"><i class="fas fa-triangle-exclamation" aria-hidden="true"></i> Barrera Temporal (14 días)</li>
+                    <li class="cat-chip"><i class="fas fa-location-dot" aria-hidden="true"></i> Otros accesos</li>
+                </ul>
+            </div>
+        </section>
 
         <!-- ================= GALERÍA 3D + CICLO COLABORATIVO ================= -->
         <section class="seccion seccion--mockups" id="galeria-3d" aria-labelledby="t-galeria">
@@ -435,9 +555,10 @@
                                 alt="Vista 3D de un teléfono Android mostrando el mapa de Rutas Abiertas con buscador, filtros por Rampas, Baños y Parking, pines accesibles y lista Cerca de ti.">
                         </div>
                         <figcaption class="mockup-pie">
-                            <h3>Mapa en vivo con filtros por necesidad</h3>
-                            <p>Combina rampas, baños adaptados, estacionamientos y ascensores en un solo mapa con
-                                distancias en metros y acceso directo al botón <strong>+ Aportar</strong>.</p>
+                            <h3>Mapa en vivo con 9 categorías y filtro por perfil</h3>
+                            <p>Combina rampas, baños, estacionamientos, ascensores, Braille/táctil, LSCh, espacios
+                                calma (TEA) y barreras temporales con distancias en metros y modo
+                                <strong>Offline-First</strong>.</p>
                         </figcaption>
                     </figure>
 
@@ -450,9 +571,10 @@
                                 alt="Vista 3D de la ficha de un lugar en Rutas Abiertas: Rampa de Acceso en Biblioteca Municipal, barra de validación comunitaria al 92 por ciento, observaciones y botón Cómo llegar.">
                         </div>
                         <figcaption class="mockup-pie">
-                            <h3>Validación comunitaria antes de salir</h3>
-                            <p>Quien visita un lugar confirma si el acceso sigue vigente o si cambió, con observaciones
-                                reales y enlace directo a Google Maps.</p>
+                            <h3>Validación en terreno y Sello QR comunitario</h3>
+                            <p>Quien visita un lugar confirma si el acceso sigue vigente —con sello <strong>Verificado
+                                en terreno (&le; 150 m)</strong>—, traza su ruta con alertas o abre el <strong>Sello QR
+                                público</strong> imprimible.</p>
                         </figcaption>
                     </figure>
                 </div>
@@ -514,28 +636,28 @@
                                 <rect x="56" y="54" width="68" height="18" rx="2" fill="var(--surface-2)" />
                                 <text x="90" y="67" text-anchor="middle" class="diag-tag">TERRENO</text>
                                 <text x="56" y="92" class="diag-name">Persona en la calle</text>
-                                <text x="56" y="112" class="diag-sub">Encuentra rampa, baño, ascensor o parking</text>
+                                <text x="56" y="112" class="diag-sub">9 categorías: rampa, Braille, LSCh, TEA o barrera</text>
 
                                 <!-- Nodo 2: Registro (focal 1) -->
                                 <rect x="520" y="40" width="320" height="88" rx="6" fill="var(--surface-2)" stroke="var(--primary)" stroke-width="2" />
                                 <rect x="536" y="54" width="72" height="18" rx="2" fill="var(--fill)" />
                                 <text x="572" y="67" text-anchor="middle" class="diag-tag diag-tag--focal">REGISTRO</text>
-                                <text x="536" y="92" class="diag-name">Aporte en la app</text>
-                                <text x="536" y="112" class="diag-sub">Ubicación + foto sin metadatos EXIF/GPS</text>
+                                <text x="536" y="92" class="diag-name">Aporte con voz y etiquetas</text>
+                                <text x="536" y="112" class="diag-sub">Chips rápidos + foto sin metadatos EXIF/GPS</text>
 
                                 <!-- Nodo 3: Comunidad (focal 2) -->
                                 <rect x="520" y="184" width="320" height="88" rx="6" fill="var(--surface-2)" stroke="var(--primary)" stroke-width="2" />
                                 <rect x="536" y="198" width="84" height="18" rx="2" fill="var(--fill)" />
                                 <text x="578" y="211" text-anchor="middle" class="diag-tag diag-tag--focal">COMUNIDAD</text>
-                                <text x="536" y="236" class="diag-name">Validación comunitaria</text>
-                                <text x="536" y="256" class="diag-sub">Votos reales confirman si sigue operativo</text>
+                                <text x="536" y="236" class="diag-name">Validación en terreno y QR</text>
+                                <text x="536" y="256" class="diag-sub">Sello ≤ 150 m, cola offline y Sello QR público</text>
 
                                 <!-- Nodo 4: Mapa abierto -->
                                 <rect x="40" y="184" width="320" height="88" rx="6" fill="var(--bg)" stroke="var(--border-strong)" stroke-width="1.5" />
                                 <rect x="56" y="198" width="48" height="18" rx="2" fill="var(--surface-2)" />
                                 <text x="80" y="211" text-anchor="middle" class="diag-tag">MAPA</text>
-                                <text x="56" y="236" class="diag-name">Mapa abierto en Chile</text>
-                                <text x="56" y="256" class="diag-sub">Guía antes de salir · abre Google Maps</text>
+                                <text x="56" y="236" class="diag-name">Rutas e informes abiertos</text>
+                                <text x="56" y="256" class="diag-sub">Rutas con alertas, guía por voz y brechas SENADIS</text>
                             </g>
 
                             <!-- Leyenda inferior horizontal sin colisión -->
@@ -586,15 +708,21 @@
                         </div>
                         <div class="ficha-item">
                             <dt><span class="ficha-ic" aria-hidden="true"><i class="fas fa-volume-high"></i></span>
-                                Compatible con TalkBack</dt>
-                            <dd>Cada control tiene etiqueta semántica y orden de foco lógico, para que TalkBack describa
-                                la pantalla completa sin zonas mudas.</dd>
+                                TalkBack, lectura y guía por voz</dt>
+                            <dd>Etiquetas semánticas completas, lectura de cada ficha en voz alta, dictado por voz al
+                                aportar y Modo Lista sin mapa con alertas habladas y vibración a 50 m.</dd>
+                        </div>
+                        <div class="ficha-item">
+                            <dt><span class="ficha-ic" aria-hidden="true"><i class="fas fa-ear-deaf"></i></span>
+                                Comunicación para personas sordas</dt>
+                            <dd>Tarjetas gigantes de alto contraste sin conexión (blanco/negro y amarillo/negro) y
+                                transcripción en vivo de Voz a Texto para conversar en la calle.</dd>
                         </div>
                         <div class="ficha-item">
                             <dt><span class="ficha-ic" aria-hidden="true"><i class="fas fa-text-height"></i></span>
-                                Texto escalable</dt>
-                            <dd>La app respeta el tamaño de letra que tengas configurado en el teléfono y le suma su
-                                propio control, del 80% al 150%, sin recortar contenido ni romper la maquetación.</dd>
+                                Texto escalable y Alto Contraste</dt>
+                            <dd>Respeta la escala del teléfono y suma su propio control del 80% al 150%, junto a un modo
+                                de Alto Contraste (WCAG AAA) activable desde Ajustes.</dd>
                         </div>
                         <div class="ficha-item">
                             <dt><span class="ficha-ic" aria-hidden="true"><i class="fas fa-hand-pointer"></i></span>
@@ -604,15 +732,9 @@
                         </div>
                         <div class="ficha-item">
                             <dt><span class="ficha-ic" aria-hidden="true"><i class="fas fa-moon"></i></span>
-                                Modo claro y oscuro</dt>
-                            <dd>Tema conmutable y persistente, pensado para fotosensibilidad, fatiga visual y uso
-                                nocturno de la aplicación.</dd>
-                        </div>
-                        <div class="ficha-item">
-                            <dt><span class="ficha-ic" aria-hidden="true"><i class="fas fa-comment-dots"></i></span>
-                                Lenguaje claro</dt>
-                            <dd>Textos directos, íconos siempre acompañados de etiqueta y ninguna información
-                                transmitida solo mediante el color.</dd>
+                                Modo claro, oscuro y Offline-First</dt>
+                            <dd>Tema persistente que adapta el mapa para fotosensibilidad y fatiga visual, más caché
+                                local para consultar y validar incluso sin señal.</dd>
                         </div>
                     </dl>
 
@@ -711,21 +833,33 @@
                     </details>
                     <details class="faq-item">
                         <summary>¿Está disponible para Android y para iPhone (iOS)?</summary>
-                        <p>Actualmente estamos en etapa de pruebas cerradas solo para Android, previa a su publicación
-                            en Google Play. Si usas iPhone puedes dejar tu correo en el <a href="/testers-form/">formulario
+                        <p>Actualmente está activa la versión <strong>1.4</strong> en prueba cerrada para Android en
+                            Google Play. Si usas iPhone puedes dejar tu correo en el <a href="/testers-form/">formulario
                             de testers</a> para que te avisemos apenas exista versión para iOS.</p>
                     </details>
                     <details class="faq-item">
                         <summary>¿Qué puntos de accesibilidad se pueden buscar o registrar?</summary>
-                        <p>Puedes buscar, registrar con fotografía y validar en comunidad rampas de acceso, baños
-                            adaptados, estacionamientos reservados, ascensores y otros puntos de accesibilidad urbana.</p>
+                        <p>Puedes buscar, registrar con fotografía y validar en comunidad <strong>9 categorías
+                            inclusivas</strong>: rampas de acceso, baños adaptados, estacionamientos reservados,
+                            ascensores, señalética táctil/Braille, accesibilidad auditiva/LSCh, espacios calma (TEA),
+                            barreras o alertas temporales (que caducan automáticamente en 14 días) y otros puntos.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>¿Funciona sin conexión y sirve para personas ciegas o sordas?</summary>
+                        <p>Sí. Gracias al modo <strong>Offline-First</strong> puedes consultar los últimos lugares
+                            guardados y registrar validaciones sin señal (se envían al reconectar). Para personas ciegas
+                            o con baja visión incluye el Modo Lista <strong>A mi alrededor</strong> con lectura en voz
+                            alta, dictado por voz y guía por voz y vibración a 50 m; y para personas sordas o
+                            hipoacúsicas incluye <strong>Comunicación Rápida</strong> con tarjetas gigantes de alto
+                            contraste sin conexión y transcripción de Voz a Texto en vivo.</p>
                     </details>
                     <details class="faq-item">
                         <summary>¿Cómo protege Rutas Abiertas mi ubicación y mis datos bajo la Ley 21.719?</summary>
-                        <p>La app no guarda tu historial de ubicación personal: solo almacena las coordenadas del lugar
-                            público que decides reportar. Además, borra automáticamente los metadatos EXIF y GPS de
-                            cada foto subida, y puedes eliminar tu cuenta y todos tus aportes desde la app. Revisa el
-                            detalle completo en nuestra <a href="/privacidad/">Política de privacidad</a>.</p>
+                        <p>La app no guarda tu historial de ubicación personal: los cálculos de cercanía, guía por voz
+                            y sello Verificado en terreno ocurren 100% dentro de tu teléfono. Además, borra
+                            automáticamente los metadatos EXIF y GPS de cada foto subida, y puedes eliminar tu cuenta y
+                            todos tus aportes desde la app. Revisa el detalle completo en nuestra <a
+                            href="/privacidad/">Política de privacidad</a>.</p>
                     </details>
                     <details class="faq-item">
                         <summary>¿Qué necesito para participar como beta tester?</summary>
@@ -743,11 +877,12 @@
                 <div class="letrero beta">
                     <div class="beta-texto">
                         <h2 id="t-beta">Buscamos gente que la pruebe de verdad</h2>
-                        <p>Rutas Abiertas está terminada y todavía no se publica. Antes de subirla a Google Play
-                            queremos que la use gente que no somos nosotros: quien se mueve en silla, quien acompaña,
-                            quien conoce su barrio mejor que cualquier mapa.</p>
-                        <p class="beta-detalle">Es para Android. En iPhone todavía no existe. Toma unos minutos
-                            inscribirse y te escribimos nosotros.</p>
+                        <p>La versión <strong>1.4</strong> de Rutas Abiertas ya está en prueba cerrada en Google Play.
+                            Antes de abrirla a todo público queremos que la use gente real: quien se mueve en silla,
+                            personas ciegas o sordas, familias TEA, acompañantes y vecinos que conocen su barrio mejor
+                            que cualquier mapa.</p>
+                        <p class="beta-detalle">Disponible para Android. En iPhone todavía no existe. Toma unos minutos
+                            inscribirse y te enviamos el enlace de prueba cerrada por correo.</p>
                         <div class="beta-acciones">
                             <a class="btn btn-light" href="/testers-form/">
                                 <i class="fab fa-android" aria-hidden="true"></i> Quiero ser tester
@@ -787,6 +922,7 @@
                 <h2 class="pie-titulo" id="pie-sitio">El sitio</h2>
                 <ul>
                     <li><a href="/#como-funciona">Cómo funciona</a></li>
+                    <li><a href="/#herramientas-inclusivas">Novedades v1.4</a></li>
                     <li><a href="/#preguntas">Preguntas frecuentes</a></li>
                     <li><a href="/testers-form/">Programa de pruebas</a></li>
                     <li><a href="/alfabetizacion-juridica/">Alfabetización Jurídica</a></li>
