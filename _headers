@@ -52,3 +52,13 @@
 
 /icons/*
   Cache-Control: public, max-age=31536000, immutable
+
+/guia-beta/*.mp4
+  Cache-Control: public, max-age=86400
+
+/guia-beta/*.jpg
+  Cache-Control: public, max-age=86400
+
+/guia-beta/*.vtt
+  Content-Type: text/vtt; charset=utf-8
+  Cache-Control: public, max-age=86400

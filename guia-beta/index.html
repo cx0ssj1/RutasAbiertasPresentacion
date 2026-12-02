@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es-CL" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>try{var t=localStorage.getItem('theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
+    <title>Video guía para beta testers — Rutas Abiertas</title>
+    <meta name="description"
+        content="Mira en 1 minuto cómo funciona Rutas Abiertas en vivo (mapa con 9 categorías, ruta peatonal con alertas, modo ceguera y comunicación rápida) y los 3 pasos de la prueba cerrada.">
+    <link rel="canonical" href="https://rutasabiertas.cl/guia-beta/">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="theme-color" content="#2E7D58">
+    <meta name="color-scheme" content="light dark">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Rutas Abiertas">
+    <meta property="og:locale" content="es_CL">
+    <meta property="og:url" content="https://rutasabiertas.cl/guia-beta/">
+    <meta property="og:title" content="Video guía para beta testers — Rutas Abiertas">
+    <meta property="og:description"
+        content="Recorrido real en 1 minuto por Rutas Abiertas v1.4 y los 3 pasos para completar los 14 días de prueba cerrada en Android.">
+    <meta property="og:image" content="https://rutasabiertas.cl/guia-beta/poster-beta.jpg">
+    <meta property="og:image:width" content="1280">
+    <meta property="og:image:height" content="720">
+    <meta property="og:image:alt" content="Video guía en vivo de Rutas Abiertas en Modo Claro">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Video guía — Rutas Abiertas">
+    <meta name="twitter:description"
+        content="Mira Rutas Abiertas funcionando en 1 minuto con subtítulos y voz en español.">
+    <meta name="twitter:image" content="https://rutasabiertas.cl/guia-beta/poster-beta.jpg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="icon" href="/icons/favicon.ico" sizes="any">
+    <link rel="icon" href="/icons/icon-192.png" type="image/png" sizes="192x192">
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400..800;1,400..800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+        integrity="sha384-t1nt8BQoYMLFN5p42tRAtuAAFQaCQODekUVeKKZrEnEyp4H2R0RHFz0KWpmj7i8g"
+        crossorigin="anonymous">
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/guia-beta/styles.css">
+</head>
+
+<body>
+    <a class="skip-link" href="#video-guia">Saltar al video guía</a>
+
+    <header class="navbar" id="navbar">
+        <div class="nav-content">
+            <a class="logo" href="/">
+                <img src="/logo/marca.png" alt="" width="207" height="160">
+                <span>Rutas Abiertas</span>
+            </a>
+            <nav class="nav-principal" aria-label="Principal">
+                <ul class="nav-links" id="nav-links">
+                    <li><a href="/">Inicio</a></li>
+                    <li><a href="#pasos">Los 3 pasos</a></li>
+                    <li><a href="#transcripcion">Transcripción</a></li>
+                    <li><a class="nav-cta" href="/testers-form/">Inscribirme</a></li>
+                </ul>
+            </nav>
+            <div class="nav-actions">
+                <button class="theme-toggle" id="theme-btn" type="button" aria-label="Modo oscuro" aria-pressed="false">
+                    <i class="fas fa-moon" aria-hidden="true"></i>
+                </button>
+                <button class="menu-toggle" type="button" aria-label="Menú" aria-expanded="false"
+                    aria-controls="nav-links">
+                    <i class="fas fa-bars" aria-hidden="true"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main id="video-guia" class="gb-main">
+        <section class="gb-hero container" aria-labelledby="gb-titulo">
+            <p class="gb-chip">
+                <i class="fas fa-circle-play" aria-hidden="true"></i>
+                Video guía oficial · 1 minuto · Subtítulos integrados
+            </p>
+            <h1 id="gb-titulo">Mira Rutas Abiertas funcionando en 1 minuto</h1>
+            <p class="gb-lead">
+                Antes de abrir la app, revisa cómo explorar las 9 categorías, trazar rutas peatonales con alertas,
+                usar las herramientas para ceguera y sordera y completar tus <strong>14 días de prueba cerrada</strong>.
+            </p>
+
+            <div class="gb-player-card">
+                <video
+                    class="gb-video"
+                    controls
+                    playsinline
+                    preload="metadata"
+                    poster="/guia-beta/poster-beta.jpg"
+                    aria-label="Video guía de 1 minuto mostrando Rutas Abiertas en Modo Claro con voz en español y subtítulos en pantalla">
+                    <source src="/guia-beta/rutas-abiertas-beta.mp4" type="video/mp4">
+                    <track
+                        kind="subtitles"
+                        srclang="es-CL"
+                        label="Español (Chile)"
+                        src="/guia-beta/rutas-abiertas-beta.vtt">
+                    Tu navegador no admite reproducción de video HTML5. Puedes
+                    <a href="/guia-beta/rutas-abiertas-beta.mp4">descargar el video en MP4</a>.
+                </video>
+                <div class="gb-player-meta">
+                    <span><i class="fas fa-closed-captioning" aria-hidden="true"></i> Subtítulos en Atkinson Hyperlegible</span>
+                    <span><i class="fas fa-volume-high" aria-hidden="true"></i> Narración autodescriptiva (es-CL)</span>
+                    <a class="gb-download" href="/guia-beta/rutas-abiertas-beta.mp4" download="rutas-abiertas-guia-beta.mp4">
+                        <i class="fas fa-download" aria-hidden="true"></i> Descargar MP4
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section class="gb-pasos container" id="pasos" aria-labelledby="gb-pasos-titulo">
+            <h2 id="gb-pasos-titulo">Los 3 pasos para completar la prueba cerrada</h2>
+            <ol class="gb-grid">
+                <li class="gb-card">
+                    <span class="gb-num" aria-hidden="true">1</span>
+                    <h3>Entra con tu mismo Gmail</h3>
+                    <p>Abre el enlace de Google Play que llegó a tu correo usando exactamente la misma cuenta Gmail con la que te inscribiste.</p>
+                </li>
+                <li class="gb-card">
+                    <span class="gb-num" aria-hidden="true">2</span>
+                    <h3>Instala y recórrela</h3>
+                    <p>Abre el mapa, prueba una ruta peatonal con alertas, revisa <em>A mi alrededor</em> o <em>Comunicación Rápida</em> y agrega un punto si quieres.</p>
+                </li>
+                <li class="gb-card">
+                    <span class="gb-num" aria-hidden="true">3</span>
+                    <h3>Mantenla 14 días seguidos</h3>
+                    <p>No la desinstales durante 14 días consecutivos. Esa constancia es el requisito de Google Play que habilita el lanzamiento para todo Chile.</p>
+                </li>
+            </ol>
+        </section>
+
+        <section class="gb-transcripcion container" id="transcripcion" aria-labelledby="gb-trans-titulo">
+            <details class="gb-details">
+                <summary id="gb-trans-titulo">
+                    <i class="fas fa-file-lines" aria-hidden="true"></i>
+                    Leer transcripción completa del video (accesible)
+                </summary>
+                <div class="gb-details-body">
+                    <p><strong>0:00 · Inicio:</strong> Muévete por Chile sin sorpresas. Mira Rutas Abiertas en acción.</p>
+                    <p><strong>0:05 · Explorar:</strong> Explora nueve categorías reales en el mapa: rampas, baños, Braille, lengua de señas, espacios calma y barreras.</p>
+                    <p><strong>0:14 · Ruta peatonal:</strong> Toca cualquier lugar y activa Ruta peatonal con alertas: traza tu camino y avisa obstáculos a cuarenta y cinco metros.</p>
+                    <p><strong>0:21 · Ceguera y baja visión:</strong> ¿Prefieres evitar el mapa? Abre A mi alrededor, activa la guía a cincuenta metros y escucha los lugares cercanos.</p>
+                    <p><strong>0:29 · Sordera e hipoacusia:</strong> Con Comunicación Rápida muestras tarjetas gigantes al instante sin señal y transcribes respuestas de voz a texto.</p>
+                    <p><strong>0:36 · Aportar y Sello QR:</strong> Reporta nuevos puntos en segundos con etiquetas rápidas o dictando, y comparte el Sello QR público de cada lugar.</p>
+                    <p><strong>0:43 · Adaptabilidad:</strong> Adáptala a alto contraste o modo oscuro cuando quieras. Rutas Abiertas: cien por ciento gratuita y hecha en Chile.</p>
+                    <p><strong>0:51 · Prueba cerrada:</strong> Si estás en nuestra prueba cerrada: entra con tu mismo Gmail, instala la app y mantenla catorce días seguidos. ¡Gracias por ayudarnos a abrirla a todo Chile!</p>
+                </div>
+            </details>
+
+            <div class="gb-ayuda">
+                <p>¿Tienes problemas para instalarla o viste algún detalle que podamos mejorar? Escríbenos respondiendo tu correo o a <a href="mailto:rutas.abiertas1@gmail.com">rutas.abiertas1@gmail.com</a>.</p>
+                <div class="gb-acciones">
+                    <a class="btn btn-primary" href="/">Volver a rutasabiertas.cl</a>
+                    <a class="btn btn-outline" href="/testers-form/">Sobre el programa de pruebas</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="pie">
+        <div class="container pie-grid">
+            <div class="pie-marca">
+                <a class="logo" href="/">
+                    <img src="/logo/marca-blanca.png" alt="" width="205" height="160">
+                    <span>Rutas Abiertas</span>
+                </a>
+                <p class="pie-lema">Construyendo un Chile más accesible e inclusivo.</p>
+            </div>
+            <nav aria-labelledby="pie-sitio">
+                <h2 class="pie-titulo" id="pie-sitio">El sitio</h2>
+                <ul>
+                    <li><a href="/#como-funciona">Cómo funciona</a></li>
+                    <li><a href="/testers-form/">Programa de pruebas</a></li>
+                    <li><a href="/guia-beta/">Video guía beta</a></li>
+                    <li><a href="/privacidad/">Política de privacidad</a></li>
+                </ul>
+            </nav>
+            <div>
+                <h2 class="pie-titulo">Contacto</h2>
+                <p><a href="mailto:rutas.abiertas1@gmail.com">rutas.abiertas1@gmail.com</a></p>
+            </div>
+        </div>
+        <div class="container">
+            <div class="pie-base">
+                <p>Desarrollado por Mauro Zapata y Carlos Salvo.</p>
+                <p>© 2026 Rutas Abiertas. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/script.js"></script>
+</body>
+
+</html>

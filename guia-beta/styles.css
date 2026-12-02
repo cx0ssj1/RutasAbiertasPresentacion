@@ -1,0 +1,214 @@
+.gb-main {
+    padding: calc(var(--nav-h, 76px) + 2.25rem) 0 4rem;
+}
+
+.gb-hero {
+    max-width: 960px;
+    text-align: center;
+}
+
+.gb-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.45rem 1rem;
+    border-radius: 999px;
+    background: var(--verde-suave, #E6F1EC);
+    color: var(--verde, #2E7D58);
+    font-weight: 700;
+    font-size: 0.92rem;
+    margin: 0 0 1rem;
+}
+
+.gb-hero h1 {
+    font-size: clamp(1.85rem, 3.8vw, 2.75rem);
+    line-height: 1.15;
+    margin: 0 0 1rem;
+    color: var(--texto, #111827);
+}
+
+.gb-lead {
+    font-size: 1.08rem;
+    line-height: 1.6;
+    color: var(--texto-tenue, #4B5563);
+    max-width: 720px;
+    margin: 0 auto 2rem;
+}
+
+.gb-player-card {
+    background: var(--superficie, #ffffff);
+    border: 1px solid var(--borde, #E5E7EB);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 18px 42px rgba(17, 24, 39, 0.08);
+    margin: 0 auto 3.25rem;
+}
+
+.gb-video {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #0E1C15;
+}
+
+.gb-player-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1.25rem;
+    padding: 0.95rem 1.35rem;
+    border-top: 1px solid var(--borde, #E5E7EB);
+    font-size: 0.92rem;
+    color: var(--texto-tenue, #4B5563);
+}
+
+.gb-player-meta span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+}
+
+.gb-download {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-weight: 700;
+    color: var(--verde, #2E7D58);
+    text-decoration: none;
+}
+
+.gb-download:hover,
+.gb-download:focus-visible {
+    text-decoration: underline;
+}
+
+.gb-pasos {
+    max-width: 960px;
+    margin-bottom: 2.5rem;
+}
+
+.gb-pasos h2 {
+    font-size: clamp(1.4rem, 2.6vw, 1.9rem);
+    margin: 0 0 1.4rem;
+    text-align: center;
+}
+
+.gb-grid {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+}
+
+.gb-card {
+    background: var(--superficie, #ffffff);
+    border: 1px solid var(--borde, #E5E7EB);
+    border-radius: 16px;
+    padding: 1.45rem 1.35rem;
+}
+
+.gb-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.4rem;
+    height: 2.4rem;
+    border-radius: 999px;
+    background: var(--verde, #2E7D58);
+    color: #ffffff;
+    font-weight: 800;
+    font-size: 1.15rem;
+    margin-bottom: 0.85rem;
+}
+
+.gb-card h3 {
+    font-size: 1.12rem;
+    margin: 0 0 0.5rem;
+}
+
+.gb-card p {
+    margin: 0;
+    font-size: 0.96rem;
+    line-height: 1.55;
+    color: var(--texto-tenue, #4B5563);
+}
+
+.gb-transcripcion {
+    max-width: 960px;
+}
+
+.gb-details {
+    background: var(--superficie, #ffffff);
+    border: 1px solid var(--borde, #E5E7EB);
+    border-radius: 16px;
+    padding: 1.1rem 1.35rem;
+    margin-bottom: 2rem;
+}
+
+.gb-details summary {
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 1.02rem;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: var(--verde, #2E7D58);
+}
+
+.gb-details-body {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--borde, #E5E7EB);
+    display: grid;
+    gap: 0.7rem;
+}
+
+.gb-details-body p {
+    margin: 0;
+    line-height: 1.6;
+    font-size: 0.96rem;
+}
+
+.gb-ayuda {
+    text-align: center;
+    padding: 1.75rem 1.5rem;
+    border-radius: 16px;
+    background: var(--verde-suave, #E6F1EC);
+}
+
+.gb-ayuda p {
+    margin: 0 0 1.25rem;
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+.gb-acciones {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.85rem;
+}
+
+[data-theme="dark"] .gb-chip,
+[data-theme="dark"] .gb-ayuda {
+    background: rgba(82, 183, 136, 0.14);
+}
+
+[data-theme="dark"] .gb-chip,
+[data-theme="dark"] .gb-download,
+[data-theme="dark"] .gb-details summary {
+    color: #6EE7B7;
+}
+
+@media (max-width: 780px) {
+    .gb-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .gb-player-meta {
+        justify-content: flex-start;
+    }
+}
